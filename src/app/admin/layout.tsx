@@ -13,7 +13,6 @@ import {
   LayoutDashboard,
   MoreHorizontal,
   ExternalLink,
-  FlaskConical,
   CreditCard,
   LogOut,
   LifeBuoy,
@@ -55,7 +54,7 @@ function Brand() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() ?? "/admin";
-  const { state, resetDemo, saveState, saveError } = useAdmin();
+  const { state, saveError } = useAdmin();
   const { user, logout } = useAdminAuth();
   const guide = useGuide();
   const [more, setMore] = useState(false);
@@ -103,25 +102,11 @@ function Shell({ children }: { children: React.ReactNode }) {
 
       <Guide open={guide.open} onClose={guide.close} />
       <main className="a-main">
-        {path !== "/admin/pedidos" && <div className="a-demo">
-          <FlaskConical />
-          <span>
-            {saveError
-              ? saveError
-              : saveState === "saving"
-                ? "Guardando cambios…"
-                : saveState === "saved"
-                  ? "Guardado · la web ya está actualizada"
-                  : "Todo se guarda en la nube: lo verás igual desde cualquier dispositivo."}
-          </span>
-          <button
-            onClick={() => {
-              if (confirm("¿Vaciar encargos manuales, facturas, clientes e inventario? Los productos y los encargos web no se tocan. No se puede deshacer.")) resetDemo();
-            }}
-          >
-            Vaciar gestión
-          </button>
-        </div>}
+        {saveError && (
+          <div className="a-demo" role="alert">
+            <span>{saveError}</span>
+          </div>
+        )}
         {children}
       </main>
 
