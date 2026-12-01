@@ -18,9 +18,15 @@ export const SCENE_THEME = {
   accent: "#b8935a",
   accent2: "#b4375f",
   ink: "#161314",
+  decor: {
+    clock: "/img/scene/reloj.webp",
+    lamps: "/img/scene/lamparas.webp",
+    sofa: "/img/scene/sofa.webp",
+    table: "/img/scene/mesa.webp",
+  } as { clock: string; lamps: string; sofa: string; table: string } | undefined,
   furniture: {
     pan: "/img/scene/mueble_pan.webp",
     cookies: "/img/scene/mueble_cookies.webp",
-    salado: "/img/scene/mueble_salado.webp",
+    salado: "/img/scene/mueble_pan.webp",
   },
 };

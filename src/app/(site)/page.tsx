@@ -27,34 +27,45 @@ export default async function Home() {
           <p className="hero-kicker rv">
             <span className="dot" /> Panadería artesanal · Tartas por encargo · Vigo
           </p>
-          <h1 className="hero-logo" aria-label="O Millo Rebelde">
+          <h1 className="hero-logo hero-cta-title">
             <span className="hl1">
-              <Ring className="hero-ring" />
-              <span className="word">Millo</span>
+              <span className="word">Encarga tu</span>
             </span>
             <span className="hl2">
-              <span className="word">Rebelde</span>
+              <span className="word">tarta ahora</span>
             </span>
           </h1>
           <HeroArt />
           <div className="hero-foot">
             <p className="hero-lead rv">
-              Pan artesanal y <b className="hl-maiz">tartas por encargo</b>, hechas a mano en el barrio do{" "}
-              <b className="hl-maiz">Calvario</b>.
+              Hecha a mano en Vigo. Elige, paga online y <b className="hl-maiz">recógela en 48 h</b> o{" "}
+              <b className="hl-maiz">te la llevamos a casa</b>.
             </p>
             <div className="hero-ctas rv">
               <Link href="/encargar" className="btn">
-                Encargar mi tarta <ArrowRight />
+                Pedir ahora <ArrowRight />
               </Link>
               <Link href="/tienda" className="btn btn-glass">
                 <Box /> Entrar en la tienda 3D
               </Link>
             </div>
           </div>
+          <ul className="hero-facts rv" aria-label="Cómo funciona">
+            <li>
+              <b>48 h</b>
+              <span>de antelación y tu tarta está lista</span>
+            </li>
+            <li>
+              <b>Recogida o a domicilio</b>
+              <span>en José Antela Conde 7 o en tu casa, en Vigo</span>
+            </li>
+            <li>
+              <b>Pago seguro</b>
+              <span>con tarjeta, en un minuto</span>
+            </li>
+          </ul>
         </div>
-        <div className="hero-scroll" aria-hidden>
-          <span />
-        </div>
+
       </section>
 
       {/* ───────── CINTA ───────── */}

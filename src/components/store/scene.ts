@@ -77,11 +77,14 @@ const SLOTS: Record<Exclude<CategoryId, "tartas">, { x: number; y: number; w: nu
     { x: 0.19, y: 1.03, w: 0.31 },
     { x: 0.56, y: 1.03, w: 0.31 },
   ],
+  // misma estantería negra y madera que el pan (la del local), de frente
   salado: [
-    { x: 0, y: 1.99, w: 0.56 },
-    { x: 0, y: 1.66, w: 0.56 },
-    { x: -0.36, y: 1.27, w: 0.5 },
-    { x: 0.36, y: 1.27, w: 0.5 },
+    { x: -0.4, y: 1.69, w: 0.62 },
+    { x: 0.4, y: 1.69, w: 0.62 },
+    { x: -0.4, y: 1.05, w: 0.6 },
+    { x: 0.4, y: 1.05, w: 0.6 },
+    { x: -0.4, y: 0.4, w: 0.58 },
+    { x: 0.4, y: 0.4, w: 0.58 },
   ],
 };
 /* copias decorativas (no clicables) para que los muebles no se vean vacíos */
@@ -412,6 +415,41 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
   furn("pan", panTex);
   furn("cookies", ckTex);
   furn("salado", salTex);
+
+  /* ───── ambiente del local: reloj, lámparas de mimbre, sofá rosa y mesas (decorativo, no clicable) ───── */
+  const decor = (url: string, cat: CategoryId, x: number, yBottom: number, height: number, d: number, shadow = true) =>
+    tex(url)
+      .then((t) => {
+        const img = t.image as { width: number; height: number };
+        const w = (height * img.width) / img.height;
+        const wl = wall(cat);
+        const m = plane(w, height, track(new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.03 })));
+        m.position.copy(wl.at(x, yBottom + height / 2, d));
+        m.rotation.y = wl.yaw;
+        m.renderOrder = 1;
+        scene.add(m);
+        if (shadow && yBottom < 0.05) addFloorShadow(cat, x, d, w * 1.1, 0.7, 0.4);
+        needsRender = true;
+      })
+      .catch(() => {});
+  const D = T.decor;
+  if (D) {
+    // junto a cada mueble, dentro del encuadre de la cámara
+    decor(D.sofa, "pan", -1.85, 0, 0.78, 0.4);
+    decor(D.clock, "pan", -1.6, 1.3, 0.66, 0.04, false);
+    decor(D.table, "pan", 1.75, 0, 0.82, 0.6);
+    decor(D.lamps, "pan", 1.6, 1.45, 1.3, 0.45, false);
+    decor(D.table, "cookies", -1.75, 0, 0.82, 0.6);
+    decor(D.lamps, "cookies", -1.6, 1.45, 1.3, 0.45, false);
+    decor(D.sofa, "cookies", 1.85, 0, 0.78, 0.4);
+    decor(D.clock, "cookies", 1.6, 1.3, 0.66, 0.04, false);
+    decor(D.sofa, "salado", -1.85, 0, 0.78, 0.4);
+    decor(D.lamps, "salado", -1.6, 1.45, 1.3, 0.45, false);
+    decor(D.table, "salado", 1.75, 0, 0.82, 0.6);
+    decor(D.clock, "salado", 1.6, 1.3, 0.66, 0.04, false);
+    decor(D.lamps, "tartas", -2.95, 1.75, 1.5, 0.45, false);
+    decor(D.lamps, "tartas", 2.95, 1.75, 1.5, 0.45, false);
+  }
 
   /* ───── balda de tartas ───── */
   const tartas = o.products.filter((p) => p.category === "tartas");
