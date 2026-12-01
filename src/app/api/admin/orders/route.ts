@@ -1,5 +1,32 @@
 import { db } from "@/lib/server/firebaseAdmin";
 import { errorResponse, HttpError, requireAdmin } from "@/lib/server/adminGuard";
+import { stripe, stripeReady } from "@/lib/server/stripe";
+import { markOrderPaid } from "@/lib/server/orders";
+
+/** Red de seguridad: si alguien pagó y cerró la pestaña antes de volver a la web, aquí se detecta y se marca como pagado. */
+async function reconcilePending() {
+  if (!stripeReady()) return;
+  try {
+    const snap = await db().collection("orders").where("paymentStatus", "==", "pendiente").limit(15).get();
+    await Promise.all(
+      snap.docs.map(async (d) => {
+        const id = d.data().stripeSessionId as string | undefined;
+        if (!id) return;
+        const s = await stripe().checkout.sessions.retrieve(id);
+        if (s.payment_status === "paid")
+          await markOrderPaid(d.id, {
+            sessionId: s.id,
+            paymentIntent: typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent?.id,
+            amountTotal: s.amount_total,
+            email: s.customer_details?.email,
+          });
+        else if (s.status === "expired") await d.ref.update({ status: "cancelado", paymentStatus: "caducado" });
+      }),
+    );
+  } catch (e) {
+    console.error("reconcile", e);
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +42,7 @@ function ts(v: unknown): string | null {
 export async function GET(req: Request) {
   try {
     await requireAdmin(req);
+    await reconcilePending();
     const [ordersSnap, statsSnap, metaSnap] = await Promise.all([
       db().collection("orders").orderBy("createdAt", "desc").limit(300).get(),
       db().collection("productStats").get(),
