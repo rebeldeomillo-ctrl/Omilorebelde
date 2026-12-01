@@ -68,7 +68,8 @@ const SLOTS: Record<Exclude<CategoryId, "tartas">, { x: number; y: number; w: nu
     { x: -0.4, y: 1.69, w: 0.62 },
     { x: 0.4, y: 1.69, w: 0.62 },
     { x: -0.4, y: 1.05, w: 0.6 },
-    { x: 0.4, y: 1.05, w: 0.6 },
+    { x: 0.4, y: 1.05, w: 0.6 },    { x: -0.4, y: 0.4, w: 0.58 },
+    { x: 0.4, y: 0.4, w: 0.58 },
   ],
   cookies: [
     { x: -0.56, y: 1.03, w: 0.31 },
@@ -77,7 +78,7 @@ const SLOTS: Record<Exclude<CategoryId, "tartas">, { x: number; y: number; w: nu
     { x: 0.56, y: 1.03, w: 0.31 },
   ],
   salado: [
-    { x: 0, y: 2.05, w: 0.5 },
+    { x: 0, y: 1.99, w: 0.56 },
     { x: 0, y: 1.66, w: 0.56 },
     { x: -0.36, y: 1.27, w: 0.5 },
     { x: 0.36, y: 1.27, w: 0.5 },
@@ -85,11 +86,6 @@ const SLOTS: Record<Exclude<CategoryId, "tartas">, { x: number; y: number; w: nu
 };
 /* copias decorativas (no clicables) para que los muebles no se vean vacíos */
 const DECOR: Partial<Record<CategoryId, { slot: { x: number; y: number; w: number }; from: number }[]>> = {
-  pan: [
-    { slot: { x: -0.42, y: 0.4, w: 0.55 }, from: 1 },
-    { slot: { x: 0.12, y: 0.4, w: 0.5 }, from: 0 },
-    { slot: { x: 0.52, y: 0.4, w: 0.42 }, from: 2 },
-  ],
   cookies: [
     { slot: { x: -0.56, y: 1.39, w: 0.29 }, from: 1 },
     { slot: { x: 0.19, y: 1.39, w: 0.29 }, from: 3 },
