@@ -16,10 +16,8 @@ export function Ring({ className }: { className?: string }) {
 export function Wordmark({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   return (
     <span className={cx("wm", tone === "dark" && "wm-dark", className)} aria-label="O Millo Rebelde">
-      <Ring />
-      <span className="wm-text" aria-hidden>
-        Millo<b>Rebelde</b>
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="wm-logo" src={tone === "dark" ? "/img/wordmark-dark.webp" : "/img/wordmark-light.webp"} alt="O Millo Rebelde · Gourmet Delicatessen" width={160} height={90} />
     </span>
   );
 }

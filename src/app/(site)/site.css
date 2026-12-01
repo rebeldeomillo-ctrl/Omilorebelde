@@ -3033,3 +3033,7 @@
     display: block;
   }
 }
+
+/* logo oficial */
+.wm-logo{height:46px;width:auto;display:block}
+@media (max-width:720px){.wm-logo{height:38px}}

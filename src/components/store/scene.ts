@@ -112,6 +112,7 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
   renderer.toneMapping = THREE.NoToneMapping;
 
   const scene = new THREE.Scene();
+  let needsRender = true; // declarado al principio: lo usan cargas que terminan en cualquier momento
   scene.background = new THREE.Color(T.ceiling);
   scene.fog = new THREE.Fog(new THREE.Color("#efe3d0"), 9, 18);
 
@@ -376,6 +377,23 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
     sign.position.copy(wl.at(0, 2.62, 0.02));
     sign.rotation.y = wl.yaw;
     scene.add(sign);
+    // logo oficial como rótulo; si no carga, se queda el rótulo de texto
+    tex("/img/logo-full.webp")
+      .then((lt) => {
+        const img = lt.image as { width: number; height: number };
+        const lh = 1.3; // cartel con el logo de siempre, como el del local
+        const lw = (lh * img.width) / img.height;
+        const m = new THREE.Mesh(
+          track(new THREE.PlaneGeometry(lw, lh)),
+          track(new THREE.MeshBasicMaterial({ map: lt, transparent: true, alphaTest: 0.02 })),
+        );
+        m.position.copy(wl.at(0, 2.5, 0.03));
+        m.rotation.y = wl.yaw;
+        sign.visible = false;
+        scene.add(m);
+        needsRender = true;
+      })
+      .catch(() => {});
   }
 
   /* ───── muebles ───── */
@@ -444,6 +462,8 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
     if (!t) return;
     const wl = wall(cat);
     const img = t.image as HTMLImageElement;
+    // las fotos anchas (tarta baja con plato) se amplían para que no queden pequeñas junto a las altas
+    if (cat === "tartas") w = Math.min(0.86, Math.max(w, 0.5 * (img.width / img.height)));
     const h = (w * img.height) / img.width;
     const mat = track(new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.04 }));
     const m = plane(w, h, mat);
@@ -532,7 +552,6 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   /* ───── tamaño ───── */
-  let needsRender = true; // declarado antes de resize(): si no, el 3D falla al arrancar en algunos navegadores
   const resize = () => {
     const parent = o.canvas.parentElement!;
     const w = parent.clientWidth,
