@@ -1,0 +1,86 @@
+import { FieldValue } from "firebase-admin/firestore";
+import { db, firebaseReady } from "@/lib/server/firebaseAdmin";
+import { siteUrl, stripe, stripeReady } from "@/lib/server/stripe";
+import { minPickupDate, nextOrderNumber, OrderError, priceLines, validateCustomer, type ClientLine } from "@/lib/server/orders";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+interface Body {
+  lines: ClientLine[];
+  customer: { name: string; phone: string; email?: string };
+  pickupDate: string;
+  pickupTime?: string;
+  message?: string;
+  notes?: string;
+}
+
+/** Crea el pedido en Firebase (pendiente de pago) y abre el pago en Stripe. */
+export async function POST(req: Request) {
+  if (!stripeReady() || !firebaseReady())
+    return Response.json({ error: "Los pagos online se están activando. Inténtalo en unos minutos o llámanos." }, { status: 503 });
+
+  let body: Body;
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "Petición no válida." }, { status: 400 });
+  }
+
+  try {
+    const lines = priceLines(body.lines);
+    const customer = validateCustomer(body.customer ?? {});
+    const pickupDate = String(body.pickupDate ?? "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(pickupDate) || pickupDate < minPickupDate())
+      throw new OrderError("La fecha de recogida necesita 48 h de antelación.");
+    const total = Math.round(lines.reduce((a, l) => a + l.unitPrice * l.qty, 0) * 100) / 100;
+
+    const number = await nextOrderNumber();
+    const ref = db().collection("orders").doc();
+    await ref.set({
+      number,
+      createdAt: FieldValue.serverTimestamp(),
+      customer,
+      pickupDate,
+      pickupTime: body.pickupTime === "tarde" ? "tarde" : "mañana",
+      message: body.message ? String(body.message).slice(0, 120) : null,
+      notes: body.notes ? String(body.notes).slice(0, 500) : null,
+      lines,
+      total,
+      currency: "eur",
+      paid: false,
+      paymentStatus: "pendiente",
+      status: "pendiente_pago",
+      source: "web",
+    });
+
+    const base = siteUrl(req);
+    const session = await stripe().checkout.sessions.create({
+      mode: "payment",
+      locale: "es",
+      currency: "eur",
+      customer_email: customer.email,
+      client_reference_id: ref.id,
+      metadata: { orderId: ref.id, orderNumber: number },
+      payment_intent_data: { metadata: { orderId: ref.id, orderNumber: number }, description: `Pedido ${number} · O Millo Rebelde` },
+      line_items: lines.map((l) => ({
+        quantity: l.qty,
+        price_data: {
+          currency: "eur",
+          unit_amount: Math.round(l.unitPrice * 100),
+          product_data: { name: l.name, description: l.sizeLabel },
+        },
+      })),
+      success_url: `${base}/pedido/ok?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${base}/encargar?desde=pedido&cancelado=1`,
+      expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
+    });
+
+    await ref.update({ stripeSessionId: session.id });
+    return Response.json({ url: session.url, number });
+  } catch (e) {
+    if (e instanceof OrderError) return Response.json({ error: e.message }, { status: 400 });
+    console.error("checkout", e);
+    return Response.json({ error: "No se pudo iniciar el pago. Inténtalo de nuevo." }, { status: 500 });
+  }
+}
