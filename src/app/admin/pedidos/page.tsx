@@ -19,6 +19,8 @@ interface WebOrder {
   customer: { name: string; phone: string; email?: string };
   pickupDate: string;
   pickupTime: string;
+  method?: string;
+  address?: string | null;
   message?: string | null;
   notes?: string | null;
   lines: Line[];
@@ -86,7 +88,7 @@ export default function PedidosPage() {
     <>
       <PageHead
         eyebrow="Pedidos online · cobrados con Stripe"
-        title="Pedidos de la web"
+        title="Encargos de la web"
         sub="Se actualiza sola cada 30 segundos."
         actions={
           <button className="a-ibtn" onClick={load} aria-label="Actualizar">
@@ -126,7 +128,7 @@ export default function PedidosPage() {
                   <tr>
                     <th>Pedido</th>
                     <th>Cliente</th>
-                    <th>Recogida</th>
+                    <th>Entrega</th>
                     <th>Productos</th>
                     <th className="num">Total</th>
                     <th>Estado</th>
@@ -148,6 +150,7 @@ export default function PedidosPage() {
                       <td>
                         {fmtDate(o.pickupDate)}
                         <div className="a-small">{o.pickupTime}</div>
+                        <div className="a-small">{o.method === "domicilio" ? `A domicilio: ${o.address}` : "En tienda"}</div>
                       </td>
                       <td>
                         {o.lines.map((l, i) => (

@@ -23,9 +23,9 @@ import { ToastProvider } from "@/components/admin/ui";
 import { cx } from "@/lib/format";
 
 const NAV = [
-  { href: "/admin/pedidos", label: "Pedidos web", short: "Pedidos", icon: CreditCard },
+  { href: "/admin/pedidos", label: "Encargos web", short: "Encargos", icon: CreditCard },
   { href: "/admin", label: "Resumen", short: "Resumen", icon: LayoutDashboard },
-  { href: "/admin/encargos", label: "Encargos", short: "Encargos", icon: CalendarClock },
+  { href: "/admin/encargos", label: "Encargos manuales", short: "Manuales", icon: CalendarClock },
   { href: "/admin/productos", label: "Productos", short: "Productos", icon: Cake },
   { href: "/admin/facturas", label: "Facturas", short: "Facturas", icon: FileText },
   { href: "/admin/inventario", label: "Inventario", short: "Inventario", icon: Boxes },
@@ -105,14 +105,14 @@ function Shell({ children }: { children: React.ReactNode }) {
                 ? "Guardando cambios…"
                 : saveState === "saved"
                   ? "Guardado · la web ya está actualizada"
-                  : "Productos y pedidos web se guardan en la nube. Encargos manuales, facturas e inventario, en este navegador."}
+                  : "Todo se guarda en la nube: lo verás igual desde cualquier dispositivo."}
           </span>
           <button
             onClick={() => {
-              if (confirm("¿Vaciar encargos manuales, facturas, clientes e inventario de este navegador? Los productos y los pedidos web no se tocan.")) resetDemo();
+              if (confirm("¿Vaciar encargos manuales, facturas, clientes e inventario? Los productos y los encargos web no se tocan. No se puede deshacer.")) resetDemo();
             }}
           >
-            Vaciar datos locales
+            Vaciar gestión
           </button>
         </div>}
         {children}

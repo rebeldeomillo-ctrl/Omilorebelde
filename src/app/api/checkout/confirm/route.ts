@@ -29,6 +29,8 @@ export async function GET(req: Request) {
       name: o?.customer?.name,
       pickupDate: o?.pickupDate,
       pickupTime: o?.pickupTime,
+      method: o?.method ?? "tienda",
+      address: o?.address ?? null,
       total: o?.total,
       lines: (o?.lines ?? []).map((l: { name: string; qty: number; sizeLabel: string }) => ({ name: l.name, qty: l.qty, sizeLabel: l.sizeLabel })),
     });

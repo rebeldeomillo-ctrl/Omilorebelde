@@ -27,6 +27,8 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
   const [notes, setNotes] = useState("");
   const [date, setDate] = useState<string | null>(null);
   const [slot, setSlot] = useState<"mañana" | "tarde">("mañana");
+  const [method, setMethod] = useState<"tienda" | "domicilio">("tienda");
+  const [address, setAddress] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -69,7 +71,7 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
   const canNext = [
     !!product || cartLines.length > 0,
     lines.length > 0,
-    !!date,
+    !!date && (method === "tienda" || address.trim().length > 7),
     name.trim().length > 1 && phoneOk && accept && lines.length > 0 && !!date,
   ][step];
 
@@ -102,6 +104,8 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
       email: email || undefined,
       pickupDate: date!,
       pickupTime: slot,
+      method,
+      address: method === "domicilio" ? address.trim() : undefined,
       lines,
       message: message || undefined,
       notes: notes || undefined,
@@ -245,7 +249,23 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
           {/* PASO 3 */}
           {step === 2 && (
             <div className="order-panel" key="s2">
-              <h2 className="order-q">¿Qué día la recoges?</h2>
+              <h2 className="order-q">¿Recoges o te lo llevamos?</h2>
+              <div className="slot-row" style={{ marginBottom: 14 }}>
+                <button className={cx("slot", method === "tienda" && "is-on")} onClick={() => setMethod("tienda")}>
+                  Recojo en tienda
+                </button>
+                <button className={cx("slot", method === "domicilio" && "is-on")} onClick={() => setMethod("domicilio")}>
+                  A domicilio (Vigo)
+                </button>
+              </div>
+              {method === "domicilio" && (
+                <label className="field">
+                  <span className="field-label">Dirección de entrega</span>
+                  <input value={address} onChange={(e) => setAddress(e.target.value.slice(0, 160))} placeholder="Calle, número, piso y código postal" autoComplete="street-address" />
+                  <small>Solo en Vigo. Marta te confirma el coste y la hora del envío antes de salir.</small>
+                </label>
+              )}
+              <h2 className="order-q">{method === "tienda" ? "¿Qué día la recoges?" : "¿Para qué día?"}</h2>
               <p className="order-help">
                 Necesitamos <b>{leadHours} h</b> de antelación. La fecha queda <b>a confirmar</b> por Marta.
               </p>
@@ -344,7 +364,7 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
             </ul>
           )}
           <div className="sum-row">
-            <span>Recogida</span>
+            <span>{method === "tienda" ? "Recogida" : "Entrega a domicilio"}</span>
             <b>{date ? `${formatLong(date)} · ${slot}` : "—"}</b>
           </div>
           <div className="sum-total">

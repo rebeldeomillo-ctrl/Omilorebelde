@@ -11,6 +11,8 @@ interface Confirm {
   name?: string;
   pickupDate?: string;
   pickupTime?: string;
+  method?: string;
+  address?: string | null;
   total?: number;
   lines?: { name: string; qty: number; sizeLabel: string }[];
   error?: string;
@@ -59,8 +61,16 @@ function Inner() {
               ¡Gracias, <span className="hl">{data.name?.split(" ")[0]}</span>!
             </h1>
             <p>
-              Tu pedido está pagado. Lo tendrás listo el <b>{longDate(data.pickupDate)}</b> ({data.pickupTime}) en
-              José Antela Conde 7, Vigo.
+              Tu pedido está pagado y <b>entra en preparación</b>.{" "}
+              {data.method === "domicilio" ? (
+                <>
+                  Te lo llevamos el <b>{longDate(data.pickupDate)}</b> ({data.pickupTime}) a <b>{data.address}</b>. Marta te llamará para confirmar la hora y el coste del envío.
+                </>
+              ) : (
+                <>
+                  Lo tendrás listo el <b>{longDate(data.pickupDate)}</b> ({data.pickupTime}) en José Antela Conde 7, bajo, Vigo.
+                </>
+              )}
             </p>
             {data.lines && (
               <ul style={{ listStyle: "none", padding: 0, margin: "18px 0", textAlign: "left" }}>

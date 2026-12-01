@@ -121,6 +121,13 @@ export function initialAdminState(): AdminState {
 
 const KEY = "omr-admin-v2";
 
+/** Todo el estado del panel menos el catálogo (que se guarda aparte). */
+function rest(s: AdminState) {
+  const { products: _p, ...r } = s;
+  void _p;
+  return r;
+}
+
 interface Ctx {
   state: AdminState;
   ready: boolean;
@@ -139,6 +146,7 @@ export function AdminStoreProvider({ children }: { children: React.ReactNode }) 
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
   const lastSaved = useRef<string>("");
+  const lastState = useRef<string>("");
   const latest = useRef(state);
   latest.current = state;
 
@@ -151,17 +159,41 @@ export function AdminStoreProvider({ children }: { children: React.ReactNode }) 
     } catch {}
     dispatch({ type: "reset", state: { ...initialAdminState(), ...local, products: [] } });
     setReady(true);
-    api("/api/admin/products")
-      .then((r) => r.json())
-      .then((d) => {
+    Promise.all([api("/api/admin/products").then((r) => r.json()), api("/api/admin/state").then((r) => r.json())])
+      .then(([d, st]) => {
         const products: Product[] = Array.isArray(d.products) ? d.products : [];
         lastSaved.current = JSON.stringify(products);
-        dispatch({ type: "reset", state: { ...latest.current, products } });
+        // lo guardado en la nube manda; si aún no hay nada, se sube lo que hubiera en este navegador
+        const cloud = st.state && typeof st.state === "object" ? (st.state as Partial<AdminState>) : null;
+        const next = { ...latest.current, ...(cloud ?? {}), products };
+        lastState.current = cloud ? JSON.stringify(rest(next)) : "";
+        dispatch({ type: "reset", state: next });
         setCatalogLoaded(true);
       })
-      .catch(() => setSaveError("No se pudo cargar el catálogo."));
+      .catch(() => setSaveError("No se pudieron cargar los datos. Recarga la página."));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // el resto de datos del panel también se guarda en la nube
+  useEffect(() => {
+    if (!catalogLoaded) return;
+    const json = JSON.stringify(rest(state));
+    if (json === lastState.current) return;
+    setSaveState("saving");
+    const t = setTimeout(async () => {
+      try {
+        const r = await api("/api/admin/state", { method: "PUT", body: JSON.stringify({ state: JSON.parse(json) }) });
+        if (!r.ok) throw new Error((await r.json()).error ?? "No se pudo guardar.");
+        lastState.current = json;
+        setSaveError(null);
+        setSaveState("saved");
+      } catch (e) {
+        setSaveError(e instanceof Error ? e.message : "No se pudo guardar.");
+        setSaveState("error");
+      }
+    }, 900);
+    return () => clearTimeout(t);
+  }, [state, catalogLoaded, api]);
 
   // cada cambio en productos se guarda en la nube y la web se actualiza sola
   useEffect(() => {

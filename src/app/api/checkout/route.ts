@@ -12,6 +12,8 @@ interface Body {
   customer: { name: string; phone: string; email?: string };
   pickupDate: string;
   pickupTime?: string;
+  method?: string;
+  address?: string;
   message?: string;
   notes?: string;
 }
@@ -34,6 +36,9 @@ export async function POST(req: Request) {
     const pickupDate = String(body.pickupDate ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(pickupDate) || pickupDate < minPickupDate())
       throw new OrderError("La fecha de recogida necesita 48 h de antelación.");
+    const method = body.method === "domicilio" ? "domicilio" : "tienda";
+    const address = method === "domicilio" ? String(body.address ?? "").trim().slice(0, 160) : null;
+    if (method === "domicilio" && (!address || address.length < 8)) throw new OrderError("Falta la dirección de entrega.");
     const total = Math.round(lines.reduce((a, l) => a + l.unitPrice * l.qty, 0) * 100) / 100;
 
     const number = await nextOrderNumber();
@@ -44,6 +49,8 @@ export async function POST(req: Request) {
       customer,
       pickupDate,
       pickupTime: body.pickupTime === "tarde" ? "tarde" : "mañana",
+      method,
+      address,
       message: body.message ? String(body.message).slice(0, 120) : null,
       notes: body.notes ? String(body.notes).slice(0, 500) : null,
       lines,

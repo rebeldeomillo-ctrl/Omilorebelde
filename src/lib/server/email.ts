@@ -6,6 +6,8 @@ interface OrderMail {
   customerEmail?: string | null;
   pickupDate: string;
   pickupTime: string;
+  method?: string;
+  address?: string | null;
   message?: string | null;
   notes?: string | null;
   lines: { name: string; sizeLabel: string; qty: number; unitPrice: number; note?: string }[];
@@ -26,10 +28,15 @@ function html(o: OrderMail, forShop: boolean) {
     .join("");
   return `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fbfaf8;padding:24px;color:#161314">
   <div style="max-width:520px;margin:auto;background:#fff;border-radius:24px;padding:28px 26px">
-    <div style="font-weight:800;font-size:20px">O Millo <span style="color:#b4375f">Rebelde</span></div>
+    <img src="https://omillorebelde.com/img/logo-email.png" width="230" alt="O Millo Rebelde · Gourmet Delicatessen" style="display:block;width:230px;max-width:70%;height:auto;margin:0 auto 6px">
     <h1 style="font-size:24px;margin:18px 0 6px">${forShop ? "Nuevo pedido pagado" : "¡Gracias, " + esc(o.customer.name.split(" ")[0]) + "!"}</h1>
     <p style="margin:0 0 16px;color:#5b464c">Pedido <b>${esc(o.number)}</b> · ${forShop ? "cobrado online" : "pago recibido"}</p>
-    <div style="background:#fbeef2;border-radius:16px;padding:14px 16px;margin-bottom:16px">Recogida: <b>${longDate(o.pickupDate)}</b> (${esc(o.pickupTime)})<br>José Antela Conde 7, bajo · Vigo</div>
+    ${forShop ? "" : `<p style="margin:0 0 16px;color:#5b464c">Tu pedido ya está <b>en preparación</b> en nuestro obrador. Si necesitamos confirmar algún detalle, te llamaremos al ${esc(o.customer.phone)}.</p>`}
+    <div style="background:#fbeef2;border-radius:16px;padding:14px 16px;margin-bottom:16px">${
+      o.method === "domicilio"
+        ? `Entrega a domicilio: <b>${longDate(o.pickupDate)}</b> (${esc(o.pickupTime)})<br>${esc(o.address ?? "")}${forShop ? "" : "<br><span style='color:#8a747a;font-size:13px'>Te confirmaremos la hora y el coste del envío.</span>"}`
+        : `Recogida en tienda: <b>${longDate(o.pickupDate)}</b> (${esc(o.pickupTime)})<br>O Millo Rebelde · Calle José Antela Conde 7, bajo · 36205 Vigo<br><a href="https://www.google.com/maps/search/?api=1&query=Calle+Jos%C3%A9+Antela+Conde+7+Vigo" style="color:#b4375f">Cómo llegar</a>`
+    }</div>
     ${forShop ? `<p style="margin:0 0 12px">Cliente: <b>${esc(o.customer.name)}</b> · <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a>${o.customer.email ? " · " + esc(o.customer.email) : ""}</p>` : ""}
     <table style="width:100%;border-collapse:collapse;font-size:15px">${rows}
       <tr><td style="padding:12px 0 0;font-weight:700">Total pagado</td><td style="padding:12px 0 0;text-align:right;font-weight:800;font-size:18px">${eur(o.total)}</td></tr></table>

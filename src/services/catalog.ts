@@ -34,6 +34,8 @@ export interface OrderRequest {
   email?: string;
   pickupDate: string;
   pickupTime?: string;
+  method?: "tienda" | "domicilio";
+  address?: string;
   lines: Order["lines"];
   message?: string;
   notes?: string;
@@ -50,6 +52,8 @@ export async function startCheckout(req: OrderRequest): Promise<{ ok: true; url:
         customer: { name: req.name, phone: req.phone, email: req.email },
         pickupDate: req.pickupDate,
         pickupTime: req.pickupTime,
+        method: req.method,
+        address: req.address,
         message: req.message,
         notes: req.notes,
       }),
