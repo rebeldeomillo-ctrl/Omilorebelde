@@ -1,38 +1,38 @@
 /* ───────── O MILLO REBELDE · TOKENS DE MARCA ───────── */
 :root {
-  --espresso: #2a1a1f;
-  --espresso-2: #3a2329;
-  --espresso-3: #4b2f36;
-  --crema: #faf6f3;
-  --crema-2: #f4ebe7;
-  --crema-3: #ead9d6;
-  --maiz: #e3b04b;
-  --maiz-soft: #f7dfa0;
-  --naranja: #d24d7a;
-  --naranja-2: #b23a63;
+  --espresso: #161314;
+  --espresso-2: #211d1e;
+  --espresso-3: #2e292a;
+  --crema: #fbfaf8;
+  --crema-2: #f3f1ee;
+  --crema-3: #e6e2dd;
+  --maiz: #b8935a;
+  --maiz-soft: #e8dcc8;
+  --naranja: #b4375f;
+  --naranja-2: #96294d;
   --verde: #2e9e57;
   --rojo: #d6402b;
 
   --ink: var(--espresso);
-  --ink-2: rgba(42, 26, 31, 0.72);
-  --ink-3: rgba(42, 26, 31, 0.5);
-  --line: rgba(42, 26, 31, 0.1);
+  --ink-2: rgba(22, 19, 20, 0.72);
+  --ink-3: rgba(22, 19, 20, 0.5);
+  --line: rgba(22, 19, 20, 0.1);
 
-  --r-xs: 10px;
-  --r-sm: 14px;
-  --r-md: 20px;
-  --r-lg: 28px;
-  --r-xl: 40px;
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
   --r-pill: 999px;
 
-  --shadow-soft: 0 1px 2px rgba(42, 26, 31, 0.06), 0 8px 24px -8px rgba(42, 26, 31, 0.14);
-  --shadow-lift: 0 2px 4px rgba(42, 26, 31, 0.06), 0 24px 48px -16px rgba(42, 26, 31, 0.28);
+  --shadow-soft: 0 1px 2px rgba(22, 19, 20, 0.06), 0 8px 24px -8px rgba(22, 19, 20, 0.14);
+  --shadow-lift: 0 2px 4px rgba(22, 19, 20, 0.06), 0 24px 48px -16px rgba(22, 19, 20, 0.28);
   /* neomorfismo suave sobre crema */
-  --neo: 8px 8px 20px rgba(170, 120, 130, 0.22), -8px -8px 20px rgba(255, 255, 255, 0.75);
-  --neo-in: inset 4px 4px 10px rgba(170, 120, 130, 0.2), inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+  --neo: 0 1px 2px rgba(22, 19, 20, 0.05), 0 10px 30px -12px rgba(22, 19, 20, 0.12);
+  --neo-in: inset 0 0 0 1px rgba(22, 19, 20, 0.08);
 
   --glass-light: rgba(255, 252, 246, 0.62);
-  --glass-dark: rgba(42, 26, 31, 0.55);
+  --glass-dark: rgba(22, 19, 20, 0.55);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -155,7 +155,7 @@ p {
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 -2px 0 rgba(0, 0, 0, 0.12),
     0 10px 24px -10px color-mix(in srgb, var(--b-bg) 75%, transparent),
-    0 2px 4px rgba(42, 26, 31, 0.12);
+    0 2px 4px rgba(22, 19, 20, 0.12);
   transition:
     transform 0.35s var(--ease-spring),
     box-shadow 0.35s var(--ease),
@@ -212,8 +212,8 @@ p {
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   box-shadow:
-    inset 0 0 0 1px rgba(42, 26, 31, 0.1),
-    0 6px 18px -10px rgba(42, 26, 31, 0.3);
+    inset 0 0 0 1px rgba(22, 19, 20, 0.1),
+    0 6px 18px -10px rgba(22, 19, 20, 0.3);
 }
 .btn-sm {
   min-height: 42px;
@@ -236,14 +236,14 @@ p {
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.01em;
-  background: rgba(42, 26, 31, 0.07);
+  background: rgba(22, 19, 20, 0.07);
   color: var(--ink-2);
   white-space: nowrap;
 }
 .chip-ejemplo {
-  background: rgba(227, 176, 75, 0.18);
+  background: rgba(184, 147, 90, 0.18);
   color: #8a6400;
-  box-shadow: inset 0 0 0 1px rgba(227, 176, 75, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(184, 147, 90, 0.45);
 }
 .chip-real {
   background: rgba(46, 158, 87, 0.12);

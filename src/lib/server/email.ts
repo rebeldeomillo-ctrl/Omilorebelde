@@ -24,9 +24,9 @@ function html(o: OrderMail, forShop: boolean) {
         `<tr><td style="padding:8px 0;border-bottom:1px solid #f0e4e6">${l.qty}× <b>${esc(l.name)}</b><br><span style="color:#8a747a;font-size:13px">${esc(l.sizeLabel)}${l.note ? " · «" + esc(l.note) + "»" : ""}</span></td><td style="padding:8px 0;border-bottom:1px solid #f0e4e6;text-align:right;white-space:nowrap">${eur(l.unitPrice * l.qty)}</td></tr>`,
     )
     .join("");
-  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#faf6f3;padding:24px;color:#2a1a1f">
+  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fbfaf8;padding:24px;color:#161314">
   <div style="max-width:520px;margin:auto;background:#fff;border-radius:24px;padding:28px 26px">
-    <div style="font-weight:800;font-size:20px">O Millo <span style="color:#d24d7a">Rebelde</span></div>
+    <div style="font-weight:800;font-size:20px">O Millo <span style="color:#b4375f">Rebelde</span></div>
     <h1 style="font-size:24px;margin:18px 0 6px">${forShop ? "Nuevo pedido pagado" : "¡Gracias, " + esc(o.customer.name.split(" ")[0]) + "!"}</h1>
     <p style="margin:0 0 16px;color:#5b464c">Pedido <b>${esc(o.number)}</b> · ${forShop ? "cobrado online" : "pago recibido"}</p>
     <div style="background:#fbeef2;border-radius:16px;padding:14px 16px;margin-bottom:16px">Recogida: <b>${longDate(o.pickupDate)}</b> (${esc(o.pickupTime)})<br>José Antela Conde 7, bajo · Vigo</div>

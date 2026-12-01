@@ -15,9 +15,9 @@ export const SCENE_THEME = {
   shelfWoodDark: "#b98f63",
   signText: "O Millo Rebelde",
   signSub: "Gourmet Delicatessen · Café, pan, tartas",
-  accent: "#e3b04b",
-  accent2: "#d24d7a",
-  ink: "#2a1a1f",
+  accent: "#b8935a",
+  accent2: "#b4375f",
+  ink: "#161314",
   furniture: {
     pan: "/img/scene/mueble_pan.webp",
     cookies: "/img/scene/mueble_cookies.webp",

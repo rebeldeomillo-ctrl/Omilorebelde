@@ -26,7 +26,7 @@ export const PRODUCTS: Product[] = [
     category: "tartas",
     isExample: false,
     description:
-      "Crema de chocolate con avellana, rosetas de crema y bombones. La que más se pide.",
+      "Crema blanca, cobertura de praliné de chocolate y avellana, y bombones Ferrero.",
     image: "/img/p/tarta_ferrero.webp",
     image3d: "/img/3d/tarta_ferrero.webp",
     sizes: [{ id: "22", label: "22 cm", price: 30, servings: "Consultar" }],
@@ -61,7 +61,7 @@ export const PRODUCTS: Product[] = [
     name: "Fresa y nata con bizcocho de chocolate",
     category: "tartas",
     isExample: false,
-    description: "Bizcocho de chocolate, nata montada y fresas. Clásica, pero a nuestra manera.",
+    description: "Bizcocho de chocolate, nata y cobertura de fresa.",
     image: "/img/p/nata_fresa.webp",
     image3d: "/img/3d/nata_fresa.webp",
     sizes: [{ id: "22", label: "22 cm", price: 38, servings: "Consultar" }],
@@ -130,8 +130,8 @@ export const PRODUCTS: Product[] = [
     category: "salado",
     isExample: false,
     description: "Empanada de unos 750 g. Elige relleno: atún, carne o bacalao con pasas.",
-    image: "/img/p/sal_atun.webp",
-    image3d: "/img/3d/sal_atun.webp",
+    image: "/img/p/empanada.webp",
+    image3d: "/img/3d/empanada.webp",
     sizes: [
       { id: "atun", label: "Atún · ~750 g", price: 12 },
       { id: "carne", label: "Carne · ~750 g", price: 12 },
