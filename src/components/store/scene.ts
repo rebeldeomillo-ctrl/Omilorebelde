@@ -72,10 +72,18 @@ const SLOTS: Record<Exclude<CategoryId, "tartas">, { x: number; y: number; w: nu
     { x: 0.4, y: 0.4, w: 0.58 },
   ],
   cookies: [
-    { x: -0.56, y: 1.03, w: 0.31 },
-    { x: -0.19, y: 1.03, w: 0.31 },
-    { x: 0.19, y: 1.03, w: 0.31 },
-    { x: 0.56, y: 1.03, w: 0.31 },
+    { x: -1.28, y: 1.69, w: 0.56 },
+    { x: -0.48, y: 1.69, w: 0.56 },
+    { x: 0.48, y: 1.69, w: 0.56 },
+    { x: 1.28, y: 1.69, w: 0.56 },
+    { x: -1.28, y: 1.05, w: 0.56 },
+    { x: -0.48, y: 1.05, w: 0.56 },
+    { x: 0.48, y: 1.05, w: 0.56 },
+    { x: 1.28, y: 1.05, w: 0.56 },
+    { x: -1.28, y: 0.4, w: 0.56 },
+    { x: -0.48, y: 0.4, w: 0.56 },
+    { x: 0.48, y: 0.4, w: 0.56 },
+    { x: 1.28, y: 0.4, w: 0.56 },
   ],
   // misma estantería negra y madera que el pan (la del local), de frente
   salado: [
@@ -89,12 +97,6 @@ const SLOTS: Record<Exclude<CategoryId, "tartas">, { x: number; y: number; w: nu
 };
 /* copias decorativas (no clicables) para que los muebles no se vean vacíos */
 const DECOR: Partial<Record<CategoryId, { slot: { x: number; y: number; w: number }; from: number }[]>> = {
-  cookies: [
-    { slot: { x: -0.56, y: 1.39, w: 0.29 }, from: 1 },
-    { slot: { x: 0.19, y: 1.39, w: 0.29 }, from: 3 },
-    { slot: { x: -0.19, y: 0.68, w: 0.29 }, from: 0 },
-    { slot: { x: 0.56, y: 0.68, w: 0.29 }, from: 2 },
-  ],
 };
 
 const TART_GAP = 0.92;
@@ -401,19 +403,22 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
 
   /* ───── muebles ───── */
   const FURN_H = 2.3;
-  const furn = (cat: CategoryId, t: THREE.Texture) => {
+  const furn = (cat: CategoryId, t: THREE.Texture, x = 0) => {
     const wl = wall(cat);
     const img = t.image as HTMLImageElement;
     const w = (FURN_H * img.width) / img.height;
     const m = plane(w, FURN_H, track(new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.02 })));
-    m.position.copy(wl.at(0, FURN_H / 2, 0.06));
+    m.position.copy(wl.at(x, FURN_H / 2, 0.06));
     m.rotation.y = wl.yaw;
     scene.add(m);
-    addGlow(cat, 0, 1.4, 4.2, 3.2);
-    addFloorShadow(cat, 0, 0.35, w * 1.25, 0.9, 0.55);
+    addGlow(cat, x, 1.4, 4.2, 3.2);
+    addFloorShadow(cat, x, 0.35, w * 1.25, 0.9, 0.55);
   };
   furn("pan", panTex);
-  furn("cookies", ckTex);
+  // cookies: dos estanterías seguidas, como la pared larga del local
+  furn("cookies", panTex, -0.88);
+  furn("cookies", panTex, 0.88);
+  void ckTex;
   furn("salado", salTex);
 
   /* ───── ambiente del local: reloj, lámparas de mimbre, sofá rosa y mesas (decorativo, no clicable) ───── */
@@ -439,10 +444,7 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
     decor(D.clock, "pan", -1.6, 1.3, 0.66, 0.04, false);
     decor(D.table, "pan", 1.75, 0, 0.82, 0.6);
     decor(D.lamps, "pan", 1.6, 1.45, 1.3, 0.45, false);
-    decor(D.table, "cookies", -1.75, 0, 0.82, 0.6);
     decor(D.lamps, "cookies", -1.6, 1.45, 1.3, 0.45, false);
-    decor(D.sofa, "cookies", 1.85, 0, 0.78, 0.4);
-    decor(D.clock, "cookies", 1.6, 1.3, 0.66, 0.04, false);
     decor(D.sofa, "salado", -1.85, 0, 0.78, 0.4);
     decor(D.lamps, "salado", -1.6, 1.45, 1.3, 0.45, false);
     decor(D.table, "salado", 1.75, 0, 0.82, 0.6);

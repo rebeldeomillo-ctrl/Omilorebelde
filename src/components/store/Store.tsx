@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Layers, Box, Hand } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hand } from "lucide-react";
 import type { CategoryId, Product } from "@/types";
 import { CATEGORIES } from "@/data/products";
 import { cx, priceLabel } from "@/lib/format";
@@ -152,17 +152,6 @@ export function Store({ products }: { products: Product[] }) {
               </span>
             )}
           </span>
-          <button className="store-mode" onClick={() => setMode(mode === "3d" ? "2d" : "3d")}>
-            {mode === "3d" ? (
-              <>
-                <Layers size={16} /> Vista 2D
-              </>
-            ) : (
-              <>
-                <Box size={16} /> Vista 3D
-              </>
-            )}
-          </button>
         </div>
         <nav className="store-tabs" role="tablist" aria-label="Paredes de la tienda">
           <span className="store-tabs-pill" style={{ transform: `translateX(${tabIndex * 100}%)` }} />

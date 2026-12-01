@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, ShoppingBag, S
 import type { OrderLine, Product } from "@/types";
 import { useCart } from "@/services/cart";
 import { startCheckout } from "@/services/catalog";
+import { track } from "@/lib/track";
 import { cx, formatEUR, priceLabel, sizePrice } from "@/lib/format";
 import { addDays, earliestPickup, formatLong, toISODate, WEEKDAYS_SHORT } from "@/lib/dates";
 import { QtyStepper } from "@/components/site/QtyStepper";
@@ -98,6 +99,7 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
     }
     setPayError(null);
     setSending(true);
+    track("InitiateCheckout", { value: total, currency: "EUR", num_items: lines.reduce((a, l) => a + l.qty, 0) });
     const res = await startCheckout({
       name,
       phone,

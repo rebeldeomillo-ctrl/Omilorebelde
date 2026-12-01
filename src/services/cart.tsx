@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { CartLine, Product, ProductSize } from "@/types";
+import { track } from "@/lib/track";
 
 interface CartCtx {
   lines: CartLine[];
@@ -48,6 +49,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       ];
     });
     setBump((b) => b + 1);
+    track("AddToCart", { content_ids: [p.id], content_name: p.name, content_type: "product", value: (s?.price ?? 0) * qty, currency: "EUR" });
   }, []);
 
   const value = useMemo<CartCtx>(() => {

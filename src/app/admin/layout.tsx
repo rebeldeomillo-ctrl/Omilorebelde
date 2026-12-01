@@ -16,8 +16,10 @@ import {
   FlaskConical,
   CreditCard,
   LogOut,
+  LifeBuoy,
 } from "lucide-react";
 import { AdminAuthGate, useAdminAuth } from "@/services/adminAuth";
+import { Guide, useGuide } from "@/components/admin/Guide";
 import { AdminStoreProvider, useAdmin } from "@/services/adminStore";
 import { ToastProvider } from "@/components/admin/ui";
 import { cx } from "@/lib/format";
@@ -55,6 +57,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() ?? "/admin";
   const { state, resetDemo, saveState, saveError } = useAdmin();
   const { user, logout } = useAdminAuth();
+  const guide = useGuide();
   const [more, setMore] = useState(false);
   const newOrders = state.orders.filter((o) => o.status === "nuevo").length;
 
@@ -82,6 +85,9 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/" target="_blank">
             <ExternalLink /> Ver la web
           </Link>
+          <button className="a-logout" onClick={guide.show}>
+            <LifeBuoy /> Guía
+          </button>
           <button className="a-logout" onClick={logout} title={user.email ?? ""}>
             <LogOut /> Salir
           </button>
@@ -95,6 +101,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         </Link>
       </div>
 
+      <Guide open={guide.open} onClose={guide.close} />
       <main className="a-main">
         {path !== "/admin/pedidos" && <div className="a-demo">
           <FlaskConical />
@@ -143,6 +150,9 @@ function Shell({ children }: { children: React.ReactNode }) {
             <Link href="/" target="_blank">
               <ExternalLink /> Ver la web
             </Link>
+            <button onClick={guide.show}>
+              <LifeBuoy /> Guía
+            </button>
           </div>
         </>
       )}

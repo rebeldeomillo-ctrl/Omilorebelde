@@ -28,7 +28,7 @@ export function Footer() {
         </div>
         <nav className="s-footer-nav" aria-label="Pie">
           <Link href="/carta">Carta</Link>
-          <Link href="/tienda">Tienda 3D</Link>
+          <Link href="/tienda">Ver tienda</Link>
           <Link href="/encargar">Encargar</Link>
           <Link href="/admin" className="muted">
             Acceso equipo

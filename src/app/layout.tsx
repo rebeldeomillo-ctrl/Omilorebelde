@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     type: "website",
     images: ["/img/p/tarta_ferrero.webp"],
   },
-  icons: { icon: "/icon.svg" },
 };
 
 /** Ficha de negocio local para Google (datos estructurados). Solo datos confirmados. */

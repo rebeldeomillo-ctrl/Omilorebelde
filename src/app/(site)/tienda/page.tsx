@@ -4,7 +4,7 @@ export const revalidate = 60;
 import { Store } from "@/components/store/Store";
 
 export const metadata: Metadata = {
-  title: "Tienda 3D",
+  title: "Ver tienda",
   description: "Recorre la tienda de O Millo Rebelde en 3D: tartas, pan, cookies y salado.",
   alternates: { canonical: "/tienda" },
 };

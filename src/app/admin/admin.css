@@ -1670,3 +1670,23 @@ select.a-input {
 
 .a-login-google{background:#fff;color:#161314;box-shadow:0 0 0 1px rgba(42,26,31,.14),0 8px 20px rgba(42,26,31,.08)}
 .a-login-or{margin:2px 0 0;text-align:center;font-size:13px;opacity:.55}
+
+/* guía de bienvenida */
+.a-guide-scrim{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;background:rgba(22,19,20,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.a-guide{position:relative;width:min(440px,100%);padding:30px 28px 24px;border-radius:26px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 90px rgba(22,19,20,.3);display:flex;flex-direction:column;gap:10px}
+.a-guide h2{margin:4px 0 0;font-size:26px;letter-spacing:-.03em}
+.a-guide-text{margin:0;font-size:16px;line-height:1.45;color:rgba(22,19,20,.72)}
+.a-guide-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#161314;color:#fff;margin-top:6px}
+.a-guide-ico svg{width:24px;height:24px}
+.a-guide-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(22,19,20,.06);display:grid;place-items:center;cursor:pointer}
+.a-guide-x svg{width:18px;height:18px}
+.a-guide-dots{display:flex;gap:6px;margin-top:10px}
+.a-guide-dots i{width:8px;height:8px;border-radius:50%;background:rgba(22,19,20,.15);transition:all .25s}
+.a-guide-dots i.on{width:24px;border-radius:99px;background:#b4375f}
+.a-guide-nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.a-guide-nav button{height:46px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+.a-guide-nav svg{width:18px;height:18px}
+.a-guide-back{background:rgba(22,19,20,.06);color:#161314}
+.a-guide-back:disabled{opacity:.35;cursor:default}
+.a-guide-next{background:#161314;color:#fff;flex:1;justify-content:center}
+.a-more button{display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;color:inherit;padding:12px 14px;width:100%;cursor:pointer}

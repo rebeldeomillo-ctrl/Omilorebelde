@@ -35,14 +35,14 @@ export function CartSheet() {
               <ShoppingBag />
             </div>
             <p>
-              Elige una tarta en la <b>carta</b> o paséate por la <b>tienda 3D</b>.
+              Elige una tarta en la <b>carta</b> o paséate por la <b>tienda</b>.
             </p>
             <div className="cart-empty-cta">
               <Link href="/carta" className="btn btn-dark btn-sm" onClick={() => setOpen(false)}>
                 Ver la carta
               </Link>
               <Link href="/tienda" className="btn btn-ghost-dark btn-sm" onClick={() => setOpen(false)}>
-                Tienda 3D
+                Ver tienda
               </Link>
             </div>
           </div>

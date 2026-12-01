@@ -10,7 +10,7 @@ import { INSTAGRAM_URL } from "@/data/business";
 
 const NAV = [
   { href: "/carta", label: "Carta" },
-  { href: "/tienda", label: "Tienda 3D" },
+  { href: "/tienda", label: "Ver tienda" },
   { href: "/encargar", label: "Encargar" },
   { href: "/#local", label: "El local" },
 ];

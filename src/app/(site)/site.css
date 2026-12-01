@@ -3055,3 +3055,8 @@
   .hero-facts li{flex-direction:row;align-items:baseline;gap:10px;padding:13px 16px;flex-wrap:wrap}
 }
 @media (max-width:820px){.hero-art{margin-top:14px}}
+
+/* aviso de cookies */
+.cookie-bar{position:fixed;z-index:120;left:16px;right:16px;bottom:16px;margin:auto;max-width:640px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:16px 18px;border-radius:var(--r-lg);background:rgba(255,255,255,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(22,19,20,.08);box-shadow:var(--shadow-lift)}
+.cookie-bar p{margin:0;font-size:14.5px;line-height:1.4;flex:1;min-width:220px}
+.cookie-bar div{display:flex;gap:8px}

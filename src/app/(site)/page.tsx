@@ -46,7 +46,7 @@ export default async function Home() {
                 Pedir ahora <ArrowRight />
               </Link>
               <Link href="/tienda" className="btn btn-glass">
-                <Box /> Entrar en la tienda 3D
+                <Box /> Ver la tienda
               </Link>
             </div>
           </div>
@@ -127,7 +127,7 @@ export default async function Home() {
         <div className="teaser-bg" aria-hidden />
         <div className="wrap teaser-inner">
           <div className="teaser-copy">
-            <p className="eyebrow eyebrow-light rv">03 — Tienda 3D</p>
+            <p className="eyebrow eyebrow-light rv">03 — La tienda</p>
             <h2 className="sec-title rv">
               Entra en la tienda <span className="hl-maiz">sin salir de casa</span>
             </h2>
@@ -160,7 +160,7 @@ export default async function Home() {
         </h2>
         <ol className="how-steps">
           {[
-            ["Elige", "tu tarta en la carta o en la tienda 3D."],
+            ["Elige", "tu tarta en la carta o en la tienda."],
             ["Ajusta", "tamaño, cantidad y el texto si lo quieres."],
             ["Reserva", "el día de recogida, con 48 h de antelación."],
             ["Recoge", "en el local cuando Marta te lo confirme."],
