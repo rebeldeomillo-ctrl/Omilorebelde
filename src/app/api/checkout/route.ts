@@ -80,7 +80,7 @@ export async function POST(req: Request) {
     return Response.json({ url: session.url, number });
   } catch (e) {
     if (e instanceof OrderError) return Response.json({ error: e.message }, { status: 400 });
-    console.error("checkout", e);
+    console.error("checkout", e instanceof Error ? e.message : e);
     return Response.json({ error: "No se pudo iniciar el pago. Inténtalo de nuevo." }, { status: 500 });
   }
 }

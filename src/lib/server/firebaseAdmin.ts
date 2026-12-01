@@ -37,8 +37,15 @@ function getApp(): App {
   return app;
 }
 
+let store: Firestore | null = null;
 export function db(): Firestore {
-  return getFirestore(getApp());
+  if (store) return store;
+  store = getFirestore(getApp());
+  try {
+    // los campos opcionales vacíos (nota, email…) se omiten en vez de dar error
+    store.settings({ ignoreUndefinedProperties: true });
+  } catch {}
+  return store;
 }
 
 export function adminAuth(): Auth {

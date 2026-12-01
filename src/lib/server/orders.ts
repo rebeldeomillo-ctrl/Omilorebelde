@@ -3,6 +3,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { PRODUCTS } from "@/data/products";
 import { BUSINESS } from "@/data/business";
 import { db } from "./firebaseAdmin";
+import { sendOrderEmails } from "./email";
 
 /** Línea que manda el navegador: solo identificadores y cantidad. El precio lo pone el servidor. */
 export interface ClientLine {
@@ -89,11 +90,11 @@ export async function nextOrderNumber(): Promise<string> {
  */
 export async function markOrderPaid(orderId: string, info: { sessionId: string; paymentIntent?: string | null; amountTotal?: number | null; email?: string | null }) {
   const orderRef = db().collection("orders").doc(orderId);
-  await db().runTransaction(async (tx) => {
+  const justPaid = await db().runTransaction(async (tx) => {
     const snap = await tx.get(orderRef);
-    if (!snap.exists) return;
+    if (!snap.exists) return false;
     const o = snap.data()!;
-    if (o.paid) return;
+    if (o.paid) return false;
     tx.update(orderRef, {
       paid: true,
       paymentStatus: "pagado",
@@ -122,5 +123,10 @@ export async function markOrderPaid(orderId: string, info: { sessionId: string; 
       { paidOrders: FieldValue.increment(1), revenue: FieldValue.increment(o.total ?? 0) },
       { merge: true },
     );
+    return true;
   });
+  if (justPaid) {
+    const o = (await orderRef.get()).data();
+    if (o) await sendOrderEmails(o as never).catch((e) => console.error("email", e));
+  }
 }
