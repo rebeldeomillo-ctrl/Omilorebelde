@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && (node scripts/diag.mjs || true)",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
@@ -30,5 +30,8 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "overrides": {
+    "jose": "5.10.0"
   }
 }
