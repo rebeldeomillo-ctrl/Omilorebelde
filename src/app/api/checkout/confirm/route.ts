@@ -4,6 +4,7 @@ import { db, firebaseReady } from "@/lib/server/firebaseAdmin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 /** La página de "pago correcto" pregunta aquí. Verifica con Stripe (no se fía del navegador). */
 export async function GET(req: Request) {

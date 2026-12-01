@@ -30,6 +30,7 @@ async function reconcilePending() {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 const STATUSES = ["pendiente_pago", "nuevo", "confirmado", "obrador", "listo", "entregado", "cancelado"] as const;
 

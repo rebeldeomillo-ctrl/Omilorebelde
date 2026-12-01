@@ -43,7 +43,7 @@ export function db(): Firestore {
   store = getFirestore(getApp());
   try {
     // los campos opcionales vacíos (nota, email…) se omiten en vez de dar error
-    store.settings({ ignoreUndefinedProperties: true });
+    store.settings({ ignoreUndefinedProperties: true, preferRest: true }); // REST: arranca mucho más rápido en Vercel
   } catch {}
   return store;
 }

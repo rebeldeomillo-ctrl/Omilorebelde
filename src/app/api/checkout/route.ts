@@ -5,6 +5,7 @@ import { minPickupDate, nextOrderNumber, OrderError, priceLines, validateCustome
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 interface Body {
   lines: ClientLine[];

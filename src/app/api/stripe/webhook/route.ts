@@ -5,6 +5,7 @@ import { db } from "@/lib/server/firebaseAdmin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 /** Stripe avisa aquí cuando un pago se completa o caduca. */
 export async function POST(req: Request) {

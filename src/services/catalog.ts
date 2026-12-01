@@ -55,7 +55,7 @@ export async function startCheckout(req: OrderRequest): Promise<{ ok: true; url:
       }),
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.url) return { ok: false, error: d.error ?? "No se pudo iniciar el pago." };
+    if (!r.ok || !d.url) return { ok: false, error: d.error ?? `No se pudo iniciar el pago (código ${r.status}).` };
     return { ok: true, url: d.url };
   } catch {
     return { ok: false, error: "Sin conexión. Inténtalo de nuevo." };
