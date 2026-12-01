@@ -182,7 +182,7 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
   ceil.position.y = H;
   scene.add(ceil);
 
-  // paredes: lienzo con degradado crema + zócalo de madera clara
+  // paredes: mármol blanco con vetas grises (como el local) + rodapié de madera clara
   const wallCanvas = document.createElement("canvas");
   wallCanvas.width = 2048;
   wallCanvas.height = Math.round((2048 * H) / (2 * R));
@@ -190,52 +190,71 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
     const g = wallCanvas.getContext("2d")!;
     const W = wallCanvas.width,
       Hh = wallCanvas.height;
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
     const grd = g.createLinearGradient(0, 0, 0, Hh);
     grd.addColorStop(0, T.wallTop);
     grd.addColorStop(1, T.wallBottom);
     g.fillStyle = grd;
     g.fillRect(0, 0, W, Hh);
-    // textura de yeso muy sutil
-    for (let i = 0; i < 9000; i++) {
-      g.fillStyle = `rgba(${Math.random() < 0.5 ? "255,255,255" : "150,120,80"},${Math.random() * 0.035})`;
-      g.fillRect(Math.random() * W, Math.random() * Hh, 2, 2);
+    // nubes muy suaves del mármol
+    for (let i = 0; i < 60; i++) {
+      const x = rnd() * W,
+        y = rnd() * Hh,
+        r = 80 + rnd() * 260;
+      const cg = g.createRadialGradient(x, y, 0, x, y, r);
+      cg.addColorStop(0, `rgba(205,205,210,${0.05 + rnd() * 0.05})`);
+      cg.addColorStop(1, "rgba(205,205,210,0)");
+      g.fillStyle = cg;
+      g.fillRect(x - r, y - r, 2 * r, 2 * r);
     }
-    const zh = (T.wainscotHeight / H) * Hh;
-    // tablillas verticales de madera clara, dibujadas (limpias y sin repeticiones raras)
-    const plank = 46;
-    for (let x = 0, k = 0; x < W; x += plank, k++) {
-      const tone = 0.94 + ((k * 37) % 11) / 110;
-      const pg = g.createLinearGradient(x, 0, x + plank, 0);
-      pg.addColorStop(0, `rgba(${Math.round(222 * tone)},${Math.round(190 * tone)},${Math.round(150 * tone)},1)`);
-      pg.addColorStop(0.5, `rgba(${Math.round(232 * tone)},${Math.round(203 * tone)},${Math.round(165 * tone)},1)`);
-      pg.addColorStop(1, `rgba(${Math.round(214 * tone)},${Math.round(182 * tone)},${Math.round(142 * tone)},1)`);
-      g.fillStyle = pg;
-      g.fillRect(x, Hh - zh, plank, zh);
-      // veta muy suave
-      g.strokeStyle = "rgba(150,105,60,.08)";
-      g.lineWidth = 1;
-      for (let v = 0; v < 3; v++) {
-        g.beginPath();
-        const vx = x + 8 + v * 12 + ((k * 7) % 5);
-        g.moveTo(vx, Hh - zh);
-        g.bezierCurveTo(vx + 3, Hh - zh * 0.66, vx - 3, Hh - zh * 0.33, vx + 2, Hh);
-        g.stroke();
+    // vetas diagonales: una principal y ramas finas
+    const vein = (x0: number, y0: number, len: number, w: number, a: number) => {
+      let x = x0,
+        y = y0,
+        ang = -0.9 + rnd() * 0.5;
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let k = 0; k < len; k++) {
+        ang += (rnd() - 0.5) * 0.5;
+        x += Math.cos(ang) * 14;
+        y -= Math.sin(ang) * 14 * -1;
+        g.lineTo(x, y);
+        if (rnd() < 0.05 && w > 1.2) {
+          g.stroke();
+          vein(x, y, len * 0.35, w * 0.5, a * 0.8);
+          g.beginPath();
+          g.moveTo(x, y);
+        }
       }
-      g.fillStyle = "rgba(110,70,35,.28)";
-      g.fillRect(x, Hh - zh, 1.5, zh);
+      g.strokeStyle = `rgba(120,122,130,${a})`;
+      g.lineWidth = w;
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      g.shadowColor = "rgba(120,122,130,.35)";
+      g.shadowBlur = w * 3;
+      g.stroke();
+      g.shadowBlur = 0;
+    };
+    for (let i = 0; i < 16; i++) vein(rnd() * W, rnd() * Hh * 0.6 - 60, 40 + rnd() * 70, 1.4 + rnd() * 2.6, 0.18 + rnd() * 0.22);
+    for (let i = 0; i < 40; i++) vein(rnd() * W, rnd() * Hh, 10 + rnd() * 30, 0.6 + rnd() * 0.8, 0.12 + rnd() * 0.12);
+    // juntas de las placas de mármol
+    const slab = W / 6;
+    for (let x = slab; x < W; x += slab) {
+      g.fillStyle = "rgba(150,150,158,.22)";
+      g.fillRect(x, 0, 1.5, Hh);
+      g.fillStyle = "rgba(255,255,255,.6)";
+      g.fillRect(x + 1.5, 0, 1, Hh);
     }
-    // luz cálida que cae sobre el zócalo
+    // rodapié de madera clara
+    const zh = Math.max(14, (0.09 / H) * Hh);
     const zg = g.createLinearGradient(0, Hh - zh, 0, Hh);
-    zg.addColorStop(0, "rgba(255,245,225,.25)");
-    zg.addColorStop(1, "rgba(80,45,15,.12)");
+    zg.addColorStop(0, "#e2c39c");
+    zg.addColorStop(1, "#c9a274");
     g.fillStyle = zg;
     g.fillRect(0, Hh - zh, W, zh);
-    g.restore();
-    // remate del zócalo
-    g.fillStyle = "#b98e60";
-    g.fillRect(0, Hh - zh - 10, W, 12);
-    g.fillStyle = "rgba(255,255,255,.5)";
-    g.fillRect(0, Hh - zh - 10, W, 2);
+    g.fillStyle = "rgba(255,255,255,.55)";
+    g.fillRect(0, Hh - zh, W, 2);
   }
   const wallTex = track(new THREE.CanvasTexture(wallCanvas));
   wallTex.colorSpace = THREE.SRGBColorSpace;
@@ -249,6 +268,31 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
     m.rotation.y = w.yaw;
     scene.add(m);
   }
+
+  // guirnalda de flores del local, colgando en lo alto de cada muro (si la imagen no carga, se omite)
+  if (T.garland)
+    tex(T.garland)
+      .then((gt) => {
+        const img = gt.image as { width: number; height: number };
+        const N = 4; // varias guirnaldas seguidas por muro, como en el local
+        const gw = (2 * R * 1.04) / N;
+        const gh = (gw * img.height) / img.width;
+        const geo = track(new THREE.PlaneGeometry(gw, gh));
+        const mat = track(new THREE.MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, alphaTest: 0.02 }));
+        for (const cat of RING) {
+          const w = wall(cat);
+          for (let k = 0; k < N; k++) {
+            const m = new THREE.Mesh(geo, mat);
+            const x = -R * 1.04 + gw * (k + 0.5);
+            m.position.copy(w.at(x, H - gh / 2 - 0.04 - (k % 2) * 0.06, 0.06 + k * 0.002));
+            m.rotation.y = w.yaw;
+            if (k % 2) m.scale.x = -1; // espejo alterno para que no se note la repetición
+            m.renderOrder = 2;
+            scene.add(m);
+          }
+        }
+      })
+      .catch(() => {});
 
   /* ───── utilidades de dibujo ───── */
   const radial = (inner: string, outer: string) => {
@@ -492,6 +536,7 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   /* ───── tamaño ───── */
+  let needsRender = true; // declarado antes de resize(): si no, el 3D falla al arrancar en algunos navegadores
   const resize = () => {
     const parent = o.canvas.parentElement!;
     const w = parent.clientWidth,
@@ -595,7 +640,6 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
   let raf = 0;
   let last = performance.now();
   let readySent = false;
-  let needsRender = true;
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
