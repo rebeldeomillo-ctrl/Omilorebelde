@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, MapPin, Clock, Instagram, Box } from "lucide-react";
-import { getProducts } from "@/services/catalog";
+import { getProducts } from "@/services/catalogServer";
+export const revalidate = 60;
 import { BUSINESS, INSTAGRAM_URL, MAPS_URL } from "@/data/business";
 import { Ring } from "@/components/site/Wordmark";
 import { Footer } from "@/components/site/Footer";

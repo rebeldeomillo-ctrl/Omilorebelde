@@ -53,7 +53,7 @@ function Brand() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() ?? "/admin";
-  const { state, resetDemo } = useAdmin();
+  const { state, resetDemo, saveState, saveError } = useAdmin();
   const { user, logout } = useAdminAuth();
   const [more, setMore] = useState(false);
   const newOrders = state.orders.filter((o) => o.status === "nuevo").length;
@@ -98,13 +98,21 @@ function Shell({ children }: { children: React.ReactNode }) {
       <main className="a-main">
         {path !== "/admin/pedidos" && <div className="a-demo">
           <FlaskConical />
-          <span>Sección en pruebas · los pedidos reales están en «Pedidos web»</span>
+          <span>
+            {saveError
+              ? saveError
+              : saveState === "saving"
+                ? "Guardando cambios…"
+                : saveState === "saved"
+                  ? "Guardado · la web ya está actualizada"
+                  : "Productos y pedidos web se guardan en la nube. Encargos manuales, facturas e inventario, en este navegador."}
+          </span>
           <button
             onClick={() => {
-              if (confirm("¿Volver a los datos de prueba iniciales? Se perderán los cambios hechos aquí.")) resetDemo();
+              if (confirm("¿Vaciar encargos manuales, facturas, clientes e inventario de este navegador? Los productos y los pedidos web no se tocan.")) resetDemo();
             }}
           >
-            Restaurar demo
+            Vaciar datos locales
           </button>
         </div>}
         {children}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getProducts } from "@/services/catalog";
+import { getProducts } from "@/services/catalogServer";
+export const revalidate = 60;
 import { Store } from "@/components/store/Store";
 
 export const metadata: Metadata = {

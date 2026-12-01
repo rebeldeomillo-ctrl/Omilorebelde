@@ -5,7 +5,8 @@
  * Para conectar el backend: sustituir `load`/`persist` y cada acción por
  * llamadas a la API manteniendo los mismos nombres y tipos.
  */
-import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useAdminAuth } from "./adminAuth";
 import type {
   BusinessSettings,
   Customer,
@@ -17,17 +18,7 @@ import type {
   StockMove,
   Supplier,
 } from "@/types";
-import { PRODUCTS } from "@/data/products";
 import { BUSINESS } from "@/data/business";
-import {
-  demoCounterSales,
-  demoCustomers,
-  demoInvoices,
-  demoMoves,
-  demoOrders,
-  demoStock,
-  demoSuppliers,
-} from "@/data/demo";
 
 export interface AdminState {
   products: Product[];
@@ -115,44 +106,90 @@ function reducer(s: AdminState, a: Action): AdminState {
 
 export function initialAdminState(): AdminState {
   return {
-    products: PRODUCTS.map((p) => ({ ...p })),
-    orders: demoOrders(),
-    customers: demoCustomers(),
-    stock: demoStock(),
-    moves: demoMoves(),
-    suppliers: demoSuppliers(),
-    invoices: demoInvoices(),
+    // El panel arranca a cero: sin datos de ejemplo. El catálogo llega del servidor.
+    products: [],
+    orders: [],
+    customers: [],
+    stock: [],
+    moves: [],
+    suppliers: [],
+    invoices: [],
     settings: structuredClone(BUSINESS),
-    counterSales: demoCounterSales(),
+    counterSales: [0, 0, 0, 0, 0, 0, 0],
   };
 }
 
-const KEY = "omr-admin-v1";
+const KEY = "omr-admin-v2";
 
 interface Ctx {
   state: AdminState;
   ready: boolean;
   dispatch: React.Dispatch<Action>;
   resetDemo: () => void;
+  saveState: "idle" | "saving" | "saved" | "error";
+  saveError: string | null;
 }
 const AdminCtx = createContext<Ctx | null>(null);
 
 export function AdminStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, initialAdminState);
   const [ready, setReady] = useState(false);
+  const { api } = useAdminAuth();
+  const [catalogLoaded, setCatalogLoaded] = useState(false);
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const lastSaved = useRef<string>("");
+  const latest = useRef(state);
+  latest.current = state;
 
+  // 1) estado local (encargos manuales, facturas, inventario) + 2) catálogo desde la nube
   useEffect(() => {
+    let local: Partial<AdminState> = {};
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) dispatch({ type: "reset", state: { ...initialAdminState(), ...JSON.parse(raw) } });
+      if (raw) local = JSON.parse(raw);
     } catch {}
+    dispatch({ type: "reset", state: { ...initialAdminState(), ...local, products: [] } });
     setReady(true);
+    api("/api/admin/products")
+      .then((r) => r.json())
+      .then((d) => {
+        const products: Product[] = Array.isArray(d.products) ? d.products : [];
+        lastSaved.current = JSON.stringify(products);
+        dispatch({ type: "reset", state: { ...latest.current, products } });
+        setCatalogLoaded(true);
+      })
+      .catch(() => setSaveError("No se pudo cargar el catálogo."));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // cada cambio en productos se guarda en la nube y la web se actualiza sola
+  useEffect(() => {
+    if (!catalogLoaded) return;
+    const json = JSON.stringify(state.products);
+    if (json === lastSaved.current) return;
+    setSaveState("saving");
+    const t = setTimeout(async () => {
+      try {
+        const r = await api("/api/admin/products", { method: "PUT", body: json });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error ?? "No se pudo guardar.");
+        lastSaved.current = JSON.stringify(d.products);
+        if (JSON.stringify(latest.current.products) === json) dispatch({ type: "reset", state: { ...latest.current, products: d.products } });
+        setSaveError(null);
+        setSaveState("saved");
+      } catch (e) {
+        setSaveError(e instanceof Error ? e.message : "No se pudo guardar.");
+        setSaveState("error");
+      }
+    }, 900);
+    return () => clearTimeout(t);
+  }, [state.products, catalogLoaded, api]);
 
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify(state));
+      localStorage.setItem(KEY, JSON.stringify({ ...state, products: [] }));
     } catch {
       // Fotos grandes pueden llenar el almacenamiento local: se ignora en la demo.
     }
@@ -167,10 +204,12 @@ export function AdminStoreProvider({ children }: { children: React.ReactNode }) 
         try {
           localStorage.removeItem(KEY);
         } catch {}
-        dispatch({ type: "reset", state: initialAdminState() });
+        dispatch({ type: "reset", state: { ...initialAdminState(), products: latest.current.products } });
       },
+      saveState,
+      saveError,
     }),
-    [state, ready],
+    [state, ready, saveState, saveError],
   );
   return <AdminCtx.Provider value={value}>{children}</AdminCtx.Provider>;
 }

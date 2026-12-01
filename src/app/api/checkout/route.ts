@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const lines = priceLines(body.lines);
+    const lines = await priceLines(body.lines);
     const customer = validateCustomer(body.customer ?? {});
     const pickupDate = String(body.pickupDate ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(pickupDate) || pickupDate < minPickupDate())

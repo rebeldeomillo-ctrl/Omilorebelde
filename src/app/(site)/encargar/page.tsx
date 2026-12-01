@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getProducts, getBusiness } from "@/services/catalog";
+import { getBusiness } from "@/services/catalog";
+import { getProducts } from "@/services/catalogServer";
+export const revalidate = 60;
 import { OrderWizard } from "@/components/order/OrderWizard";
 import { Footer } from "@/components/site/Footer";
 

@@ -1,9 +1,9 @@
 import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
-import { PRODUCTS } from "@/data/products";
 import { BUSINESS } from "@/data/business";
 import { db } from "./firebaseAdmin";
 import { sendOrderEmails } from "./email";
+import { readCatalog, SEED } from "./catalogStore";
 
 /** Línea que manda el navegador: solo identificadores y cantidad. El precio lo pone el servidor. */
 export interface ClientLine {
@@ -27,7 +27,8 @@ export interface PricedLine {
 export class OrderError extends Error {}
 
 /** Valida y pone precio a cada línea con el catálogo del servidor (nunca con lo que llega del navegador). */
-export function priceLines(lines: ClientLine[]): PricedLine[] {
+export async function priceLines(lines: ClientLine[]): Promise<PricedLine[]> {
+  const PRODUCTS = (await readCatalog()) ?? SEED;
   if (!Array.isArray(lines) || lines.length === 0) throw new OrderError("El pedido está vacío.");
   if (lines.length > 40) throw new OrderError("Demasiadas líneas en el pedido.");
   return lines.map((l) => {
