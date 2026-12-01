@@ -1,6 +1,8 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
+  GoogleAuthProvider,
+  signInWithPopup,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -73,6 +75,14 @@ function Login() {
     }
     setBusy(false);
   };
+  const google = async () => {
+    setMsg(null);
+    try {
+      await signInWithPopup(clientAuth(), new GoogleAuthProvider());
+    } catch {
+      setMsg("No se pudo entrar con Google. Inténtalo de nuevo.");
+    }
+  };
   const reset = async () => {
     if (!email.trim()) return setMsg("Escribe tu email y vuelve a pulsar.");
     try {
@@ -93,6 +103,10 @@ function Login() {
           O Millo <span>Rebelde</span>
         </div>
         <p className="a-sub">Panel de gestión · solo administración</p>
+        <button type="button" className="a-login-btn a-login-google" onClick={google}>
+          Entrar con Google
+        </button>
+        <p className="a-login-or">o con email y contraseña</p>
         <label className="a-field">
           <span>Email</span>
           <input className="a-input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />

@@ -1667,3 +1667,6 @@ select.a-input {
 .a-logout{display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;cursor:pointer;opacity:.75;padding:8px 0}
 .a-logout svg{width:18px;height:18px}
 .spin{animation:aspin 1s linear infinite}@keyframes aspin{to{transform:rotate(360deg)}}
+
+.a-login-google{background:#fff;color:#2a1a1f;box-shadow:0 0 0 1px rgba(42,26,31,.14),0 8px 20px rgba(42,26,31,.08)}
+.a-login-or{margin:2px 0 0;text-align:center;font-size:13px;opacity:.55}
