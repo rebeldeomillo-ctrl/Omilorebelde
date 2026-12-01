@@ -4,8 +4,9 @@ import { CatalogView } from "@/components/carta/CatalogView";
 import { Footer } from "@/components/site/Footer";
 
 export const metadata: Metadata = {
-  title: "Carta",
-  description: "Tartas por encargo, pan, cookies y salado de O Millo Rebelde, en Vigo.",
+  title: "Carta: tartas, pan artesano y empanada",
+  description: "Carta de O Millo Rebelde, pastelería y panadería en Vigo: tartas por encargo desde 24 €, pan artesano y empanada gallega. Con precios.",
+  alternates: { canonical: "/carta" },
 };
 
 export default async function CartaPage() {

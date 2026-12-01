@@ -5,8 +5,9 @@ import { OrderWizard } from "@/components/order/OrderWizard";
 import { Footer } from "@/components/site/Footer";
 
 export const metadata: Metadata = {
-  title: "Encargar una tarta",
-  description: "Encarga tu tarta en O Millo Rebelde: elige, tamaño, fecha de recogida con 48 h y listo.",
+  title: "Encargar tarta online en Vigo",
+  description: "Encarga tu tarta online en Vigo: elige tarta, fecha de recogida con 48 h y paga con tarjeta. Recogida en O Calvario.",
+  alternates: { canonical: "/encargar" },
 };
 
 export default async function EncargarPage() {
