@@ -25,25 +25,25 @@ export default async function Home() {
         </div>
         <div className="hero-inner wrap">
           <p className="hero-kicker rv">
-            <span className="dot" /> Panadería artesanal · Tartas por encargo · Vigo
+            <span className="dot" /> Novedad de diciembre · Hecha en Vigo
           </p>
           <h1 className="hero-logo hero-cta-title">
             <span className="hl1">
-              <span className="word">Encarga tu</span>
+              <span className="word">Llega</span>
             </span>
             <span className="hl2">
-              <span className="word">tarta ahora</span>
+              <span className="word">La Malcriada</span>
             </span>
           </h1>
           <HeroArt />
           <div className="hero-foot">
             <p className="hero-lead rv">
-              Hecha a mano en Vigo. Elige, paga online y <b className="hl-maiz">recógela en 48 h</b> o{" "}
-              <b className="hl-maiz">te la llevamos a casa</b>.
+              Borde de galleta, corona de crema y <b className="hl-maiz">corazón red velvet</b>. La tarta de la que va a
+              hablar todo Vigo estas fiestas. Encárgala hoy y recógela en el Calvario, o <b className="hl-maiz">te la llevamos a casa</b>.
             </p>
             <div className="hero-ctas rv">
-              <Link href="/encargar" className="btn">
-                Pedir ahora <ArrowRight />
+              <Link href="/encargar?p=novedad-diciembre" className="btn">
+                Encargar La Malcriada <ArrowRight />
               </Link>
               <Link href="/tienda" className="btn btn-glass">
                 <Box /> Ver la tienda
@@ -52,12 +52,12 @@ export default async function Home() {
           </div>
           <ul className="hero-facts rv" aria-label="Cómo funciona">
             <li>
-              <b>48 h</b>
-              <span>de antelación y tu tarta está lista</span>
+              <b>Lista en 48 h</b>
+              <span>la hacemos a mano para ti, no hay stock</span>
             </li>
             <li>
               <b>Recogida o a domicilio</b>
-              <span>en José Antela Conde 7 o en tu casa, en Vigo</span>
+              <span>en el Calvario (José Antela Conde 7) o en tu casa</span>
             </li>
             <li>
               <b>Pago seguro</b>

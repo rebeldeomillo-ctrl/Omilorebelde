@@ -46,7 +46,7 @@ export function HeroArt() {
   return (
     <div className="hero-art" ref={ref} aria-hidden>
       <div className="hero-cake">
-        <Image src="/img/p/tarta_ferrero.webp" alt="" width={900} height={1017} priority sizes="(max-width: 760px) 62vw, 30vw" />
+        <Image src="/img/p/malcriada.webp" alt="" width={1400} height={1010} priority sizes="(max-width: 760px) 62vw, 30vw" />
       </div>
       <div className="hero-stamp">
         <svg viewBox="0 0 200 200">
@@ -62,8 +62,8 @@ export function HeroArt() {
         </span>
       </div>
       <div className="hero-tag">
-        <b>Tarta Ferrero</b>
-        <span>22 cm · 30 €</span>
+        <b>La Malcriada</b>
+        <span>La novedad de la casa</span>
       </div>
     </div>
   );

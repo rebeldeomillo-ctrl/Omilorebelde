@@ -26,7 +26,7 @@ function html(o: OrderMail, forShop: boolean) {
         `<tr><td style="padding:8px 0;border-bottom:1px solid #f0e4e6">${l.qty}× <b>${esc(l.name)}</b><br><span style="color:#8a747a;font-size:13px">${esc(l.sizeLabel)}${l.note ? " · «" + esc(l.note) + "»" : ""}</span></td><td style="padding:8px 0;border-bottom:1px solid #f0e4e6;text-align:right;white-space:nowrap">${eur(l.unitPrice * l.qty)}</td></tr>`,
     )
     .join("");
-  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fbfaf8;padding:24px;color:#161314">
+  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fdf7f8;padding:24px;color:#40222d">
   <div style="max-width:520px;margin:auto;background:#fff;border-radius:24px;padding:28px 26px">
     <img src="https://omillorebelde.com/img/logo-email.png" width="230" alt="O Millo Rebelde · Gourmet Delicatessen" style="display:block;width:230px;max-width:70%;height:auto;margin:0 auto 6px">
     <h1 style="font-size:24px;margin:18px 0 6px">${forShop ? "Nuevo pedido pagado" : "¡Gracias, " + esc(o.customer.name.split(" ")[0]) + "!"}</h1>
