@@ -35,6 +35,29 @@ try {
     initializeApp({ credential: cert(JSON.parse(sa)) });
     const fs = getFirestore();
     fs.settings({ preferRest: true });
+    // Datos del negocio: lo que Marta ya rellenó en Stripe se copia al panel (solo donde ponía "Pendiente").
+    try {
+      const bp = acct?.business_profile ?? {};
+      const addr = bp.support_address ?? acct?.company?.address ?? acct?.individual?.address ?? {};
+      const found = {
+        phone: bp.support_phone ?? acct?.company?.phone ?? acct?.individual?.phone ?? null,
+        email: bp.support_email ?? acct?.email ?? null,
+        postalCode: addr.postal_code ?? null,
+      };
+      const ref = fs.collection("adminState").doc("main");
+      const st = (await ref.get()).data()?.state;
+      if (st?.settings) {
+        const filled = [];
+        for (const [k, v] of Object.entries(found)) {
+          if (v && (!st.settings[k] || st.settings[k] === "Pendiente")) { st.settings[k] = String(v); filled.push(k); }
+        }
+        if (st.settings.pickupMethods) st.settings.pickupMethods.domicilio = true;
+        await ref.set({ state: st, updatedAt: new Date().toISOString() }, { merge: true });
+        console.log(`[stripe-sync] negocio en Stripe: nombre=${bp.name ? "sí" : "no"} teléfono=${found.phone ? "sí" : "no"} email=${found.email ? "sí" : "no"} cp=${found.postalCode ? "sí" : "no"} nif=${acct?.company?.tax_id_provided || acct?.individual?.id_number_provided ? "entregado a Stripe (no se puede leer)" : "no"} · copiados al panel: ${filled.join(", ") || "ninguno nuevo"}`);
+      }
+    } catch (e) {
+      console.log("[stripe-sync] datos de negocio:", String(e?.message).slice(0, 120));
+    }
     const products = (await fs.collection("catalog").doc("main").get()).data()?.products ?? [];
     let n = 0;
     for (const p of products) {

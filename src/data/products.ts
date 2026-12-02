@@ -98,7 +98,7 @@ export const PRODUCTS: Product[] = [
     description: "La novedad: cheesecake con borde de galleta, corona de crema y corazón de migas red velvet.",
     image: "/img/p/malcriada.webp",
     image3d: "/img/3d/malcriada.webp",
-    sizes: [{ id: "consultar", label: "Tarta entera", price: 45, servings: "Para compartir" }],
+    sizes: [{ id: "consultar", label: "20 cm", price: 45, servings: "Para compartir" }],
     servings: "Para compartir",
     allergens: [],
     vat: 10,

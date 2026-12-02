@@ -9,7 +9,7 @@ export const BUSINESS: BusinessSettings = {
   address: "Calle José Antela Conde 7, bajo",
   neighbourhood: "O Calvario",
   city: "Vigo",
-  postalCode: "Pendiente",
+  postalCode: "36205",
   phone: "Pendiente",
   email: "Pendiente",
   instagram: "o_millo_rebelde",
