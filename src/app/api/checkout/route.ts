@@ -1,6 +1,8 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { db, firebaseReady } from "@/lib/server/firebaseAdmin";
 import { siteUrl, stripe, stripeReady } from "@/lib/server/stripe";
+import { ensureStripeProduct } from "@/lib/server/stripeCatalog";
+import { readCatalog, SEED } from "@/lib/server/catalogStore";
 import { minPickupDate, nextOrderNumber, OrderError, priceLines, validateCustomer, type ClientLine } from "@/lib/server/orders";
 
 export const runtime = "nodejs";
@@ -32,6 +34,7 @@ export async function POST(req: Request) {
 
   try {
     const lines = await priceLines(body.lines);
+    const catalog = (await readCatalog()) ?? SEED;
     const customer = validateCustomer(body.customer ?? {});
     const pickupDate = String(body.pickupDate ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(pickupDate) || pickupDate < minPickupDate())
@@ -71,14 +74,21 @@ export async function POST(req: Request) {
       client_reference_id: ref.id,
       metadata: { orderId: ref.id, orderNumber: number },
       payment_intent_data: { metadata: { orderId: ref.id, orderNumber: number }, description: `Pedido ${number} · O Millo Rebelde` },
-      line_items: lines.map((l) => ({
-        quantity: l.qty,
-        price_data: {
-          currency: "eur",
-          unit_amount: Math.round(l.unitPrice * 100),
-          product_data: { name: l.name, description: l.sizeLabel },
-        },
-      })),
+      line_items: await Promise.all(
+        lines.map(async (l) => {
+          // el cobro queda asociado al producto del catálogo de Stripe; si no se puede, se cobra igual
+          const prod = catalog.find((x) => x.id === l.productId);
+          const stripeProduct = prod ? await ensureStripeProduct(prod, l.sizeId).catch(() => null) : null;
+          return {
+            quantity: l.qty,
+            price_data: {
+              currency: "eur",
+              unit_amount: Math.round(l.unitPrice * 100),
+              ...(stripeProduct ? { product: stripeProduct } : { product_data: { name: l.name, description: l.sizeLabel } }),
+            },
+          };
+        }),
+      ),
       success_url: `${base}/pedido/ok?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/encargar?desde=pedido&cancelado=1`,
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
