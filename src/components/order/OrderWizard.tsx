@@ -387,6 +387,10 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
           </div>
           {unpriced && <p className="sum-note">+ productos con precio a consultar</p>}
           <p className="sum-note">Precios con IVA incluido. Pago seguro con tarjeta a través de Stripe.</p>
+          <p className="sum-note">
+            Al pagar aceptas las <a href="/legal/condiciones" target="_blank" style={{ textDecoration: "underline" }}>condiciones de compra</a> y la{" "}
+            <a href="/legal/privacidad" target="_blank" style={{ textDecoration: "underline" }}>política de privacidad</a>.
+          </p>
           {payError && <p className="sum-note" role="alert" style={{ color: "#c0262d", fontWeight: 600 }}>{payError}</p>}
         </aside>
       </div>

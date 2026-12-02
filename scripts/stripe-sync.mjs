@@ -52,6 +52,9 @@ try {
           if (v && (!st.settings[k] || st.settings[k] === "Pendiente")) { st.settings[k] = String(v); filled.push(k); }
         }
         if (st.settings.pickupMethods) st.settings.pickupMethods.domicilio = true;
+        const legal = acct?.company?.name ?? acct?.business_profile?.name ?? null;
+        console.log(`[stripe-sync] razón social en Stripe: ${acct?.company?.name ?? "(no consta)"} · nombre comercial: ${acct?.business_profile?.name ?? "(no consta)"} · tipo: ${acct?.business_type ?? "?"}`);
+        if (acct?.company?.name && st.settings.legalName !== acct.company.name) { st.settings.legalName = acct.company.name; filled.push("legalName"); }
         await ref.set({ state: st, updatedAt: new Date().toISOString() }, { merge: true });
         console.log(`[stripe-sync] negocio en Stripe: nombre=${bp.name ? "sí" : "no"} teléfono=${found.phone ? "sí" : "no"} email=${found.email ? "sí" : "no"} cp=${found.postalCode ? "sí" : "no"} nif=${acct?.company?.tax_id_provided || acct?.individual?.id_number_provided ? "entregado a Stripe (no se puede leer)" : "no"} · copiados al panel: ${filled.join(", ") || "ninguno nuevo"}`);
       }

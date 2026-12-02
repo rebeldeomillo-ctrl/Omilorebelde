@@ -64,7 +64,7 @@ export function Tracking() {
   return (
     <div className="cookie-bar" role="dialog" aria-label="Cookies">
       <p>
-        Usamos cookies de <b>Meta</b> para medir nuestros anuncios. Puedes aceptarlas o rechazarlas.
+        Usamos cookies de <b>Meta</b> para medir nuestros anuncios. Puedes aceptarlas o rechazarlas. <a href="/legal/cookies" style={{ textDecoration: "underline" }}>Más información</a>
       </p>
       <div>
         <button className="btn btn-ghost-dark btn-sm" onClick={() => answer(false)}>

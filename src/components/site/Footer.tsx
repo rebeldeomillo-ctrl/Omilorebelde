@@ -39,7 +39,12 @@ export function Footer() {
       </div>
       <div className="s-footer-legal wrap">
         <span>© {new Date().getFullYear()} O Millo Rebelde · Vigo</span>
-        <span>Hecho a mano en O Calvario</span>
+        <span className="s-footer-legal-links">
+          <Link href="/legal/aviso-legal">Aviso legal</Link>
+          <Link href="/legal/privacidad">Privacidad</Link>
+          <Link href="/legal/cookies">Cookies</Link>
+          <Link href="/legal/condiciones">Condiciones de compra</Link>
+        </span>
       </div>
     </footer>
   );
