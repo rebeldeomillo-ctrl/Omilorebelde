@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CartaPage() {
-  const [products, categories] = [await getProducts(), getCategories()];
+  const products = await getProducts();
+  const categories = getCategories().filter((c) => products.some((p) => p.category === c.id));
   return (
     <main className="page">
       <section className="page-hero wrap">

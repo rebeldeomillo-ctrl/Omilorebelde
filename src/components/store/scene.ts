@@ -97,6 +97,12 @@ const SLOTS: Record<Exclude<CategoryId, "tartas">, { x: number; y: number; w: nu
 };
 /* copias decorativas (no clicables) para que los muebles no se vean vacíos */
 const DECOR: Partial<Record<CategoryId, { slot: { x: number; y: number; w: number }; from: number }[]>> = {
+  // la estantería de salado se completa con más empanadas (solo decorativas)
+  salado: [
+    { slot: { x: 0.4, y: 1.05, w: 0.6 }, from: 0 },
+    { slot: { x: -0.4, y: 0.4, w: 0.58 }, from: 1 },
+    { slot: { x: 0.4, y: 0.4, w: 0.58 }, from: 2 },
+  ],
 };
 
 const TART_GAP = 0.92;
@@ -416,8 +422,10 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
   };
   furn("pan", panTex);
   // cookies: dos estanterías seguidas, como la pared larga del local
-  furn("cookies", panTex, -0.88);
-  furn("cookies", panTex, 0.88);
+  if (o.products.some((p) => p.category === "cookies")) {
+    furn("cookies", panTex, -0.88);
+    furn("cookies", panTex, 0.88);
+  }
   void ckTex;
   furn("salado", salTex);
 
@@ -766,8 +774,10 @@ export async function createStoreScene(o: SceneOptions): Promise<SceneApi> {
         const next = (view.focus ?? -1) + dir;
         if (next >= 0 && next < tartas.length) return go("tartas", next, 850);
       }
-      const i = RING.indexOf(view.cat);
-      const next = RING[(i + dir + RING.length) % RING.length];
+      // se saltan las paredes sin productos
+      const ring = RING.filter((c) => o.products.some((p) => p.category === c));
+      const i = Math.max(0, ring.indexOf(view.cat));
+      const next = ring[(i + dir + ring.length) % ring.length] ?? "tartas";
       go(next, next === "tartas" && portrait() ? (dir > 0 ? 0 : tartas.length - 1) : null);
     },
     focusProduct: (id) => {

@@ -3147,3 +3147,5 @@ body{background:var(--crema)}
 .featured-grid .pcard .pcard-media{aspect-ratio:1/1!important;width:auto!important;margin:0!important}
 .featured-grid .pcard .pcard-info{align-items:flex-end;margin-top:auto}
 @media (max-width:720px){.featured-grid .pcard:first-child .pcard-media{aspect-ratio:1.5/1!important}}
+
+.cats{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}

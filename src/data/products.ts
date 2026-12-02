@@ -124,27 +124,28 @@ export const PRODUCTS: Product[] = [
   ex("ck-pistacho", "Cookie de pistacho", "cookies", "ck_pistacho", 23, "Crema y pistacho picado por encima."),
 
   // ───────── SALADO (REAL) ─────────
-  {
-    id: "empanada",
-    name: "Empanada gallega",
+  empanada("empanada-atun", "Empanada de atún", 30),
+  empanada("empanada-carne", "Empanada de carne", 31),
+  empanada("empanada-bacalao", "Empanada de bacalao con pasas", 32),
+];
+
+function empanada(id: string, name: string, sort: number): Product {
+  return {
+    id,
+    name,
     category: "salado",
     isExample: false,
-    description: "Empanada de unos 750 g. Elige relleno: atún, carne o bacalao con pasas.",
+    description: "Empanada gallega hecha a mano, de unos 750 g.",
     image: "/img/p/empanada.webp",
     image3d: "/img/3d/empanada.webp",
-    sizes: [
-      { id: "atun", label: "Atún · ~750 g", price: 12 },
-      { id: "carne", label: "Carne · ~750 g", price: 12 },
-      { id: "bacalao", label: "Bacalao con pasas · ~750 g", price: 12 },
-    ],
+    sizes: [{ id: "u", label: "Unidad · ~750 g", price: 12 }],
     allergens: [],
     vat: 10,
     visible: true,
-    featured: false,
     orderable: true,
-    sort: 30,
-  },
-];
+    sort,
+  };
+}
 
 function pan(id: string, name: string, img: string, price: number, sort: number, description: string, vat: number): Product {
   return {

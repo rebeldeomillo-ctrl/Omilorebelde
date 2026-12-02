@@ -111,7 +111,9 @@ export function Store({ products }: { products: Product[] }) {
     [selected, products],
   );
 
-  const tabIndex = CATEGORIES.findIndex((c) => c.id === cat);
+  // solo se muestran las secciones que tienen productos; al añadir uno desde el panel, aparece sola
+  const cats = CATEGORIES.filter((c) => products.some((p) => p.category === c.id));
+  const tabIndex = Math.max(0, cats.findIndex((c) => c.id === cat));
 
   return (
     <div className={cx("store", mode === "2d" && "is-2d", selected && "has-sheet")}>
@@ -145,7 +147,7 @@ export function Store({ products }: { products: Product[] }) {
       <div className="store-ui">
         <div className="store-topline">
           <span className="store-where">
-            <b>{CATEGORIES[tabIndex]?.name}</b>
+            <b>{cats[tabIndex]?.name}</b>
             {mode === "3d" && cat === "tartas" && focus.i != null && (
               <span className="store-count">
                 {focus.i + 1} / {tartas.length}
@@ -153,9 +155,9 @@ export function Store({ products }: { products: Product[] }) {
             )}
           </span>
         </div>
-        <nav className="store-tabs" role="tablist" aria-label="Paredes de la tienda">
-          <span className="store-tabs-pill" style={{ transform: `translateX(${tabIndex * 100}%)` }} />
-          {CATEGORIES.map((c) => (
+        <nav className="store-tabs" role="tablist" aria-label="Paredes de la tienda" style={{ gridTemplateColumns: `repeat(${cats.length}, 1fr)` }}>
+          <span className="store-tabs-pill" style={{ width: `calc((100% - 10px) / ${cats.length})`, transform: `translateX(${tabIndex * 100}%)` }} />
+          {cats.map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id} className={cx(cat === c.id && "is-on")} onClick={() => goto(c.id)}>
               {c.name}
             </button>

@@ -178,7 +178,7 @@ export default async function Home() {
 
       {/* ───────── CATEGORÍAS ───────── */}
       <section className="cats wrap">
-        {(["pan", "cookies", "salado"] as const).map((c, i) => {
+        {(["pan", "cookies", "salado"] as const).filter((c) => byCat(c)).map((c, i) => {
           const p = byCat(c);
           const label = { pan: "Pan", cookies: "Cookies", salado: "Salado" }[c];
           return (
