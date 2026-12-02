@@ -3,7 +3,7 @@
   --espresso: #40222d;
   --espresso-2: #4d2a37;
   --espresso-3: #5a3342;
-  --crema: #fdf7f8;
+  --crema: #fcf2f5;
   --crema-2: #fbecef;
   --crema-3: #f3d9df;
   --maiz: #d98aa3;
@@ -18,18 +18,18 @@
   --ink-3: rgba(64, 34, 45, 0.5);
   --line: rgba(64, 34, 45, 0.1);
 
-  --r-xs: 8px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
-  --r-xl: 24px;
+  --r-xs: 12px;
+  --r-sm: 16px;
+  --r-md: 22px;
+  --r-lg: 28px;
+  --r-xl: 36px;
   --r-pill: 999px;
 
   --shadow-soft: 0 1px 2px rgba(64, 34, 45, 0.06), 0 8px 24px -8px rgba(64, 34, 45, 0.14);
   --shadow-lift: 0 2px 4px rgba(64, 34, 45, 0.06), 0 24px 48px -16px rgba(64, 34, 45, 0.28);
   /* neomorfismo suave sobre crema */
-  --neo: 0 1px 2px rgba(64, 34, 45, 0.05), 0 10px 30px -12px rgba(64, 34, 45, 0.12);
-  --neo-in: inset 0 0 0 1px rgba(64, 34, 45, 0.08);
+  --neo: 10px 10px 26px rgba(206, 150, 170, 0.26), -10px -10px 26px rgba(255, 255, 255, 0.95);
+  --neo-in: inset 4px 4px 10px rgba(206, 150, 170, 0.22), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
 
   --glass-light: rgba(255, 252, 246, 0.62);
   --glass-dark: rgba(64, 34, 45, 0.55);

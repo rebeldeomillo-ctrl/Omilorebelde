@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BUSINESS, INSTAGRAM_URL, MAPS_URL } from "@/data/business";
-import { Ring } from "./Wordmark";
 
 export function Footer() {
   return (
@@ -36,12 +35,11 @@ export function Footer() {
         </nav>
       </div>
       <div className="s-footer-mega" aria-hidden>
-        <Ring />
-        <span>Millo Rebelde</span>
+        <span>O Millo Rebelde</span>
       </div>
       <div className="s-footer-legal wrap">
         <span>© {new Date().getFullYear()} O Millo Rebelde · Vigo</span>
-        <span>Fotos de ejemplo marcadas como «Ejemplo»</span>
+        <span>Hecho a mano en O Calvario</span>
       </div>
     </footer>
   );

@@ -44,7 +44,7 @@ export function Header() {
       <header className={cx("s-header", scrolled && "is-scrolled", path === "/tienda" && "is-store")}>
         <div className="s-header-bar">
           <Link href="/" className="s-header-logo" aria-label="Inicio">
-            <Wordmark />
+            <Wordmark tone="dark" />
           </Link>
           <nav className="s-nav" aria-label="Principal">
             {NAV.map((n) => (

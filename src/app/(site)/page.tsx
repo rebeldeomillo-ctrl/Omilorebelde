@@ -185,7 +185,7 @@ export default async function Home() {
             <Link key={c} href={`/carta#${c}`} className={`cat-tile cat-${c} rv`} style={{ transitionDelay: `${i * 80}ms` }}>
               <div>
                 <h3>{label}</h3>
-                <span className="chip chip-ejemplo">Fotos de ejemplo</span>
+                <span className="cat-sub">{{ pan: "Artesano, de cada día", cookies: "Muy pronto en la web", salado: "Empanada gallega" }[c]}</span>
               </div>
               {p && <Image src={p.image} alt="" width={420} height={360} sizes="(max-width: 760px) 60vw, 26vw" />}
               <span className="cat-arrow">
@@ -199,15 +199,10 @@ export default async function Home() {
       {/* ───────── EL LOCAL ───────── */}
       <section className="local" id="local">
         <div className="wrap local-grid">
-          <div className="local-visual rv" aria-hidden>
-            <div className="local-window">
-              <span className="local-sign">
-                <Ring /> Millo Rebelde
-              </span>
-              <span className="local-awning" />
-              <span className="local-door" />
-              <span className="local-glass" />
-            </div>
+          <div className="local-card rv" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/logo-full.webp" alt="" width={1230} height={687} loading="lazy" />
+            <span>Calle José Antela Conde 7 · O Calvario</span>
           </div>
           <div className="local-copy">
             <p className="eyebrow rv">05 — El local</p>
