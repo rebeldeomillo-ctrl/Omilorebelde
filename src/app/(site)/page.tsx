@@ -23,6 +23,7 @@ export default async function Home() {
   };
   const names = (c: string, n: number) => products.filter((p) => p.category === c && !p.isExample).slice(0, n).map((p) => p.name);
   const envio = eur(DELIVERY_FEE);
+  const malcriada = products.find((p) => p.id === "novedad-diciembre")?.sizes[0]?.price ?? null;
 
   return (
     <main>
@@ -53,7 +54,7 @@ export default async function Home() {
             </p>
             <div className="hero-ctas rv">
               <Link href="/encargar?p=novedad-diciembre" className="btn">
-                Encargar La Malcriada <ArrowRight />
+                Encargar La Malcriada{malcriada != null ? ` · ${eur(malcriada)}` : ""} <ArrowRight />
               </Link>
               <Link href="/tienda" className="btn btn-glass">
                 <Box /> Ver la tienda
