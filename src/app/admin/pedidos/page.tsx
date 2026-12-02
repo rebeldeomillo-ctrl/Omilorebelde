@@ -24,6 +24,7 @@ interface WebOrder {
   message?: string | null;
   notes?: string | null;
   lines: Line[];
+  shipping?: number;
   total: number;
   paid: boolean;
   paymentStatus: string;
@@ -150,7 +151,7 @@ export default function PedidosPage() {
                       <td>
                         {fmtDate(o.pickupDate)}
                         <div className="a-small">{o.pickupTime}</div>
-                        <div className="a-small">{o.method === "domicilio" ? `A domicilio: ${o.address}` : "En tienda"}</div>
+                        <div className="a-small">{o.method === "domicilio" ? `A domicilio (+${o.shipping ?? 0} €): ${o.address}` : "En tienda"}</div>
                       </td>
                       <td>
                         {o.lines.map((l, i) => (

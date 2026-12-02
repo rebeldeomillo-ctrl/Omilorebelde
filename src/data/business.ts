@@ -20,7 +20,7 @@ export const BUSINESS: BusinessSettings = {
   })),
   hoursConfirmed: false,
   leadTimeHours: 48,
-  pickupMethods: { tienda: true, domicilio: false },
+  pickupMethods: { tienda: true, domicilio: true },
   invoiceSeries: { completa: "F", simplificada: "T" },
 };
 

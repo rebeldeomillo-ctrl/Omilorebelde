@@ -5,6 +5,8 @@ import { getProducts } from "@/services/catalogServer";
 export const revalidate = 60;
 import { BUSINESS, INSTAGRAM_URL, MAPS_URL } from "@/data/business";
 import { Ring } from "@/components/site/Wordmark";
+import { formatEUR } from "@/lib/format";
+import { DELIVERY_FEE } from "@/lib/shop";
 import { Footer } from "@/components/site/Footer";
 import { HeroArt } from "@/components/home/HeroArt";
 import { FeaturedTartas } from "@/components/home/FeaturedTartas";
@@ -13,6 +15,14 @@ export default async function Home() {
   const products = await getProducts();
   const tartas = products.filter((p) => p.category === "tartas" && !p.isExample);
   const byCat = (c: string) => products.find((p) => p.category === c);
+  const eur = (n: number) => formatEUR(n).replace(",00", "");
+  /** Precio más bajo de una categoría, para hablar con cifras reales y no con adjetivos. */
+  const from = (c: string) => {
+    const v = products.filter((p) => p.category === c && !p.isExample).flatMap((p) => p.sizes.map((x) => x.price)).filter((x): x is number => x != null);
+    return v.length ? eur(Math.min(...v)) : null;
+  };
+  const names = (c: string, n: number) => products.filter((p) => p.category === c && !p.isExample).slice(0, n).map((p) => p.name);
+  const envio = eur(DELIVERY_FEE);
 
   return (
     <main>
@@ -57,7 +67,7 @@ export default async function Home() {
             </li>
             <li>
               <b>Recogida o a domicilio</b>
-              <span>en el Calvario (José Antela Conde 7) o en tu casa</span>
+              <span>en José Antela Conde 7 o en tu casa por {envio}</span>
             </li>
             <li>
               <b>Pago seguro</b>
@@ -73,8 +83,8 @@ export default async function Home() {
         <div className="marquee-track">
           {Array.from({ length: 2 }).map((_, k) => (
             <span key={k}>
-              Hecho a mano <i /> Tartas por encargo <i /> Pan artesanal <i /> O Calvario, Vigo <i /> Millo rebelde <i />
-              Hecho a mano <i /> Tartas por encargo <i /> Pan artesanal <i /> O Calvario, Vigo <i /> Millo rebelde <i />
+              Tartas desde {from("tartas")} <i /> Lista en 48 h <i /> Pan desde {from("pan")} <i /> A domicilio en Vigo por {envio} <i /> José Antela Conde 7 <i />
+              Tartas desde {from("tartas")} <i /> Lista en 48 h <i /> Pan desde {from("pan")} <i /> A domicilio en Vigo por {envio} <i /> José Antela Conde 7 <i />
             </span>
           ))}
         </div>
@@ -84,14 +94,14 @@ export default async function Home() {
       <section className="manifesto wrap">
         <p className="eyebrow rv">01 — Quiénes somos</p>
         <h2 className="manifesto-title rv">
-          Un obrador de barrio con <span className="hl">alma rebelde</span>: <span className="mark">hecho a mano</span>, sin
-          atajos y con nombre propio.
+          Aquí no hay tartas esperando en una vitrina. <span className="hl">La tuya se hace cuando la pides</span>: Marta, en
+          el Calvario, <span className="mark">a mano y en 48 h</span>.
         </h2>
         <div className="pillars">
           {[
-            { n: "Pan", t: "Artesanal", d: "Pan de obrador, hecho a mano en el barrio." },
-            { n: "Tartas", t: "Por encargo", d: "Elige, reserva con 48 h y pásate a recogerla." },
-            { n: "Millo", t: "De aquí", d: "«Millo» es maíz en gallego. Somos de O Calvario." },
+            { n: "Tartas", t: `desde ${from("tartas")}`, d: `${names("tartas", 3).join(", ")}… Con el nombre que quieras escrito encima.` },
+            { n: "Pan", t: `desde ${from("pan")}`, d: "De trigo, integral, de remolacha y amapola, alemán… Resérvalo y te lo guardamos." },
+            { n: "Empanada", t: from("salado") ?? "gallega", d: "De atún, de carne o de bacalao. Entera, para llevar a la mesa." },
           ].map((x, i) => (
             <article key={x.n} className="pillar rv" style={{ transitionDelay: `${i * 90}ms` }}>
               <span className="pillar-n">0{i + 1}</span>
@@ -111,7 +121,7 @@ export default async function Home() {
             <div>
               <p className="eyebrow rv">02 — La carta</p>
               <h2 className="sec-title rv">
-                Las tartas que <span className="hl">más se piden</span>
+                Elige la tuya, <span className="hl">desde {from("tartas")}</span>
               </h2>
             </div>
             <Link href="/carta" className="link-arrow rv">
@@ -129,11 +139,11 @@ export default async function Home() {
           <div className="teaser-copy">
             <p className="eyebrow eyebrow-light rv">03 — La tienda</p>
             <h2 className="sec-title rv">
-              Entra en la tienda <span className="hl-maiz">sin salir de casa</span>
+              Pasea por la tienda <span className="hl-maiz">desde el sofá</span>
             </h2>
             <p className="teaser-lead rv">
-              Recorre la balda de tartas y las paredes de pan, cookies y salado. Toca un producto, mira la ficha y añádelo a tu
-              pedido.
+              Las mismas baldas que verás en José Antela Conde 7: tartas, pan y empanadas. Toca lo que te apetezca y va
+              directo a tu pedido.
             </p>
             <Link href="/tienda" className="btn btn-maiz rv">
               <Box /> Abrir la tienda
@@ -156,14 +166,14 @@ export default async function Home() {
       <section className="how wrap">
         <p className="eyebrow rv">04 — Encargos</p>
         <h2 className="sec-title rv">
-          Tu tarta en <span className="hl">4 pasos</span>
+          Pídela hoy, <span className="hl">cómela pasado mañana</span>
         </h2>
         <ol className="how-steps">
           {[
-            ["Elige", "tu tarta en la carta o en la tienda."],
-            ["Ajusta", "tamaño, cantidad y el texto si lo quieres."],
-            ["Reserva", "el día de recogida, con 48 h de antelación."],
-            ["Recoge", "en el local cuando Marta te lo confirme."],
+            ["Elige", "la tarta. El precio que ves es el final, con IVA."],
+            ["Escribe", "el nombre o la frase que va encima."],
+            ["Paga", "con tarjeta en un minuto y te llega el recibo."],
+            ["Recoge", `en José Antela Conde 7, o te la llevamos por ${envio}.`],
           ].map(([t, d], i) => (
             <li key={t} className="rv" style={{ transitionDelay: `${i * 80}ms` }}>
               <span className="how-n">{i + 1}</span>
@@ -185,7 +195,7 @@ export default async function Home() {
             <Link key={c} href={`/carta#${c}`} className={`cat-tile cat-${c} rv`} style={{ transitionDelay: `${i * 80}ms` }}>
               <div>
                 <h3>{label}</h3>
-                <span className="cat-sub">{{ pan: "Artesano, de cada día", cookies: "Muy pronto en la web", salado: "Empanada gallega" }[c]}</span>
+                <span className="cat-sub">{{ pan: `Desde ${from("pan")}`, cookies: "Muy pronto", salado: `Empanada · ${from("salado")}` }[c]}</span>
               </div>
               {p && <Image src={p.image} alt="" width={420} height={360} sizes="(max-width: 760px) 60vw, 26vw" />}
               <span className="cat-arrow">
@@ -207,7 +217,7 @@ export default async function Home() {
           <div className="local-copy">
             <p className="eyebrow rv">05 — El local</p>
             <h2 className="sec-title rv">
-              Te esperamos en <span className="hl">O Calvario</span>
+              Ven a por el pan, <span className="hl">vuelve por la tarta</span>
             </h2>
             <ul className="local-facts">
               <li className="rv">
@@ -240,9 +250,9 @@ export default async function Home() {
           <div>
             <p className="eyebrow">06 — Contacto</p>
             <h2>
-              Escríbenos por <b>Instagram</b>
+              ¿Una tarta que <b>no está en la carta</b>?
             </h2>
-            <p>Dudas, tartas personalizadas o encargos grandes: hablamos por mensaje directo.</p>
+            <p>Cuéntale a Marta por Instagram el sabor, para cuántos sois y la fecha. Te responde con el precio.</p>
           </div>
           <span className="ig-handle">
             <Instagram /> @{BUSINESS.instagram} <ArrowUpRight />

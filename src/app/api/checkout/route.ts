@@ -3,6 +3,7 @@ import { db, firebaseReady } from "@/lib/server/firebaseAdmin";
 import { siteUrl, stripe, stripeReady } from "@/lib/server/stripe";
 import { ensureStripeProduct } from "@/lib/server/stripeCatalog";
 import { readCatalog, SEED } from "@/lib/server/catalogStore";
+import { DELIVERY_FEE } from "@/lib/shop";
 import { minPickupDate, nextOrderNumber, OrderError, priceLines, validateCustomer, type ClientLine } from "@/lib/server/orders";
 
 export const runtime = "nodejs";
@@ -42,7 +43,8 @@ export async function POST(req: Request) {
     const method = body.method === "domicilio" ? "domicilio" : "tienda";
     const address = method === "domicilio" ? String(body.address ?? "").trim().slice(0, 160) : null;
     if (method === "domicilio" && (!address || address.length < 8)) throw new OrderError("Falta la dirección de entrega.");
-    const total = Math.round(lines.reduce((a, l) => a + l.unitPrice * l.qty, 0) * 100) / 100;
+    const shipping = method === "domicilio" ? DELIVERY_FEE : 0;
+    const total = Math.round((lines.reduce((a, l) => a + l.unitPrice * l.qty, 0) + shipping) * 100) / 100;
 
     const number = await nextOrderNumber();
     const ref = db().collection("orders").doc();
@@ -57,6 +59,7 @@ export async function POST(req: Request) {
       message: body.message ? String(body.message).slice(0, 120) : null,
       notes: body.notes ? String(body.notes).slice(0, 500) : null,
       lines,
+      shipping,
       total,
       currency: "eur",
       paid: false,
@@ -74,7 +77,8 @@ export async function POST(req: Request) {
       client_reference_id: ref.id,
       metadata: { orderId: ref.id, orderNumber: number },
       payment_intent_data: { metadata: { orderId: ref.id, orderNumber: number }, description: `Pedido ${number} · O Millo Rebelde` },
-      line_items: await Promise.all(
+      line_items: [
+        ...(await Promise.all(
         lines.map(async (l) => {
           // el cobro queda asociado al producto del catálogo de Stripe; si no se puede, se cobra igual
           const prod = catalog.find((x) => x.id === l.productId);
@@ -88,7 +92,11 @@ export async function POST(req: Request) {
             },
           };
         }),
-      ),
+        )),
+        ...(shipping
+          ? [{ quantity: 1, price_data: { currency: "eur", unit_amount: Math.round(shipping * 100), product: "omr_envio_domicilio" } }]
+          : []),
+      ],
       success_url: `${base}/pedido/ok?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/encargar?desde=pedido&cancelado=1`,
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,

@@ -75,7 +75,7 @@ function Inner() {
               Tu pedido está pagado y <b>entra en preparación</b>.{" "}
               {data.method === "domicilio" ? (
                 <>
-                  Te lo llevamos el <b>{longDate(data.pickupDate)}</b> ({data.pickupTime}) a <b>{data.address}</b>. Marta te llamará para confirmar la hora y el coste del envío.
+                  Te lo llevamos el <b>{longDate(data.pickupDate)}</b> ({data.pickupTime}) a <b>{data.address}</b>. Envío incluido en el total. Marta te llamará para confirmar la hora.
                 </>
               ) : (
                 <>
@@ -94,7 +94,7 @@ function Inner() {
             )}
             {data.total != null && (
               <p>
-                Total pagado: <b>{formatEUR(data.total)}</b>
+                Total pagado: <b>{formatEUR(data.total)}</b> <span className="muted">(IVA incluido)</span>
               </p>
             )}
             <p className="muted">Recibirás el recibo de Stripe en tu email.</p>

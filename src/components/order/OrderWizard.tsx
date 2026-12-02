@@ -1,4 +1,5 @@
 "use client";
+import { DELIVERY_FEE } from "@/lib/shop";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -65,7 +66,8 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
       l.unshift({ productId: product.id, name: product.name, sizeId: size?.id, sizeLabel: size?.label, qty, unitPrice: size?.price ?? null, note: message || undefined });
     return l;
   }, [cartLines, product, size, qty, message]);
-  const total = lines.reduce((a, l) => a + (l.unitPrice ?? 0) * l.qty, 0);
+  const shipping = method === "domicilio" ? DELIVERY_FEE : 0;
+  const total = lines.reduce((a, l) => a + (l.unitPrice ?? 0) * l.qty, 0) + shipping;
   const unpriced = lines.some((l) => l.unitPrice == null);
 
   const phoneOk = /^[+\d][\d\s]{8,}$/.test(phone.trim());
@@ -257,14 +259,18 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
                   Recojo en tienda
                 </button>
                 <button className={cx("slot", method === "domicilio" && "is-on")} onClick={() => setMethod("domicilio")}>
-                  A domicilio (Vigo)
+                  A domicilio · +{DELIVERY_FEE} €
                 </button>
               </div>
+              {method === "domicilio" && (
+                <p className="order-help">
+                  Solo en <b>Vigo</b>. El envío son <b>{formatEUR(DELIVERY_FEE)}</b> y se suman al total. Marta te confirma la hora antes de salir.
+                </p>
+              )}
               {method === "domicilio" && (
                 <label className="field">
                   <span className="field-label">Dirección de entrega</span>
                   <input value={address} onChange={(e) => setAddress(e.target.value.slice(0, 160))} placeholder="Calle, número, piso y código postal" autoComplete="street-address" />
-                  <small>Solo en Vigo. Marta te confirma el coste y la hora del envío antes de salir.</small>
                 </label>
               )}
               <h2 className="order-q">{method === "tienda" ? "¿Qué día la recoges?" : "¿Para qué día?"}</h2>
@@ -284,7 +290,7 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
                   </button>
                 ))}
               </div>
-              <p className="order-help small">Horario del local por confirmar. Recogida en tienda.</p>
+              <p className="order-help small">{method === "tienda" ? "Recogida en tienda: José Antela Conde 7, bajo." : "Entrega en la dirección que nos has dado."}</p>
             </div>
           )}
 
@@ -369,12 +375,18 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
             <span>{method === "tienda" ? "Recogida" : "Entrega a domicilio"}</span>
             <b>{date ? `${formatLong(date)} · ${slot}` : "—"}</b>
           </div>
+          {shipping > 0 && (
+            <div className="sum-row">
+              <span>Envío a domicilio</span>
+              <b>{formatEUR(shipping)}</b>
+            </div>
+          )}
           <div className="sum-total">
-            <span>Total estimado</span>
+            <span>Total</span>
             <b>{formatEUR(total)}</b>
           </div>
           {unpriced && <p className="sum-note">+ productos con precio a consultar</p>}
-          <p className="sum-note">Pago seguro con tarjeta a través de Stripe.</p>
+          <p className="sum-note">Precios con IVA incluido. Pago seguro con tarjeta a través de Stripe.</p>
           {payError && <p className="sum-note" role="alert" style={{ color: "#c0262d", fontWeight: 600 }}>{payError}</p>}
         </aside>
       </div>

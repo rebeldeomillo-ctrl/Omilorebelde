@@ -11,6 +11,7 @@ interface OrderMail {
   message?: string | null;
   notes?: string | null;
   lines: { name: string; sizeLabel: string; qty: number; unitPrice: number; note?: string }[];
+  shipping?: number;
   total: number;
 }
 
@@ -34,12 +35,12 @@ function html(o: OrderMail, forShop: boolean) {
     ${forShop ? "" : `<p style="margin:0 0 16px;color:#5b464c">Tu pedido ya está <b>en preparación</b> en nuestro obrador. Si necesitamos confirmar algún detalle, te llamaremos al ${esc(o.customer.phone)}.</p>`}
     <div style="background:#fbeef2;border-radius:16px;padding:14px 16px;margin-bottom:16px">${
       o.method === "domicilio"
-        ? `Entrega a domicilio: <b>${longDate(o.pickupDate)}</b> (${esc(o.pickupTime)})<br>${esc(o.address ?? "")}${forShop ? "" : "<br><span style='color:#8a747a;font-size:13px'>Te confirmaremos la hora y el coste del envío.</span>"}`
+        ? `Entrega a domicilio: <b>${longDate(o.pickupDate)}</b> (${esc(o.pickupTime)})<br>${esc(o.address ?? "")}${forShop ? "" : "<br><span style='color:#8a747a;font-size:13px'>Te confirmaremos la hora de entrega.</span>"}`
         : `Recogida en tienda: <b>${longDate(o.pickupDate)}</b> (${esc(o.pickupTime)})<br>O Millo Rebelde · Calle José Antela Conde 7, bajo · 36205 Vigo<br><a href="https://www.google.com/maps/search/?api=1&query=Calle+Jos%C3%A9+Antela+Conde+7+Vigo" style="color:#b4375f">Cómo llegar</a>`
     }</div>
     ${forShop ? `<p style="margin:0 0 12px">Cliente: <b>${esc(o.customer.name)}</b> · <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a>${o.customer.email ? " · " + esc(o.customer.email) : ""}</p>` : ""}
-    <table style="width:100%;border-collapse:collapse;font-size:15px">${rows}
-      <tr><td style="padding:12px 0 0;font-weight:700">Total pagado</td><td style="padding:12px 0 0;text-align:right;font-weight:800;font-size:18px">${eur(o.total)}</td></tr></table>
+    <table style="width:100%;border-collapse:collapse;font-size:15px">${rows}${o.shipping ? `<tr><td style="padding:8px 0">Envío a domicilio</td><td style="padding:8px 0;text-align:right">${eur(o.shipping)}</td></tr>` : ""}
+      <tr><td style="padding:12px 0 0;font-weight:700">Total pagado <span style="font-weight:400;color:#8a747a;font-size:12px">IVA incluido</span></td><td style="padding:12px 0 0;text-align:right;font-weight:800;font-size:18px">${eur(o.total)}</td></tr></table>
     ${o.message ? `<p style="margin:14px 0 0">Texto en la tarta: «${esc(o.message)}»</p>` : ""}
     ${o.notes ? `<p style="margin:8px 0 0;color:#5b464c">Notas: ${esc(o.notes)}</p>` : ""}
   </div></div>`;
