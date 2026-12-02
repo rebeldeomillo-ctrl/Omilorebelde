@@ -119,7 +119,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
                 <li><b>Preparar, cobrar y entregar tu pedido</b>, y avisarte si hay cualquier cambio. Base legal: la ejecución del contrato de compra (art. 6.1.b RGPD).</li>
                 <li><b>Emitir facturas y llevar la contabilidad.</b> Base legal: obligación legal (art. 6.1.c RGPD).</li>
                 <li><b>Responder a tus consultas.</b> Base legal: tu propia petición (art. 6.1.b) y nuestro interés legítimo en atenderte (art. 6.1.f).</li>
-                <li><b>Medir nuestros anuncios en Instagram y Facebook.</b> Solo si aceptas las cookies. Base legal: tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras.</li>
+                <li><b>Medir nuestros anuncios en Instagram y Facebook.</b> Solo si lo aceptas en el aviso. Base legal: tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras.</li>
               </ul>
               <p>No te enviamos publicidad por email ni por teléfono, ni tomamos decisiones automatizadas sobre ti.</p>
               <h2>4. Cuánto tiempo los guardamos</h2>
@@ -135,7 +135,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
                 <li><b>Google Ireland Ltd.</b> (Firebase / Google Cloud): base de datos donde se guardan los pedidos.</li>
                 <li><b>Vercel Inc.</b> (EE. UU.): alojamiento de la web.</li>
                 <li><b>Resend (Plus Five Five, Inc.)</b> (EE. UU.): envío del email de confirmación del pedido.</li>
-                <li><b>Meta Platforms Ireland Ltd.</b>: medición de anuncios, solo si aceptas las cookies.</li>
+                <li><b>Meta Platforms Ireland Ltd.</b>: medición de anuncios de servidor a servidor, solo si la aceptas.</li>
                 <li>Administraciones públicas, bancos y gestoría, cuando la ley lo exige.</li>
               </ul>
               <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo (Estados Unidos). En ese caso lo hacen con las garantías previstas por el RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.</p>
@@ -158,7 +158,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
               <h2>Cuáles usamos</h2>
               <ul>
                 <li><b>Necesarias (siempre activas, no requieren consentimiento):</b> guardan tu carrito y tu respuesta al aviso de cookies en el propio navegador, y mantienen la sesión del personal en el panel de gestión. Durante el pago, Stripe usa las suyas para prevenir el fraude.</li>
-                <li><b>De publicidad (solo si las aceptas):</b> el píxel de Meta (Instagram y Facebook) nos dice si un anuncio ha traído visitas o pedidos. Cookies <i>_fbp</i> y <i>_fbc</i>, de Meta Platforms Ireland Ltd., con una duración de hasta 3 meses.</li>
+                <li><b>Medición de anuncios (solo si la aceptas):</b> no cargamos ningún código de Meta en tu navegador. Si aceptas, guardamos en tu navegador un identificador propio y el código del anuncio por el que llegaste, y nuestro servidor avisa a Meta Platforms Ireland Ltd. (Instagram y Facebook) de tu visita y de tu pedido, junto con tu dirección IP, tu navegador y, si compras, tu email y teléfono cifrados de forma irreversible. Así sabemos qué anuncios funcionan.</li>
               </ul>
               <p>No usamos cookies de analítica de terceros ni vendemos datos de navegación.</p>
               <h2>Cómo aceptarlas, rechazarlas o cambiar de opinión</h2>

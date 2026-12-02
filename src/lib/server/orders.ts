@@ -3,6 +3,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { BUSINESS } from "@/data/business";
 import { db } from "./firebaseAdmin";
 import { sendOrderEmails } from "./email";
+import { sendMetaEvent } from "./metaCapi";
 import { readCatalog, SEED } from "./catalogStore";
 
 /** Línea que manda el navegador: solo identificadores y cantidad. El precio lo pone el servidor. */
@@ -129,5 +130,26 @@ export async function markOrderPaid(orderId: string, info: { sessionId: string; 
   if (justPaid) {
     const o = (await orderRef.get()).data();
     if (o) await sendOrderEmails(o as never).catch((e) => console.error("email", e));
+    if (o?.ads)
+      await sendMetaEvent({
+        name: "Purchase",
+        id: `compra-${o.number}`,
+        url: "https://omillorebelde.com/pedido/ok",
+        ip: o.ads.ip,
+        ua: o.ads.ua,
+        fbc: o.ads.fbc,
+        fbp: o.ads.fbp,
+        email: o.customer?.email ?? o.customerEmail,
+        phone: o.customer?.phone,
+        city: "vigo",
+        data: {
+          value: o.total,
+          currency: "EUR",
+          order_id: o.number,
+          content_type: "product",
+          content_ids: (o.lines ?? []).map((l: PricedLine) => l.productId),
+          num_items: (o.lines ?? []).reduce((a: number, l: PricedLine) => a + l.qty, 0),
+        },
+      });
   }
 }

@@ -53,7 +53,7 @@ export default async function Home() {
               hablar todo Vigo estas fiestas. Encárgala hoy y recógela en el Calvario, o <b className="hl-maiz">te la llevamos a casa</b>.
             </p>
             <div className="hero-ctas rv">
-              <Link href="/encargar?p=novedad-diciembre" className="btn">
+              <Link href="/la-malcriada" className="btn">
                 Encargar La Malcriada{malcriada != null ? ` · ${eur(malcriada)}` : ""} <ArrowRight />
               </Link>
               <Link href="/tienda" className="btn btn-glass">

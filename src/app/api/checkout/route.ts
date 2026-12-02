@@ -4,6 +4,7 @@ import { siteUrl, stripe, stripeReady } from "@/lib/server/stripe";
 import { ensureStripeProduct } from "@/lib/server/stripeCatalog";
 import { readCatalog, SEED } from "@/lib/server/catalogStore";
 import { DELIVERY_FEE } from "@/lib/shop";
+import { clientInfo } from "@/lib/server/metaCapi";
 import { minPickupDate, nextOrderNumber, OrderError, priceLines, validateCustomer, type ClientLine } from "@/lib/server/orders";
 
 export const runtime = "nodejs";
@@ -19,6 +20,7 @@ interface Body {
   address?: string;
   message?: string;
   notes?: string;
+  ads?: { ok?: boolean; fbc?: string; fbp?: string };
 }
 
 /** Crea el pedido en Firebase (pendiente de pago) y abre el pago en Stripe. */
@@ -66,6 +68,8 @@ export async function POST(req: Request) {
       paymentStatus: "pendiente",
       status: "pendiente_pago",
       source: "web",
+      // solo si el cliente aceptó la medición de anuncios: lo justo para avisar a Meta de la compra
+      ads: body.ads?.ok ? { fbc: String(body.ads.fbc ?? "").slice(0, 300) || null, fbp: String(body.ads.fbp ?? "").slice(0, 80) || null, ...clientInfo(req) } : null,
     });
 
     const base = siteUrl(req);

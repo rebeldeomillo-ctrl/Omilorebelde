@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PartyPopper, Loader2, AlertCircle } from "lucide-react";
 import { formatEUR } from "@/lib/format";
-import { track } from "@/lib/track";
 
 interface Confirm {
   paid: boolean;
@@ -37,16 +36,6 @@ function Inner() {
       const d: Confirm = await r.json().catch(() => ({ paid: false, error: "No se pudo comprobar el pago." }));
       if (!d.paid && !d.error && tries++ < 5) return setTimeout(load, 1500);
       setData(d);
-      if (d.paid) {
-        // una sola vez por pedido, aunque recargue la página
-        const k = "omr-compra-" + d.number;
-        try {
-          if (!sessionStorage.getItem(k)) {
-            sessionStorage.setItem(k, "1");
-            track("Purchase", { value: d.total ?? 0, currency: "EUR" });
-          }
-        } catch {}
-      }
     };
     load();
   }, [id]);

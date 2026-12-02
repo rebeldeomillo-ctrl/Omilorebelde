@@ -1,10 +1,15 @@
 import type { MetadataRoute } from "next";
+import { getProducts } from "@/services/catalogServer";
+import { productPath } from "@/lib/slug";
 
 const SITE = "https://omillorebelde.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const products = (await getProducts()).filter((p) => !p.isExample);
   return [
+    ...products.map((p) => ({ url: SITE + productPath(p), lastModified: now, changeFrequency: "weekly" as const, priority: p.id === "novedad-diciembre" ? 1 : 0.8 })),
     { url: SITE + "/", lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: SITE + "/carta", lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: SITE + "/encargar", lastModified: now, changeFrequency: "monthly", priority: 0.9 },

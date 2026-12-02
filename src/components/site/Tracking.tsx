@@ -1,70 +1,48 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ADS_KEY, rememberAdClick, track } from "@/lib/track";
 
-const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-const KEY = "omr-cookies-v1";
+const ON = !!process.env.NEXT_PUBLIC_META_DATASET_ID;
 
-interface Fbq {
-  (...args: unknown[]): void;
-  queue: unknown[];
-  loaded: boolean;
-  version: string;
-  callMethod?: (...a: unknown[]) => void;
-}
-
-function loadPixel(id: string) {
-  const w = window as unknown as { fbq?: Fbq; _fbq?: Fbq };
-  if (w.fbq) return;
-  const fbq = ((...args: unknown[]) => {
-    if (fbq.callMethod) fbq.callMethod(...args);
-    else fbq.queue.push(args);
-  }) as Fbq;
-  fbq.queue = [];
-  fbq.loaded = true;
-  fbq.version = "2.0";
-  w.fbq = fbq;
-  w._fbq = fbq;
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://connect.facebook.net/es_ES/fbevents.js";
-  document.head.appendChild(s);
-  fbq("init", id);
-  fbq("track", "PageView");
-}
-
-/** Píxel de Meta + aviso de cookies. No hace nada hasta que exista NEXT_PUBLIC_META_PIXEL_ID y el visitante acepte. */
+/** Aviso de medición de anuncios. No se carga ningún código de Meta en el navegador: todo va por nuestro servidor, y solo si se acepta. */
 export function Tracking() {
   const path = usePathname();
   const [ask, setAsk] = useState(false);
 
   useEffect(() => {
-    if (!PIXEL) return;
+    if (!ON) return;
     let v: string | null = null;
     try {
-      v = localStorage.getItem(KEY);
+      v = localStorage.getItem(ADS_KEY);
     } catch {}
-    if (v === "si") loadPixel(PIXEL);
-    else if (v !== "no") setAsk(true);
+    if (v !== "si" && v !== "no") setAsk(true);
   }, []);
 
   useEffect(() => {
-    const w = window as unknown as { fbq?: (...a: unknown[]) => void };
-    w.fbq?.("track", "PageView");
+    if (!ON || path?.startsWith("/admin")) return;
+    rememberAdClick();
+    track("PageView");
   }, [path]);
 
-  if (!PIXEL || !ask) return null;
+  if (!ON || !ask || path?.startsWith("/admin")) return null;
   const answer = (ok: boolean) => {
     try {
-      localStorage.setItem(KEY, ok ? "si" : "no");
+      localStorage.setItem(ADS_KEY, ok ? "si" : "no");
     } catch {}
     setAsk(false);
-    if (ok) loadPixel(PIXEL);
+    if (ok) {
+      rememberAdClick();
+      track("PageView");
+    }
   };
   return (
-    <div className="cookie-bar" role="dialog" aria-label="Cookies">
+    <div className="cookie-bar" role="dialog" aria-label="Medición de anuncios">
       <p>
-        Usamos cookies de <b>Meta</b> para medir nuestros anuncios. Puedes aceptarlas o rechazarlas. <a href="/legal/cookies" style={{ textDecoration: "underline" }}>Más información</a>
+        ¿Nos dejas avisar a <b>Meta</b> (Instagram y Facebook) de tu visita y tu pedido para saber si nuestros anuncios funcionan?{" "}
+        <a href="/legal/cookies" style={{ textDecoration: "underline" }}>
+          Más información
+        </a>
       </p>
       <div>
         <button className="btn btn-ghost-dark btn-sm" onClick={() => answer(false)}>

@@ -1,4 +1,5 @@
 "use client";
+import { productPath } from "@/lib/slug";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { X, Check, CalendarClock, ChevronLeft, ChevronRight } from "lucide-react";
@@ -93,6 +94,11 @@ export function ProductSheet({ product, onClose, onStep, variant = "sheet" }: Pr
                 </p>
               </div>
               <p className="ps-desc">{p.description}</p>
+              {!p.isExample && (
+                <a className="sheet-page-link" href={productPath(p)}>
+                  Ver la página de {p.name}
+                </a>
+              )}
 
               {!p.isExample && (
                 <>

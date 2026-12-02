@@ -1,3 +1,4 @@
+import { adsConsent, adsIds } from "@/lib/track";
 /**
  * CAPA DE DATOS DE LA WEB PÚBLICA.
  * Hoy lee los archivos locales de /src/data. Cuando haya backend, basta con
@@ -56,6 +57,7 @@ export async function startCheckout(req: OrderRequest): Promise<{ ok: true; url:
         address: req.address,
         message: req.message,
         notes: req.notes,
+        ads: adsConsent() ? { ok: true, ...adsIds() } : undefined,
       }),
     });
     const d = await r.json().catch(() => ({}));
