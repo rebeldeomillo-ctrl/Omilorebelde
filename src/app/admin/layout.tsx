@@ -42,9 +42,8 @@ function isOn(path: string, href: string) {
 function Brand() {
   return (
     <Link href="/admin" className="a-brand" aria-label="Panel de O Millo Rebelde">
-      <div className="a-brand-name">
-        O Millo <span>Rebelde</span>
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="a-brand-logo" src="/img/wordmark-dark.webp" alt="O Millo Rebelde" width={160} height={90} />
       <div className="a-brand-sub">
         <i /> Panel de gestión
       </div>

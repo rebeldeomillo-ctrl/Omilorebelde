@@ -96,12 +96,8 @@ function Login() {
   return (
     <div className="a-login">
       <form className="a-login-card" onSubmit={submit}>
-        <span className="a-login-ico">
-          <LockKeyhole />
-        </span>
-        <div className="a-brand-name">
-          O Millo <span>Rebelde</span>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="a-login-logo" src="/img/wordmark-dark.webp" alt="O Millo Rebelde" width={160} height={90} />
         <p className="a-sub">Panel de gestión · solo administración</p>
         <button type="button" className="a-login-btn a-login-google" onClick={google}>
           Entrar con Google
