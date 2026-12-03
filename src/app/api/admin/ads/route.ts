@@ -26,7 +26,14 @@ export async function GET(req: Request) {
       const k = String(o.origin?.content || "sin etiqueta");
       byAd[k] = { orders: (byAd[k]?.orders ?? 0) + 1, revenue: (byAd[k]?.revenue ?? 0) + Number(o.total ?? 0) };
     }
+    // de dónde viene cada pedido pagado: anuncios, Instagram (perfil o historias) o directo
+    const bySource: Record<string, { orders: number; revenue: number }> = {};
+    for (const o of paid) {
+      const k = o.origin?.source === "meta" || o.ads?.fbc ? "meta" : String(o.origin?.source || "directo").toLowerCase().slice(0, 24);
+      bySource[k] = { orders: (bySource[k]?.orders ?? 0) + 1, revenue: (bySource[k]?.revenue ?? 0) + Number(o.total ?? 0) };
+    }
     const web = {
+      bySource,
       orders: paid.length,
       revenue: paid.reduce((s, o) => s + Number(o.total ?? 0), 0),
       adOrders: fromAds.length,

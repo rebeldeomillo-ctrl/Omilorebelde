@@ -23,7 +23,14 @@ interface Data {
   conversions: boolean;
   days: number;
   error?: string;
-  web: { orders: number; revenue: number; adOrders: number; adRevenue: number; byAd: Record<string, { orders: number; revenue: number }> };
+  web: {
+    orders: number;
+    revenue: number;
+    adOrders: number;
+    adRevenue: number;
+    byAd: Record<string, { orders: number; revenue: number }>;
+    bySource?: Record<string, { orders: number; revenue: number }>;
+  };
   rows?: AdRow[];
   daily?: { date: string; spend: number; clicks: number }[];
   campaigns?: { id: string; name: string; status: string; budget: number; daily: boolean; remaining: number; stop: string | null }[];
@@ -40,6 +47,11 @@ const STATUS: Record<string, [string, string]> = {
   ARCHIVED: ["Archivada", "muted"],
 };
 const n = new Intl.NumberFormat("es-ES");
+const SOURCE_LABEL: Record<string, string> = {
+  meta: "Anuncios",
+  instagram: "Instagram (perfil e historias)",
+  directo: "Directo o buscador",
+};
 const AD_LABEL: Record<string, string> = {
   a_novedad: "A · Novedad",
   b_por_encargo: "B · Por encargo",
@@ -76,6 +88,8 @@ export default function PublicidadPage() {
   const web = data?.web;
   const roas = spend > 0 && web ? web.adRevenue / spend : 0;
   const costPerSale = web && web.adOrders > 0 ? spend / web.adOrders : 0;
+  const sources = Object.entries(web?.bySource ?? {}).sort((a, b) => b[1].revenue - a[1].revenue);
+  const sourceMax = Math.max(1, ...sources.map(([, v]) => v.revenue));
   const daily = data?.daily ?? [];
   const max = Math.max(1, ...daily.map((d) => d.spend));
 
@@ -128,7 +142,7 @@ export default function PublicidadPage() {
         <StatCard
           icon={TrendingUp}
           label="Retorno"
-          value={roas > 0 ? `× ${roas.toFixed(1)}` : "—"}
+          value={roas > 0 ? `× ${roas.toFixed(1).replace(".", ",")}` : "—"}
           foot={costPerSale > 0 ? `${formatEUR(costPerSale)} por cada venta` : "Por cada euro gastado"}
         />
         <StatCard
@@ -246,6 +260,36 @@ export default function PublicidadPage() {
                   </div>
                 );
               })
+            )}
+          </section>
+
+          <section className="a-card">
+            <div className="a-card-h">
+              <h2 className="a-section-t">De dónde vienen los pedidos</h2>
+            </div>
+            {!sources.length ? (
+              <p className="a-muted">Sin pedidos pagados en este periodo.</p>
+            ) : (
+              sources.map(([k, v]) => (
+                <div key={k} style={{ padding: "10px 0", borderTop: "1px solid rgba(64,34,45,.07)" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14 }}>
+                    <span>
+                      <b>{SOURCE_LABEL[k] ?? k}</b> <span className="a-muted">· {v.orders} {v.orders === 1 ? "pedido" : "pedidos"}</span>
+                    </span>
+                    <b>{formatEUR(v.revenue)}</b>
+                  </div>
+                  <div style={{ height: 8, borderRadius: 99, background: "rgba(64,34,45,.08)", marginTop: 8, overflow: "hidden" }}>
+                    <div
+                      style={{
+                        width: `${Math.max(3, (v.revenue / sourceMax) * 100)}%`,
+                        height: "100%",
+                        borderRadius: 99,
+                        background: k === "meta" ? "linear-gradient(90deg,#d98aa3,#c2446f)" : "linear-gradient(90deg,#5a3342,#40222d)",
+                      }}
+                    />
+                  </div>
+                </div>
+              ))
             )}
           </section>
 
