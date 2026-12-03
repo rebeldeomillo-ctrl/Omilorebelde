@@ -34,11 +34,23 @@ export interface AdRow {
   purchases: number;
   purchaseValue: number;
   profileVisits: number;
+  /** Estado del anuncio en Meta (ACTIVE, IN_PROCESS…), cuando se conoce. */
+  status?: string;
 }
 export interface DayRow {
   date: string;
   spend: number;
   clicks: number;
+}
+export interface CampaignRow {
+  id: string;
+  name: string;
+  status: string;
+  budget: number;
+  daily: boolean;
+  remaining: number;
+  start?: string | null;
+  stop: string | null;
 }
 
 const FIELDS = "ad_id,ad_name,campaign_name,adset_name,spend,impressions,reach,inline_link_clicks,actions,action_values";
@@ -49,7 +61,7 @@ export async function readMetaAds(since: string, until: string) {
   const [ads, days, status] = await Promise.all([
     get(`act_${ACCOUNT}/insights`, { level: "ad", fields: FIELDS, time_range }),
     get(`act_${ACCOUNT}/insights`, { level: "account", fields: "spend,inline_link_clicks", time_range, time_increment: "1" }),
-    get(`act_${ACCOUNT}/campaigns`, { fields: "name,effective_status,lifetime_budget,daily_budget,budget_remaining,stop_time" }),
+    get(`act_${ACCOUNT}/campaigns`, { fields: "name,effective_status,lifetime_budget,daily_budget,budget_remaining,start_time,stop_time" }),
   ]);
   const rows: AdRow[] = ads
     .map((a) => ({
@@ -67,13 +79,14 @@ export async function readMetaAds(since: string, until: string) {
     }))
     .sort((a, b) => b.spend - a.spend);
   const daily: DayRow[] = days.map((d) => ({ date: String(d.date_start), spend: num(d.spend), clicks: num(d.inline_link_clicks) }));
-  const campaigns = status.map((c) => ({
+  const campaigns: CampaignRow[] = status.map((c) => ({
     id: String(c.id),
     name: String(c.name ?? ""),
     status: String(c.effective_status ?? ""),
     budget: num(c.lifetime_budget ?? c.daily_budget) / 100,
     daily: !c.lifetime_budget && !!c.daily_budget,
     remaining: num(c.budget_remaining) / 100,
+    start: (c.start_time as string) ?? null,
     stop: (c.stop_time as string) ?? null,
   }));
   return { rows, daily, campaigns };

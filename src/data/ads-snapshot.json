@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-12-03T17:46:00+01:00",
+  "campaigns": [
+    {
+      "id": "120248719049830680",
+      "name": "La Malcriada · Navidad Vigo · Dic 2026",
+      "status": "ACTIVE",
+      "budget": 100,
+      "daily": false,
+      "remaining": 100,
+      "start": "2026-12-03T17:45:00+01:00",
+      "stop": "2026-12-23T23:59:00+01:00"
+    }
+  ],
+  "ads": [
+    {
+      "id": "120248719116460680",
+      "name": "A · Novedad (foto)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248719116820680",
+      "name": "B · Por encargo (foto)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248719116960680",
+      "name": "C · A domicilio (foto)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    }
+  ],
+  "days": []
+}

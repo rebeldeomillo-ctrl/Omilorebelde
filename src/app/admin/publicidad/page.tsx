@@ -1,6 +1,6 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
-import { Megaphone, Euro, ShoppingBag, MousePointerClick, TrendingUp, RefreshCw, Loader2, PlugZap } from "lucide-react";
+import { Fragment, useCallback, useEffect, useState } from "react";
+import { Megaphone, Euro, ShoppingBag, MousePointerClick, TrendingUp, RefreshCw, Loader2, PlugZap, Clock } from "lucide-react";
 import { PageHead, StatCard, EmptyState, Tone } from "@/components/admin/ui";
 import { useAdminAuth } from "@/services/adminAuth";
 import { formatEUR } from "@/lib/format";
@@ -17,12 +17,15 @@ interface AdRow {
   purchases: number;
   purchaseValue: number;
   profileVisits: number;
+  status?: string;
 }
 interface Data {
   connected: boolean;
   conversions: boolean;
   days: number;
   error?: string;
+  /** Hora de la última foto guardada de la cuenta (cuando los datos no llegan en directo). */
+  snapshotAt?: string | null;
   web: {
     orders: number;
     revenue: number;
@@ -33,7 +36,7 @@ interface Data {
   };
   rows?: AdRow[];
   daily?: { date: string; spend: number; clicks: number }[];
-  campaigns?: { id: string; name: string; status: string; budget: number; daily: boolean; remaining: number; stop: string | null }[];
+  campaigns?: { id: string; name: string; status: string; budget: number; daily: boolean; remaining: number; start?: string | null; stop: string | null }[];
 }
 
 const RANGES = [7, 14, 30, 90];
@@ -47,6 +50,15 @@ const STATUS: Record<string, [string, string]> = {
   ARCHIVED: ["Archivada", "muted"],
 };
 const n = new Intl.NumberFormat("es-ES");
+const when = (iso: string) =>
+  new Date(iso).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+/** Lo que gasta al día una campaña con tope total: lo que queda repartido entre los días que faltan. */
+const perDay = (c: { remaining: number; start?: string | null; stop: string | null }) => {
+  if (!c.stop || c.remaining <= 0) return 0;
+  const from = Math.max(Date.now(), c.start ? new Date(c.start).getTime() : 0);
+  const left = (new Date(c.stop).getTime() - from) / 86400000;
+  return left > 0 ? c.remaining / Math.max(1, left) : 0;
+};
 const SOURCE_LABEL: Record<string, string> = {
   meta: "Anuncios",
   instagram: "Instagram (perfil e historias)",
@@ -90,6 +102,23 @@ export default function PublicidadPage() {
   const costPerSale = web && web.adOrders > 0 ? spend / web.adOrders : 0;
   const sources = Object.entries(web?.bySource ?? {}).sort((a, b) => b[1].revenue - a[1].revenue);
   const sourceMax = Math.max(1, ...sources.map(([, v]) => v.revenue));
+  // anuncios agrupados por conjunto (ventas, seguidores…), el conjunto que más gasta primero
+  const groups = Object.entries(
+    rows.reduce<Record<string, AdRow[]>>((g, r) => {
+      (g[r.adset] ??= []).push(r);
+      return g;
+    }, {}),
+  ).sort((a, b) => b[1].reduce((s, r) => s + r.spend, 0) - a[1].reduce((s, r) => s + r.spend, 0));
+  /** Estado del anuncio y ventas reales de la web que trajo (si no hay, las que cuenta Meta). */
+  const sale = (r: AdRow) => {
+    const key = Object.keys(AD_LABEL).find((k) => r.name.toLowerCase().includes(AD_LABEL[k].slice(4).toLowerCase()));
+    const sold = key ? web?.byAd[key] : undefined;
+    return {
+      st: r.status ? STATUS[r.status] ?? [r.status, "muted"] : null,
+      orders: sold?.orders ?? r.purchases ?? 0,
+      revenue: sold?.revenue ?? r.purchaseValue ?? 0,
+    };
+  };
   const daily = data?.daily ?? [];
   const max = Math.max(1, ...daily.map((d) => d.spend));
 
@@ -124,6 +153,11 @@ export default function PublicidadPage() {
             ? `Meta responde: ${data.error}`
             : "Las ventas que llegan desde los anuncios ya se cuentan aquí. El gasto, los clics y cada anuncio aparecerán en cuanto se conecte la cuenta de Meta."}
         </div>
+      )}
+      {data?.connected && data.snapshotAt && (
+        <p className="a-small a-muted" style={{ margin: "-6px 0 14px", display: "flex", alignItems: "center", gap: 6 }}>
+          <Clock size={14} /> Datos de Meta actualizados el {when(data.snapshotAt)}
+        </p>
       )}
       {data && !data.conversions && (
         <div className="a-note">
@@ -167,43 +201,86 @@ export default function PublicidadPage() {
               sub={data.connected ? "En cuanto se activen, aquí verás cuál vende más." : "Cuando se conecte la cuenta, aquí verás cuál vende más."}
             />
           ) : (
-            <div style={{ overflowX: "auto" }}>
-              <table className="a-table">
-                <thead>
-                  <tr>
-                    <th>Anuncio</th>
-                    <th className="num">Gastado</th>
-                    <th className="num">Clics</th>
-                    <th className="num">Ventas</th>
-                    <th className="num">Vendido</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => {
-                    const key = Object.keys(AD_LABEL).find((k) => r.name.toLowerCase().includes(AD_LABEL[k].slice(4).toLowerCase()));
-                    const sold = key ? web?.byAd[key] : undefined;
-                    return (
-                      <tr key={r.id}>
-                        <td style={{ whiteSpace: "nowrap" }}>
-                          <b>{r.name}</b>
-                          <div className="a-small a-muted">{r.adset}</div>
-                        </td>
-                        <td className="num">{formatEUR(r.spend)}</td>
-                        <td className="num">
-                          {n.format(r.clicks)}
-                          {r.clicks > 0 && <div className="a-small a-muted" style={{ whiteSpace: "nowrap" }}>{formatEUR(r.spend / r.clicks)} / clic</div>}
-                          {r.profileVisits > 0 && <div className="a-small" style={{ whiteSpace: "nowrap" }}>{n.format(r.profileVisits)} visitas al perfil</div>}
-                        </td>
-                        <td className="num">{sold?.orders ?? r.purchases ?? 0}</td>
-                        <td className="num">
-                          <b>{formatEUR(sold?.revenue ?? r.purchaseValue ?? 0)}</b>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <>
+              <div className="a-table-wrap">
+                <table className="a-table">
+                  <thead>
+                    <tr>
+                      <th>Anuncio</th>
+                      <th className="num">Gastado</th>
+                      <th className="num">Clics</th>
+                      <th className="num">Vendido</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {groups.map(([adset, list]) => (
+                      <Fragment key={adset}>
+                        <tr>
+                          <td colSpan={4} className="a-small a-muted" style={{ paddingBottom: 2, maxWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={adset}>
+                            {adset}
+                          </td>
+                        </tr>
+                        {list.map((r) => {
+                          const v = sale(r);
+                          return (
+                            <tr key={r.id}>
+                              <td style={{ whiteSpace: "nowrap" }}>
+                                <b>{r.name}</b>
+                                {v.st && (
+                                  <div style={{ marginTop: 5 }}>
+                                    <Tone tone={v.st[1]}>{v.st[0]}</Tone>
+                                  </div>
+                                )}
+                              </td>
+                              <td className="num">{formatEUR(r.spend)}</td>
+                              <td className="num">
+                                {n.format(r.clicks)}
+                                {r.clicks > 0 && <div className="a-small a-muted" style={{ whiteSpace: "nowrap" }}>{formatEUR(r.spend / r.clicks)} / clic</div>}
+                                {r.profileVisits > 0 && <div className="a-small" style={{ whiteSpace: "nowrap" }}>{n.format(r.profileVisits)} visitas al perfil</div>}
+                              </td>
+                              <td className="num">
+                                <b>{formatEUR(v.revenue)}</b>
+                                <div className="a-small a-muted" style={{ whiteSpace: "nowrap" }}>
+                                  {v.orders} {v.orders === 1 ? "venta" : "ventas"}
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="a-mcards">
+                {groups.map(([adset, list]) => (
+                  <Fragment key={adset}>
+                    <div className="a-small a-muted" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{adset}</div>
+                    {list.map((r) => {
+                      const v = sale(r);
+                      return (
+                        <div key={r.id} className="a-row">
+                          <div className="a-row-main">
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                              <div className="a-row-t">{r.name}</div>
+                              {v.st && <Tone tone={v.st[1]}>{v.st[0]}</Tone>}
+                            </div>
+                            <div className="a-row-s">
+                              Gastado <b>{formatEUR(r.spend)}</b> · {n.format(r.clicks)} {r.clicks === 1 ? "clic" : "clics"}
+                              {r.clicks > 0 ? ` · ${formatEUR(r.spend / r.clicks)} / clic` : ""}
+                            </div>
+                            <div className="a-row-s">
+                              Vendido <b>{formatEUR(v.revenue)}</b> · {v.orders} {v.orders === 1 ? "venta" : "ventas"}
+                              {r.profileVisits > 0 ? ` · ${n.format(r.profileVisits)} visitas al perfil` : ""}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </Fragment>
+                ))}
+              </div>
+            </>
           )}
           {web && Object.keys(web.byAd).length > 0 && (
             <>
@@ -238,6 +315,7 @@ export default function PublicidadPage() {
               data.campaigns.map((c) => {
                 const [label, tone] = STATUS[c.status] ?? [c.status, "muted"];
                 const used = c.budget > 0 && !c.daily ? Math.min(100, ((c.budget - c.remaining) / c.budget) * 100) : 0;
+                const rate = c.daily ? 0 : perDay(c);
                 return (
                   <div key={c.id} style={{ padding: "12px 0", borderTop: "1px solid rgba(64,34,45,.07)" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center" }}>
@@ -250,6 +328,11 @@ export default function PublicidadPage() {
                           {c.daily ? `${formatEUR(c.budget)} al día` : `${formatEUR(c.budget - c.remaining)} de ${formatEUR(c.budget)}`}
                           {c.stop ? ` · hasta el ${new Date(c.stop).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}` : ""}
                         </div>
+                        {rate > 0 && (
+                          <div className="a-small" style={{ marginTop: 4 }}>
+                            Gasta unos <b>{formatEUR(rate)} al día</b> · tope total {formatEUR(c.budget)}
+                          </div>
+                        )}
                         {!c.daily && (
                           <div style={{ height: 8, borderRadius: 99, background: "rgba(64,34,45,.08)", marginTop: 8, overflow: "hidden" }}>
                             <div style={{ width: `${used}%`, height: "100%", borderRadius: 99, background: "linear-gradient(90deg,#d98aa3,#c2446f)" }} />

@@ -1,6 +1,7 @@
 import { db } from "@/lib/server/firebaseAdmin";
 import { errorResponse, requireAdmin } from "@/lib/server/adminGuard";
 import { adsReady, readMetaAds } from "@/lib/server/metaAds";
+import { readAdsSnapshot } from "@/lib/server/adsSnapshot";
 import { metaReady } from "@/lib/server/metaCapi";
 
 export const runtime = "nodejs";
@@ -41,7 +42,12 @@ export async function GET(req: Request) {
       byAd,
     };
 
-    if (!adsReady()) return Response.json({ connected: false, conversions: metaReady(), days, web });
+    if (!adsReady()) {
+      // sin conexión directa con Meta: se enseña la última foto guardada de la cuenta, con su hora
+      const snapshot = readAdsSnapshot(day(since), day(until));
+      if (snapshot) return Response.json({ connected: true, conversions: metaReady(), days, web, ...snapshot });
+      return Response.json({ connected: false, conversions: metaReady(), days, web });
+    }
     try {
       const meta = await readMetaAds(day(since), day(until));
       return Response.json({ connected: true, conversions: metaReady(), days, web, ...meta });
