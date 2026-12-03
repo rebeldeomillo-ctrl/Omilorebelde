@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T18:04:00+01:00",
+  "updatedAt": "2026-12-03T18:07:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -13,6 +13,22 @@
     }
   ],
   "ads": [
+    {
+      "id": "120248721114790680",
+      "name": "V07 · O Calvario (vídeo)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
+      "status": "IN_PROCESS",
+      "reach": 0
+    },
+    {
+      "id": "120248721115270680",
+      "name": "V08 · ASMR (vídeo)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
+      "status": "IN_PROCESS",
+      "reach": 0
+    },
     {
       "id": "120248720956760680",
       "name": "V09 · Hay tarta nueva (vídeo)",
