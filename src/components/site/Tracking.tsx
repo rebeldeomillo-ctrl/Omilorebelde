@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ADS_KEY, rememberAdClick, track } from "@/lib/track";
+import { ADS_KEY, rememberAdClick, rememberOrigin, track } from "@/lib/track";
 
 const ON = !!process.env.NEXT_PUBLIC_META_DATASET_ID;
 
@@ -20,6 +20,7 @@ export function Tracking() {
   }, []);
 
   useEffect(() => {
+    if (!path?.startsWith("/admin")) rememberOrigin();
     if (!ON || path?.startsWith("/admin")) return;
     rememberAdClick();
     track("PageView");

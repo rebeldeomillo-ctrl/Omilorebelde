@@ -21,6 +21,7 @@ interface Body {
   message?: string;
   notes?: string;
   ads?: { ok?: boolean; fbc?: string; fbp?: string };
+  origin?: { source?: string; campaign?: string; content?: string };
 }
 
 /** Crea el pedido en Firebase (pendiente de pago) y abre el pago en Stripe. */
@@ -68,6 +69,10 @@ export async function POST(req: Request) {
       paymentStatus: "pendiente",
       status: "pendiente_pago",
       source: "web",
+      // de qué anuncio vino (solo las etiquetas del enlace, sin datos personales): para ver las ventas por anuncio en el panel
+      origin: body.origin?.source
+        ? { source: String(body.origin.source).slice(0, 40), campaign: String(body.origin.campaign ?? "").slice(0, 80), content: String(body.origin.content ?? "").slice(0, 80) }
+        : null,
       // solo si el cliente aceptó la medición de anuncios: lo justo para avisar a Meta de la compra
       ads: body.ads?.ok ? { fbc: String(body.ads.fbc ?? "").slice(0, 300) || null, fbp: String(body.ads.fbp ?? "").slice(0, 80) || null, ...clientInfo(req) } : null,
     });

@@ -46,3 +46,24 @@ export function track(event: "PageView" | "AddToCart" | "InitiateCheckout" | "Vi
     }).catch(() => {});
   } catch {}
 }
+
+/** De qué anuncio viene la visita, sin datos personales: solo las etiquetas del enlace (utm). Dura lo que dura la pestaña. */
+export function rememberOrigin() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const source = q.get("utm_source");
+    if (source)
+      sessionStorage.setItem(
+        "omr-origin",
+        JSON.stringify({ source: source.slice(0, 40), campaign: (q.get("utm_campaign") ?? "").slice(0, 80), content: (q.get("utm_content") ?? "").slice(0, 80) }),
+      );
+  } catch {}
+}
+export function origin(): { source: string; campaign: string; content: string } | undefined {
+  try {
+    const v = sessionStorage.getItem("omr-origin");
+    return v ? JSON.parse(v) : undefined;
+  } catch {
+    return undefined;
+  }
+}

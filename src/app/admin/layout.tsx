@@ -16,6 +16,7 @@ import {
   CreditCard,
   LogOut,
   LifeBuoy,
+  Megaphone,
 } from "lucide-react";
 import { AdminAuthGate, useAdminAuth } from "@/services/adminAuth";
 import { Guide, useGuide } from "@/components/admin/Guide";
@@ -28,6 +29,7 @@ const NAV = [
   { href: "/admin", label: "Resumen", short: "Resumen", icon: LayoutDashboard },
   { href: "/admin/encargos", label: "Encargos manuales", short: "Manuales", icon: CalendarClock },
   { href: "/admin/productos", label: "Productos", short: "Productos", icon: Cake },
+  { href: "/admin/publicidad", label: "Publicidad", short: "Publicidad", icon: Megaphone },
   { href: "/admin/facturas", label: "Facturas", short: "Facturas", icon: FileText },
   { href: "/admin/inventario", label: "Inventario", short: "Inventario", icon: Boxes },
   { href: "/admin/clientes", label: "Clientes", short: "Clientes", icon: Users },
