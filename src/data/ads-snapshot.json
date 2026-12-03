@@ -1,103 +1,169 @@
 {
-  "updatedAt": "2026-12-03T18:07:00+01:00",
+  "updatedAt": "2026-12-03T19:05:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
       "name": "La Malcriada · Navidad Vigo · Dic 2026",
       "status": "ACTIVE",
-      "budget": 100,
+      "budget": 70,
       "daily": false,
-      "remaining": 100,
+      "remaining": 70,
       "start": "2026-12-03T17:45:00+01:00",
+      "stop": "2026-12-23T23:59:00+01:00"
+    },
+    {
+      "id": "120248720853730680",
+      "name": "La Malcriada · Seguidores Instagram · Dic 2026",
+      "status": "ACTIVE",
+      "budget": 30,
+      "daily": false,
+      "remaining": 30,
+      "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
   ],
   "ads": [
     {
-      "id": "120248721114790680",
+      "id": "120248721231140680",
       "name": "V07 · O Calvario (vídeo)",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721232060680",
+      "name": "V08 · ASMR (vídeo)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721232570680",
+      "name": "V09 · Hay tarta nueva (vídeo)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721232770680",
+      "name": "V10 · Paso a paso (vídeo)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721234000680",
+      "name": "V11 · No elijas (vídeo)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721265540680",
+      "name": "S06 · La Malcriada (vídeo)",
+      "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
+      "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721266310680",
+      "name": "S02 · Fresa y nata (vídeo)",
+      "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
+      "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721266560680",
+      "name": "S03 · Cookie Rebelde (vídeo)",
+      "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
+      "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721266700680",
+      "name": "S04 · Red Velvet (vídeo)",
+      "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
+      "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721267040680",
+      "name": "S05 · Ferrero (vídeo)",
+      "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
+      "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721114790680",
+      "name": "V07 · O Calvario · versión solo Facebook",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
+      "status": "PAUSED",
       "reach": 0
     },
     {
       "id": "120248721115270680",
-      "name": "V08 · ASMR (vídeo)",
+      "name": "V08 · ASMR · versión solo Facebook",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
+      "status": "PAUSED",
       "reach": 0
     },
     {
       "id": "120248720956760680",
-      "name": "V09 · Hay tarta nueva (vídeo)",
+      "name": "V09 · Hay tarta nueva · versión solo Facebook",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
+      "status": "PAUSED",
       "reach": 0
     },
     {
       "id": "120248720958250680",
-      "name": "V10 · Paso a paso (vídeo)",
+      "name": "V10 · Paso a paso · versión solo Facebook",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
+      "status": "PAUSED",
       "reach": 0
     },
     {
       "id": "120248720959910680",
-      "name": "V11 · No elijas (vídeo)",
+      "name": "V11 · No elijas · versión solo Facebook",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
+      "status": "PAUSED",
       "reach": 0
     },
     {
       "id": "120248720961250680",
-      "name": "A · Novedad (foto)",
+      "name": "A · Novedad (foto) · versión solo Facebook",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
+      "status": "PAUSED",
       "reach": 0
     },
     {
       "id": "120248720961930680",
-      "name": "B · Por encargo (foto)",
+      "name": "B · Por encargo (foto) · versión solo Facebook",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
+      "status": "PAUSED",
       "reach": 0
     },
     {
       "id": "120248720962620680",
-      "name": "C · A domicilio (foto)",
+      "name": "C · A domicilio (foto) · versión solo Facebook",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "IN_PROCESS",
-      "reach": 0
-    },
-    {
-      "id": "120248719116460680",
-      "name": "A · Novedad (foto) · versión anterior",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248719116820680",
-      "name": "B · Por encargo (foto) · versión anterior",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248719116960680",
-      "name": "C · A domicilio (foto) · versión anterior",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km alrededor de O Calvario",
+      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
       "status": "PAUSED",
       "reach": 0
     }
