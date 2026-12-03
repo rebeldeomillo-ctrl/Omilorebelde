@@ -48,7 +48,10 @@ const STATUS: Record<string, [string, string]> = {
   WITH_ISSUES: ["Con problemas", "red"],
   DISAPPROVED: ["Rechazada", "red"],
   ARCHIVED: ["Archivada", "muted"],
+  ADSET_PAUSED: ["En pausa", "yellow"],
+  CAMPAIGN_PAUSED: ["En pausa", "yellow"],
 };
+const OFF = new Set(["PAUSED", "ADSET_PAUSED", "CAMPAIGN_PAUSED", "ARCHIVED", "DELETED"]);
 const n = new Intl.NumberFormat("es-ES");
 const when = (iso: string) =>
   new Date(iso).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
@@ -93,7 +96,8 @@ export default function PublicidadPage() {
     return () => clearInterval(t);
   }, [load]);
 
-  const rows = data?.rows ?? [];
+  // Los anuncios parados que nunca gastaron nada (versiones sustituidas) no se enseñan: solo meten ruido.
+  const rows = (data?.rows ?? []).filter((r) => !(OFF.has(r.status ?? "") && r.spend === 0 && r.clicks === 0));
   const spend = rows.reduce((s, r) => s + r.spend, 0);
   const clicks = rows.reduce((s, r) => s + r.clicks, 0);
   const impressions = rows.reduce((s, r) => s + r.impressions, 0);
@@ -115,6 +119,8 @@ export default function PublicidadPage() {
     const sold = key ? web?.byAd[key] : undefined;
     return {
       st: r.status ? STATUS[r.status] ?? [r.status, "muted"] : null,
+      // los anuncios de seguidores no venden: su resultado son las visitas al perfil de Instagram
+      follow: /seguidores/i.test(r.adset) || /seguidores/i.test(r.campaign ?? ""),
       orders: sold?.orders ?? r.purchases ?? 0,
       revenue: sold?.revenue ?? r.purchaseValue ?? 0,
     };
@@ -209,7 +215,7 @@ export default function PublicidadPage() {
                       <th>Anuncio</th>
                       <th className="num">Gastado</th>
                       <th className="num">Clics</th>
-                      <th className="num">Vendido</th>
+                      <th className="num">Resultado</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -236,13 +242,23 @@ export default function PublicidadPage() {
                               <td className="num">
                                 {n.format(r.clicks)}
                                 {r.clicks > 0 && <div className="a-small a-muted" style={{ whiteSpace: "nowrap" }}>{formatEUR(r.spend / r.clicks)} / clic</div>}
-                                {r.profileVisits > 0 && <div className="a-small" style={{ whiteSpace: "nowrap" }}>{n.format(r.profileVisits)} visitas al perfil</div>}
                               </td>
                               <td className="num">
-                                <b>{formatEUR(v.revenue)}</b>
-                                <div className="a-small a-muted" style={{ whiteSpace: "nowrap" }}>
-                                  {v.orders} {v.orders === 1 ? "venta" : "ventas"}
-                                </div>
+                                {v.follow ? (
+                                  <>
+                                    <b>{n.format(r.profileVisits)}</b>
+                                    <div className="a-small a-muted" style={{ whiteSpace: "nowrap" }}>
+                                      {r.profileVisits === 1 ? "visita al perfil" : "visitas al perfil"}
+                                    </div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <b>{formatEUR(v.revenue)}</b>
+                                    <div className="a-small a-muted" style={{ whiteSpace: "nowrap" }}>
+                                      {v.orders} {v.orders === 1 ? "venta" : "ventas"}
+                                    </div>
+                                  </>
+                                )}
                               </td>
                             </tr>
                           );
@@ -270,8 +286,15 @@ export default function PublicidadPage() {
                               {r.clicks > 0 ? ` · ${formatEUR(r.spend / r.clicks)} / clic` : ""}
                             </div>
                             <div className="a-row-s">
-                              Vendido <b>{formatEUR(v.revenue)}</b> · {v.orders} {v.orders === 1 ? "venta" : "ventas"}
-                              {r.profileVisits > 0 ? ` · ${n.format(r.profileVisits)} visitas al perfil` : ""}
+                              {v.follow ? (
+                                <>
+                                  Trajo <b>{n.format(r.profileVisits)}</b> {r.profileVisits === 1 ? "visita al perfil" : "visitas al perfil"}
+                                </>
+                              ) : (
+                                <>
+                                  Vendido <b>{formatEUR(v.revenue)}</b> · {v.orders} {v.orders === 1 ? "venta" : "ventas"}
+                                </>
+                              )}
                             </div>
                           </div>
                         </div>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T19:05:00+01:00",
+  "updatedAt": "2026-12-03T19:40:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -101,70 +101,6 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 0
-    },
-    {
-      "id": "120248721114790680",
-      "name": "V07 · O Calvario · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248721115270680",
-      "name": "V08 · ASMR · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248720956760680",
-      "name": "V09 · Hay tarta nueva · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248720958250680",
-      "name": "V10 · Paso a paso · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248720959910680",
-      "name": "V11 · No elijas · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248720961250680",
-      "name": "A · Novedad (foto) · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248720961930680",
-      "name": "B · Por encargo (foto) · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
-      "reach": 0
-    },
-    {
-      "id": "120248720962620680",
-      "name": "C · A domicilio (foto) · versión solo Facebook",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1 · VENTAS · Vigo 5 km (solo Facebook) · sustituido",
-      "status": "PAUSED",
       "reach": 0
     }
   ],
