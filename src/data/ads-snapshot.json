@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:44:00+01:00",
+  "updatedAt": "2026-12-04T17:44:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 70,
       "daily": false,
-      "remaining": 66.84,
+      "remaining": 66.39,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 28.67,
+      "remaining": 28.26,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -29,7 +29,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 42
+      "reach": 46
     },
     {
       "id": "120248721232060680",
@@ -37,7 +37,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 208
+      "reach": 214
     },
     {
       "id": "120248721232570680",
@@ -45,7 +45,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 893
+      "reach": 1039
     },
     {
       "id": "120248721232770680",
@@ -53,7 +53,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 17
+      "reach": 18
     },
     {
       "id": "120248721234000680",
@@ -61,7 +61,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 49
+      "reach": 50
     },
     {
       "id": "120248721265540680",
@@ -69,7 +69,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 337
+      "reach": 441
     },
     {
       "id": "120248721266310680",
@@ -93,7 +93,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 5
+      "reach": 9
     },
     {
       "id": "120248721267040680",
@@ -172,8 +172,8 @@
     {
       "date": "2026-12-04",
       "adId": "120248721266700680",
-      "spend": 0,
-      "impressions": 5,
+      "spend": 0.01,
+      "impressions": 9,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -188,18 +188,18 @@
     {
       "date": "2026-12-04",
       "adId": "120248721232060680",
-      "spend": 0.14,
-      "impressions": 44,
+      "spend": 0.16,
+      "impressions": 50,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-04",
       "adId": "120248721265540680",
-      "spend": 0.57,
-      "impressions": 169,
-      "clicks": 12,
-      "profileVisits": 11
+      "spend": 0.97,
+      "impressions": 292,
+      "clicks": 22,
+      "profileVisits": 18
     },
     {
       "date": "2026-12-04",
@@ -212,17 +212,17 @@
     {
       "date": "2026-12-04",
       "adId": "120248721232770680",
-      "spend": 0.01,
-      "impressions": 8,
+      "spend": 0.02,
+      "impressions": 9,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-04",
       "adId": "120248721232570680",
-      "spend": 1.53,
-      "impressions": 578,
-      "clicks": 25,
+      "spend": 1.94,
+      "impressions": 737,
+      "clicks": 28,
       "profileVisits": 0
     },
     {
@@ -236,8 +236,8 @@
     {
       "date": "2026-12-04",
       "adId": "120248721231140680",
-      "spend": 0.02,
-      "impressions": 6,
+      "spend": 0.03,
+      "impressions": 10,
       "clicks": 1,
       "profileVisits": 0
     }
