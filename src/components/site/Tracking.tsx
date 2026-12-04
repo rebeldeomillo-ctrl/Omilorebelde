@@ -16,7 +16,9 @@ export function Tracking() {
     try {
       v = localStorage.getItem(ADS_KEY);
     } catch {}
-    if (v !== "si" && v !== "no") setAsk(true);
+    if (v === "si" || v === "no") return;
+    const t = setTimeout(() => setAsk(true), 2500);
+    return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
@@ -38,19 +40,17 @@ export function Tracking() {
     }
   };
   return (
-    <div className="cookie-bar" role="dialog" aria-label="Medición de anuncios">
+    <div className="cookie-bar" role="dialog" aria-label="Cookies de anuncios">
       <p>
-        ¿Nos dejas avisar a <b>Meta</b> (Instagram y Facebook) de tu visita y tu pedido para saber si nuestros anuncios funcionan?{" "}
-        <a href="/legal/cookies" style={{ textDecoration: "underline" }}>
-          Más información
-        </a>
+        Usamos cookies de Instagram y Facebook para medir nuestros anuncios.{" "}
+        <a href="/legal/cookies">Saber más</a>
       </p>
       <div>
         <button className="btn btn-ghost-dark btn-sm" onClick={() => answer(false)}>
-          Rechazar
+          No, gracias
         </button>
         <button className="btn btn-dark btn-sm" onClick={() => answer(true)}>
-          Aceptar
+          Vale
         </button>
       </div>
     </div>
