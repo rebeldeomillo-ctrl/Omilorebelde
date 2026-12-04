@@ -1,7 +1,8 @@
 import "server-only";
 
 /** Lectura de la publicidad de Meta (gasto y resultados) por API, para enseñarla en el panel. */
-const TOKEN = process.env.META_ADS_TOKEN ?? process.env.META_CAPI_TOKEN;
+// Solo una clave con permiso de lectura de anuncios. La de la API de conversiones solo sirve para enviar eventos.
+const TOKEN = process.env.META_ADS_TOKEN;
 const ACCOUNT = (process.env.META_AD_ACCOUNT_ID ?? "416498310561876").replace(/^act_/, "");
 const API = "https://graph.facebook.com/v21.0";
 

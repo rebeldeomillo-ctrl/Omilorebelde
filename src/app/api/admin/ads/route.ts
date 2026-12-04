@@ -52,6 +52,9 @@ export async function GET(req: Request) {
       const meta = await readMetaAds(day(since), day(until));
       return Response.json({ connected: true, conversions: metaReady(), days, web, ...meta });
     } catch (e) {
+      // si Meta falla, se enseña la última foto guardada en vez de un error
+      const snapshot = readAdsSnapshot(day(since), day(until));
+      if (snapshot) return Response.json({ connected: true, conversions: metaReady(), days, web, ...snapshot });
       return Response.json({ connected: false, conversions: metaReady(), days, web, error: e instanceof Error ? e.message : "Meta no responde." });
     }
   } catch (e) {
