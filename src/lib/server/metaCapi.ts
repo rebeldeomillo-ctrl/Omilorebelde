@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash } from "crypto";
 
-const DATASET = process.env.META_DATASET_ID ?? process.env.NEXT_PUBLIC_META_DATASET_ID;
+const DATASET = process.env.META_DATASET_ID || process.env.NEXT_PUBLIC_META_DATASET_ID || "1508034727838069";
 const TOKEN = process.env.META_CAPI_TOKEN;
 const SITE = "https://omillorebelde.com";
 

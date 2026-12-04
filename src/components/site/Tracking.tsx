@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ADS_KEY, rememberAdClick, rememberOrigin, track } from "@/lib/track";
+import { ADS_KEY, PIXEL_ID, rememberAdClick, rememberOrigin, track } from "@/lib/track";
 
-const ON = !!process.env.NEXT_PUBLIC_META_DATASET_ID;
+const ON = !!PIXEL_ID;
 
-/** Aviso de medición de anuncios. No se carga ningún código de Meta en el navegador: todo va por nuestro servidor, y solo si se acepta. */
+/** Aviso de medición de anuncios. El píxel de Meta solo se carga si el visitante acepta. */
 export function Tracking() {
   const path = usePathname();
   const [ask, setAsk] = useState(false);

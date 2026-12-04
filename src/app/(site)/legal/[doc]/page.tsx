@@ -158,7 +158,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
               <h2>Cuáles usamos</h2>
               <ul>
                 <li><b>Necesarias (siempre activas, no requieren consentimiento):</b> guardan tu carrito y tu respuesta al aviso de cookies en el propio navegador, y mantienen la sesión del personal en el panel de gestión. Durante el pago, Stripe usa las suyas para prevenir el fraude.</li>
-                <li><b>Medición de anuncios (solo si la aceptas):</b> no cargamos ningún código de Meta en tu navegador. Si aceptas, guardamos en tu navegador un identificador propio y el código del anuncio por el que llegaste, y nuestro servidor avisa a Meta Platforms Ireland Ltd. (Instagram y Facebook) de tu visita y de tu pedido, junto con tu dirección IP, tu navegador y, si compras, tu email y teléfono cifrados de forma irreversible. Así sabemos qué anuncios funcionan.</li>
+                <li><b>Medición de anuncios (solo si la aceptas):</b> solo si aceptas, cargamos el píxel de Meta, de Meta Platforms Ireland Ltd. (Instagram y Facebook), que guarda sus cookies (_fbp y _fbc) y le avisa de tu visita, de lo que miras, de tu carrito y de tu compra. Además guardamos en tu navegador un identificador propio y el código del anuncio por el que llegaste, y nuestro servidor puede avisar a Meta de tu visita y de tu pedido, junto con tu dirección IP, tu navegador y, si compras, tu email y teléfono cifrados de forma irreversible. Así sabemos qué anuncios funcionan. Si rechazas, no se carga nada de Meta.</li>
               </ul>
               <p>No usamos cookies de analítica de terceros ni vendemos datos de navegación.</p>
               <h2>Cómo aceptarlas, rechazarlas o cambiar de opinión</h2>

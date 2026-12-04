@@ -1,6 +1,48 @@
-/** Medición de anuncios de Meta SIN píxel: el navegador avisa a nuestro servidor y este se lo pasa a Meta (API de conversiones). */
+/**
+ * Medición de anuncios de Meta. Solo si el visitante acepta:
+ * - píxel de Meta en el navegador (visitas, producto visto, carrito, pago y compra);
+ * - y, cuando la web tenga la clave del servidor, el mismo aviso desde nuestro servidor (API de conversiones).
+ * Los dos llevan el mismo identificador de evento, así Meta no cuenta nada dos veces.
+ */
 export const ADS_KEY = "omr-cookies-v1";
-const ON = !!process.env.NEXT_PUBLIC_META_DATASET_ID;
+/** Número del píxel de Meta de O Millo Rebelde (es público: va en el código de cualquier web). */
+export const PIXEL_ID = process.env.NEXT_PUBLIC_META_DATASET_ID || "1508034727838069";
+const ON = !!PIXEL_ID;
+
+type Fbq = ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown };
+declare global {
+  interface Window {
+    fbq?: Fbq;
+    _fbq?: Fbq;
+  }
+}
+
+/** Carga el píxel de Meta (el código oficial), una sola vez y solo con permiso. */
+export function loadPixel() {
+  if (typeof window === "undefined" || window.fbq || !adsConsent()) return;
+  const n: Fbq = Object.assign(
+    (...a: unknown[]) => {
+      if (n.callMethod) n.callMethod(...a);
+      else n.queue!.push(a);
+    },
+    { queue: [] as unknown[], loaded: true, version: "2.0" },
+  );
+  n.push = n;
+  window.fbq = n;
+  window._fbq = n;
+  const t = document.createElement("script");
+  t.async = true;
+  t.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(t);
+  n("init", PIXEL_ID);
+}
+
+function pixel(event: string, params: Record<string, unknown> | undefined, eventID: string) {
+  try {
+    loadPixel();
+    window.fbq?.("track", event, params ?? {}, { eventID });
+  } catch {}
+}
 
 export function adsConsent(): boolean {
   try {
@@ -37,14 +79,28 @@ export function rememberAdClick() {
 
 export function track(event: "PageView" | "AddToCart" | "InitiateCheckout" | "ViewContent", params?: Record<string, unknown>) {
   if (!adsConsent()) return;
+  const id = `${event}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+  const data = params && "value" in params ? { currency: "EUR", ...params } : params;
+  pixel(event, data, id);
   try {
     fetch("/api/track", {
       method: "POST",
       keepalive: true,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: event, id: `${event}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`, url: location.href, data: params ?? {}, ...adsIds() }),
+      body: JSON.stringify({ name: event, id, url: location.href, data: params ?? {}, ...adsIds() }),
     }).catch(() => {});
   } catch {}
+}
+
+/** Compra pagada. Mismo identificador que usa el servidor (compra-<número>) para que Meta no la cuente dos veces. */
+export function trackPurchase(number: string, value: number, contentIds: string[] = []) {
+  if (!adsConsent()) return;
+  try {
+    const key = `omr-purchase-${number}`;
+    if (sessionStorage.getItem(key)) return; // recargar la página no cuenta otra venta
+    sessionStorage.setItem(key, "1");
+  } catch {}
+  pixel("Purchase", { value, currency: "EUR", content_ids: contentIds, content_type: "product", num_items: contentIds.length || 1 }, `compra-${number}`);
 }
 
 /** De qué anuncio viene la visita, sin datos personales: solo las etiquetas del enlace (utm). Dura lo que dura la pestaña. */
