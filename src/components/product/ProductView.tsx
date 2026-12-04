@@ -7,8 +7,6 @@ import { DELIVERY_FEE } from "@/lib/shop";
 import { productPath } from "@/lib/slug";
 import { Footer } from "@/components/site/Footer";
 import { ViewPing } from "./ViewPing";
-import { ReadyBy } from "./ReadyBy";
-import { BUSINESS } from "@/data/business";
 
 const SITE = "https://omillorebelde.com";
 const eur = (n: number) => formatEUR(n).replace(",00", "");
@@ -84,7 +82,6 @@ export function ProductView({ p, others, kicker }: { p: Product; others: Product
               Ver toda la carta
             </Link>
           </div>
-          {canBuy && <ReadyBy leadHours={BUSINESS.leadTimeHours} />}
           <p className="pp-fine">Precio final, IVA incluido. Pago seguro con tarjeta.</p>
 
           <ul className="pp-facts">

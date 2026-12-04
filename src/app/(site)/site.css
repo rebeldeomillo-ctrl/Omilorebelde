@@ -3182,10 +3182,6 @@ body{background:var(--crema)}
 .pp-note { margin-top: 20px; font-weight: 560; color: #b4375f; }
 .pp-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .pp-fine { font-size: 13px; color: #9a858c; margin-top: 12px; }
-.pp-ready { display: flex; width: fit-content; max-width: 100%; align-items: center; line-height: 1.35; gap: 8px; margin: 14px 0 0; padding: 8px 14px; border-radius: 999px; background: rgba(180,55,95,.08); border: 1px solid rgba(180,55,95,.14); color: #7d2643; font-size: 14px; }
-.pp-ready b { font-weight: 620; }
-.pp-ready svg { color: #b4375f; flex-shrink: 0; }
-.pp-ready + .pp-fine { margin-top: 10px; }
 .pp-facts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .pp-facts li { display: flex; gap: 12px; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px rgba(64,34,45,.05); font-size: 13.5px; line-height: 1.35; color: #8a747a; }
 .pp-facts svg { width: 19px; height: 19px; flex: none; color: #b4375f; margin-top: 1px; }
