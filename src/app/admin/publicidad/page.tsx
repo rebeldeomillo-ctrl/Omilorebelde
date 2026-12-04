@@ -167,7 +167,7 @@ export default function PublicidadPage() {
       )}
       {data && !data.conversions && (
         <div className="a-note">
-          Meta todavía no recibe las ventas de la web, así que aún no puede buscar compradores por su cuenta. Se activa al conectar la medición de ventas.
+          Las ventas de los anuncios se cuentan aquí, desde la web. De momento Meta busca a quien hace clic; cuando se active el píxel de Meta buscará directamente a quien compra.
         </div>
       )}
 
