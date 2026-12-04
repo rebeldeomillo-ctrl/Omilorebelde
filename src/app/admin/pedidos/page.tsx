@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CreditCard, Euro, ShoppingBag, RefreshCw, Trophy, Loader2 } from "lucide-react";
-import { PageHead, StatCard, EmptyState } from "@/components/admin/ui";
+import { CreditCard, Euro, ShoppingBag, RefreshCw, Trophy, Loader2, Trash2 } from "lucide-react";
+import { PageHead, StatCard, EmptyState, Modal } from "@/components/admin/ui";
 import { useAdminAuth } from "@/services/adminAuth";
 import { formatEUR } from "@/lib/format";
 
@@ -59,6 +59,8 @@ export default function PedidosPage() {
   const [err, setErr] = useState<string | null>(null);
   const [filter, setFilter] = useState<"pagados" | "todos">("pagados");
   const [loading, setLoading] = useState(false);
+  const [toRemove, setToRemove] = useState<WebOrder | null>(null);
+  const [removing, setRemoving] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -79,6 +81,19 @@ export default function PedidosPage() {
   const setStatus = async (id: string, status: string) => {
     setData((d) => d && { ...d, orders: d.orders.map((o) => (o.id === id ? { ...o, status } : o)) });
     await api("/api/admin/orders", { method: "PATCH", body: JSON.stringify({ id, status }) });
+  };
+
+  const remove = async () => {
+    if (!toRemove) return;
+    setRemoving(true);
+    const r = await api("/api/admin/orders", { method: "DELETE", body: JSON.stringify({ id: toRemove.id }) });
+    setRemoving(false);
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      setErr(d.error ?? "No se pudo quitar el pedido.");
+    }
+    setToRemove(null);
+    load();
   };
 
   const orders = useMemo(() => (data?.orders ?? []).filter((o) => filter === "todos" || o.paid), [data, filter]);
@@ -105,7 +120,7 @@ export default function PedidosPage() {
         <StatCard icon={ShoppingBag} label="Por preparar" value={pending.length} foot={`${pending.filter((o) => o.pickupDate === today).length} para hoy`} />
       </div>
 
-      <div className="a-two" style={{ marginTop: 18 }}>
+      <div className="a-two a-two-wide" style={{ marginTop: 18 }}>
         <section className="a-card">
           <div className="a-card-h">
             <h2 className="a-section-t">Pedidos</h2>
@@ -179,6 +194,9 @@ export default function PedidosPage() {
                         ) : (
                           <span className="a-muted">{STATUS[o.status] ?? o.status}</span>
                         )}
+                        <button className="a-quitar" onClick={() => setToRemove(o)}>
+                          <Trash2 size={14} /> Quitar
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -213,6 +231,29 @@ export default function PedidosPage() {
           )}
         </section>
       </div>
+
+      <Modal
+        open={!!toRemove}
+        onClose={() => setToRemove(null)}
+        title={`¿Quitar el pedido ${toRemove?.number ?? ""}?`}
+        subtitle="Úsalo solo para pedidos de prueba."
+        width={440}
+        footer={
+          <>
+            <button className="btn btn-ghost-dark" onClick={() => setToRemove(null)}>
+              Cancelar
+            </button>
+            <button className="btn a-btn-danger" disabled={removing} onClick={remove}>
+              {removing ? <Loader2 className="spin" size={16} /> : <Trash2 size={16} />} Quitar pedido
+            </button>
+          </>
+        }
+      >
+        <p className="a-muted" style={{ margin: 0 }}>
+          Desaparece de esta lista y se resta de <b>Cobrado online</b>, <b>Pedidos pagados</b> y <b>Lo más vendido</b>. No devuelve el dinero: si fue un cobro
+          real, devuélvelo desde Stripe.
+        </p>
+      </Modal>
     </>
   );
 }

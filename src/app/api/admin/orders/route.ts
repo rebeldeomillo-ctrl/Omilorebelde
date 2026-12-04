@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import { db } from "@/lib/server/firebaseAdmin";
 import { errorResponse, HttpError, requireAdmin } from "@/lib/server/adminGuard";
 import { stripe, stripeReady } from "@/lib/server/stripe";
@@ -49,12 +50,15 @@ export async function GET(req: Request) {
       db().collection("productStats").get(),
       db().collection("meta").doc("stats").get(),
     ]);
-    const orders = ordersSnap.docs.map((d) => {
-      const o = d.data();
-      return { id: d.id, ...o, createdAt: ts(o.createdAt), paidAt: ts(o.paidAt) };
-    });
+    const orders = ordersSnap.docs
+      .filter((d) => !d.data().removed) // los pedidos de prueba quitados no se enseñan
+      .map((d) => {
+        const o = d.data();
+        return { id: d.id, ...o, createdAt: ts(o.createdAt), paidAt: ts(o.paidAt) };
+      });
     const products = statsSnap.docs
       .map((d) => ({ productId: d.id, name: d.data().name, unitsSold: d.data().unitsSold ?? 0, revenue: d.data().revenue ?? 0 }))
+      .filter((p) => p.unitsSold > 0)
       .sort((a, b) => b.unitsSold - a.unitsSold);
     const meta = metaSnap.data() ?? {};
     return Response.json({ orders, products, totals: { paidOrders: meta.paidOrders ?? 0, revenue: meta.revenue ?? 0 } });
@@ -72,6 +76,38 @@ export async function PATCH(req: Request) {
     const ref = db().collection("orders").doc(id);
     if (!(await ref.get()).exists) throw new HttpError(404, "Pedido no encontrado.");
     await ref.update({ status });
+    return Response.json({ ok: true });
+  } catch (e) {
+    return errorResponse(e);
+  }
+}
+
+/**
+ * Quita un pedido de prueba del panel: { id }. No se borra de la base de datos (queda marcado como quitado),
+ * y si estaba pagado se resta de los totales y de lo más vendido. No devuelve dinero: eso se hace en Stripe.
+ */
+export async function DELETE(req: Request) {
+  try {
+    await requireAdmin(req);
+    const { id } = (await req.json()) as { id?: string };
+    if (!id) throw new HttpError(400, "Falta el pedido.");
+    const ref = db().collection("orders").doc(id);
+    await db().runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists) throw new HttpError(404, "Pedido no encontrado.");
+      const o = snap.data()!;
+      if (o.removed) return;
+      tx.update(ref, { removed: true, removedAt: FieldValue.serverTimestamp(), status: "cancelado" });
+      if (!o.paid) return;
+      for (const l of (o.lines as { productId: string; qty: number; unitPrice: number }[]) ?? []) {
+        tx.set(
+          db().collection("productStats").doc(l.productId),
+          { unitsSold: FieldValue.increment(-l.qty), revenue: FieldValue.increment(-(l.unitPrice * l.qty)) },
+          { merge: true },
+        );
+      }
+      tx.set(db().collection("meta").doc("stats"), { paidOrders: FieldValue.increment(-1), revenue: FieldValue.increment(-(o.total ?? 0)) }, { merge: true });
+    });
     return Response.json({ ok: true });
   } catch (e) {
     return errorResponse(e);

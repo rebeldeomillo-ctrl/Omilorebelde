@@ -1816,3 +1816,12 @@ select.a-input {
 h2.a-section-t { text-transform: none; letter-spacing: -0.03em; font-size: 19px; font-weight: 580; color: var(--espresso); display: flex; align-items: center; gap: 10px; margin: 0; }
 h2.a-section-t svg { color: #b4375f; }
 @media (max-width: 900px) { .a-two, .a-split { grid-template-columns: minmax(0, 1fr); } }
+
+/* pedidos: quitar pruebas */
+.a-two.a-two-wide { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .a-two.a-two-wide { grid-template-columns: minmax(0, 1fr); } }
+.a-quitar { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(180,55,95,.18); background: rgba(180,55,95,.06); color: #9c2f52; font: inherit; font-size: 12.5px; font-weight: 560; cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.a-quitar:hover { background: rgba(180,55,95,.12); border-color: rgba(180,55,95,.32); }
+.a-quitar:active { transform: scale(.97); }
+.btn.a-btn-danger { background: linear-gradient(180deg, #c2456c, #9c2f52); color: #fff; box-shadow: 0 10px 24px -12px rgba(156,47,82,.6), inset 0 1px 0 rgba(255,255,255,.18); }
+.btn.a-btn-danger:hover { filter: brightness(1.05); }

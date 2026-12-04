@@ -20,7 +20,7 @@ export async function GET(req: Request) {
 
     // ventas de la web que llegaron desde un anuncio (etiqueta del enlace o clic de Meta)
     const snap = await db().collection("orders").where("createdAt", ">=", new Date(day(since) + "T00:00:00Z")).get();
-    const paid = snap.docs.map((d) => d.data()).filter((o) => o.paid);
+    const paid = snap.docs.map((d) => d.data()).filter((o) => o.paid && !o.removed);
     const fromAds = paid.filter((o) => o.origin?.source === "meta" || o.ads?.fbc);
     const byAd: Record<string, { orders: number; revenue: number }> = {};
     for (const o of fromAds) {
