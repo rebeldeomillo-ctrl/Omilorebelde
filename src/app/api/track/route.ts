@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const ALLOWED = ["PageView", "ViewContent", "AddToCart", "InitiateCheckout"] as const;
 
-/** El navegador avisa aquí (solo si el visitante aceptó) y el servidor se lo pasa a Meta. Sin píxel. */
+/** El navegador avisa aquí y el servidor se lo pasa a Meta. Sin píxel ni cookies. */
 export async function POST(req: Request) {
   if (!metaReady()) return new Response(null, { status: 204 });
   const b = await req.json().catch(() => null);

@@ -111,7 +111,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
               <ul>
                 <li><b>Al hacer un pedido:</b> nombre, teléfono, email (si nos lo das), fecha de recogida o entrega, dirección de entrega si eliges domicilio, el texto que quieres en la tarta y las notas o alergias que nos indiques.</li>
                 <li><b>Al pagar:</b> el pago lo procesa Stripe. Nosotros <b>nunca vemos ni guardamos el número de tu tarjeta</b>; solo recibimos la confirmación de que el pago se ha hecho y su importe.</li>
-                <li><b>Al navegar:</b> datos técnicos mínimos (dirección IP, tipo de dispositivo) que el servidor necesita para mostrarte la web. Las cookies de publicidad solo se activan si las aceptas (ver <Link href="/legal/cookies">Política de cookies</Link>).</li>
+                <li><b>Al navegar:</b> datos técnicos mínimos (dirección IP, tipo de dispositivo) que el servidor necesita para mostrarte la web. No usamos cookies de publicidad (ver <Link href="/legal/cookies">Política de cookies</Link>).</li>
               </ul>
               <p>Si nos indicas una alergia, la usamos únicamente para preparar tu pedido con seguridad.</p>
               <h2>3. Para qué los usamos y con qué base legal</h2>
@@ -119,7 +119,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
                 <li><b>Preparar, cobrar y entregar tu pedido</b>, y avisarte si hay cualquier cambio. Base legal: la ejecución del contrato de compra (art. 6.1.b RGPD).</li>
                 <li><b>Emitir facturas y llevar la contabilidad.</b> Base legal: obligación legal (art. 6.1.c RGPD).</li>
                 <li><b>Responder a tus consultas.</b> Base legal: tu propia petición (art. 6.1.b) y nuestro interés legítimo en atenderte (art. 6.1.f).</li>
-                <li><b>Medir nuestros anuncios en Instagram y Facebook.</b> Solo si lo aceptas en el aviso. Base legal: tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras.</li>
+                <li><b>Medir nuestros anuncios en Instagram y Facebook.</b> Nuestro servidor avisa a Meta de las visitas a la web y de los pedidos pagados (página vista, producto, importe, dirección IP, navegador y, si compras, tu email y teléfono cifrados de forma irreversible), para saber qué anuncios funcionan. No guardamos nada en tu navegador para esto. Base legal: nuestro interés legítimo en medir la publicidad del negocio (art. 6.1.f RGPD). Puedes oponerte cuando quieras escribiéndonos a {contacto} y dejaremos de enviar tus datos.</li>
               </ul>
               <p>No te enviamos publicidad por email ni por teléfono, ni tomamos decisiones automatizadas sobre ti.</p>
               <h2>4. Cuánto tiempo los guardamos</h2>
@@ -135,7 +135,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
                 <li><b>Google Ireland Ltd.</b> (Firebase / Google Cloud): base de datos donde se guardan los pedidos.</li>
                 <li><b>Vercel Inc.</b> (EE. UU.): alojamiento de la web.</li>
                 <li><b>Resend (Plus Five Five, Inc.)</b> (EE. UU.): envío del email de confirmación del pedido.</li>
-                <li><b>Meta Platforms Ireland Ltd.</b>: medición de anuncios de servidor a servidor, solo si la aceptas.</li>
+                <li><b>Meta Platforms Ireland Ltd.</b> (Irlanda): medición de anuncios de servidor a servidor, sin cookies.</li>
                 <li>Administraciones públicas, bancos y gestoría, cuando la ley lo exige.</li>
               </ul>
               <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo (Estados Unidos). En ese caso lo hacen con las garantías previstas por el RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.</p>
@@ -157,12 +157,12 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
               <p>Las cookies son pequeños archivos que una web guarda en tu navegador para recordar cosas: por ejemplo, qué llevas en el carrito.</p>
               <h2>Cuáles usamos</h2>
               <ul>
-                <li><b>Necesarias (siempre activas, no requieren consentimiento):</b> guardan tu carrito y tu respuesta al aviso de cookies en el propio navegador, y mantienen la sesión del personal en el panel de gestión. Durante el pago, Stripe usa las suyas para prevenir el fraude.</li>
-                <li><b>Medición de anuncios (solo si la aceptas):</b> solo si aceptas, cargamos el píxel de Meta, de Meta Platforms Ireland Ltd. (Instagram y Facebook), que guarda sus cookies (_fbp y _fbc) y le avisa de tu visita, de lo que miras, de tu carrito y de tu compra. Además guardamos en tu navegador un identificador propio y el código del anuncio por el que llegaste, y nuestro servidor puede avisar a Meta de tu visita y de tu pedido, junto con tu dirección IP, tu navegador y, si compras, tu email y teléfono cifrados de forma irreversible. Así sabemos qué anuncios funcionan. Si rechazas, no se carga nada de Meta.</li>
+                <li><b>Necesarias (siempre activas, no requieren consentimiento):</b> guardan tu carrito en el propio navegador, y mantienen la sesión del personal en el panel de gestión. Durante el pago, Stripe usa las suyas para prevenir el fraude.</li>
+                <li><b>Publicidad:</b> ninguna. No cargamos el píxel de Meta ni ninguna cookie de publicidad o analítica de terceros. Para medir nuestros anuncios, nuestro servidor avisa directamente a Meta, sin guardar nada en tu navegador (ver <Link href="/legal/privacidad">Política de privacidad</Link>).</li>
               </ul>
               <p>No usamos cookies de analítica de terceros ni vendemos datos de navegación.</p>
-              <h2>Cómo aceptarlas, rechazarlas o cambiar de opinión</h2>
-              <p>La primera vez que entras te preguntamos. Rechazar es tan fácil como aceptar y la web funciona igual. Para cambiar tu elección, borra los datos de este sitio en tu navegador y volveremos a preguntarte. También puedes bloquear o borrar cookies desde los ajustes de Chrome, Safari, Firefox o Edge.</p>
+              <h2>Por qué no te preguntamos</h2>
+              <p>Solo usamos las cookies necesarias para que la web funcione, que no requieren consentimiento. Aun así, puedes bloquearlas o borrarlas desde los ajustes de Chrome, Safari, Firefox o Edge.</p>
               <p>Más información sobre tus datos en la <Link href="/legal/privacidad">Política de privacidad</Link>.</p>
             </>
           )}

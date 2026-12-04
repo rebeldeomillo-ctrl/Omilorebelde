@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PartyPopper, Loader2, AlertCircle } from "lucide-react";
 import { formatEUR } from "@/lib/format";
-import { trackPurchase } from "@/lib/track";
 
 interface Confirm {
   paid: boolean;
@@ -37,7 +36,6 @@ function Inner() {
       const d: Confirm = await r.json().catch(() => ({ paid: false, error: "No se pudo comprobar el pago." }));
       if (!d.paid && !d.error && tries++ < 5) return setTimeout(load, 1500);
       setData(d);
-      if (d.paid && d.number && typeof d.total === "number") trackPurchase(d.number, d.total);
     };
     load();
   }, [id]);
