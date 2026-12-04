@@ -119,6 +119,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
                 <li><b>Preparar, cobrar y entregar tu pedido</b>, y avisarte si hay cualquier cambio. Base legal: la ejecución del contrato de compra (art. 6.1.b RGPD).</li>
                 <li><b>Emitir facturas y llevar la contabilidad.</b> Base legal: obligación legal (art. 6.1.c RGPD).</li>
                 <li><b>Responder a tus consultas.</b> Base legal: tu propia petición (art. 6.1.b) y nuestro interés legítimo en atenderte (art. 6.1.f).</li>
+                <li><b>Contar las visitas a la web</b> (cuántas personas entran, desde qué ciudad aproximada, desde dónde llegan y qué páginas ven), para saber si la web funciona. Lo hacemos sin cookies y sin guardar tu IP: solo una huella irreversible que cambia cada día. Base legal: nuestro interés legítimo (art. 6.1.f RGPD).</li>
                 <li><b>Medir nuestros anuncios en Instagram y Facebook.</b> Nuestro servidor avisa a Meta de las visitas a la web y de los pedidos pagados (página vista, producto, importe, dirección IP, navegador y, si compras, tu email y teléfono cifrados de forma irreversible), para saber qué anuncios funcionan. No guardamos nada en tu navegador para esto. Base legal: nuestro interés legítimo en medir la publicidad del negocio (art. 6.1.f RGPD). Puedes oponerte cuando quieras escribiéndonos a {contacto} y dejaremos de enviar tus datos.</li>
               </ul>
               <p>No te enviamos publicidad por email ni por teléfono, ni tomamos decisiones automatizadas sobre ti.</p>
@@ -157,7 +158,7 @@ export default async function Legal({ params }: { params: Promise<{ doc: string 
               <p>Las cookies son pequeños archivos que una web guarda en tu navegador para recordar cosas: por ejemplo, qué llevas en el carrito.</p>
               <h2>Cuáles usamos</h2>
               <ul>
-                <li><b>Necesarias (siempre activas, no requieren consentimiento):</b> guardan tu carrito en el propio navegador, y mantienen la sesión del personal en el panel de gestión. Durante el pago, Stripe usa las suyas para prevenir el fraude.</li>
+                <li><b>Necesarias (siempre activas, no requieren consentimiento):</b> guardan tu carrito en el propio navegador (y, si eres del personal, una marca para no contar tus visitas), y mantienen la sesión del personal en el panel de gestión. Durante el pago, Stripe usa las suyas para prevenir el fraude.</li>
                 <li><b>Publicidad:</b> ninguna. No cargamos el píxel de Meta ni ninguna cookie de publicidad o analítica de terceros. Para medir nuestros anuncios, nuestro servidor avisa directamente a Meta, sin guardar nada en tu navegador (ver <Link href="/legal/privacidad">Política de privacidad</Link>).</li>
               </ul>
               <p>No usamos cookies de analítica de terceros ni vendemos datos de navegación.</p>

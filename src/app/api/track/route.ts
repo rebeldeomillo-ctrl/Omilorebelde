@@ -1,4 +1,5 @@
 import { clientInfo, metaReady, sendMetaEvent } from "@/lib/server/metaCapi";
+import { recordVisit } from "@/lib/server/visits";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -7,11 +8,13 @@ const ALLOWED = ["PageView", "ViewContent", "AddToCart", "InitiateCheckout"] as 
 
 /** El navegador avisa aquí y el servidor se lo pasa a Meta. Sin píxel ni cookies. */
 export async function POST(req: Request) {
-  if (!metaReady()) return new Response(null, { status: 204 });
   const b = await req.json().catch(() => null);
   const name = ALLOWED.find((x) => x === b?.name);
   if (!name) return new Response(null, { status: 204 });
   const str = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : null);
+  // estadísticas propias de visitas; las del equipo (conexión excluida) no cuentan ni se mandan a Meta
+  if (name === "PageView" && !(await recordVisit(req, str(b.url, 500), str(b.ref, 300)))) return new Response(null, { status: 204 });
+  if (!metaReady()) return new Response(null, { status: 204 });
   const d = b.data && typeof b.data === "object" ? b.data : {};
   await sendMetaEvent({
     name,

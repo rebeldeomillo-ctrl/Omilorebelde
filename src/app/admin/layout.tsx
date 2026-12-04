@@ -17,12 +17,14 @@ import {
   LogOut,
   LifeBuoy,
   Megaphone,
+  BarChart3,
 } from "lucide-react";
 import { AdminAuthGate, useAdminAuth } from "@/services/adminAuth";
 import { Guide, useGuide } from "@/components/admin/Guide";
 import { AdminStoreProvider, useAdmin } from "@/services/adminStore";
 import { ToastProvider } from "@/components/admin/ui";
 import { cx } from "@/lib/format";
+import { TEAM_KEY } from "@/lib/track";
 
 const NAV = [
   { href: "/admin/pedidos", label: "Encargos web", short: "Encargos", icon: CreditCard },
@@ -30,6 +32,7 @@ const NAV = [
   { href: "/admin/encargos", label: "Encargos manuales", short: "Manuales", icon: CalendarClock },
   { href: "/admin/productos", label: "Productos", short: "Productos", icon: Cake },
   { href: "/admin/publicidad", label: "Publicidad", short: "Publicidad", icon: Megaphone },
+  { href: "/admin/visitas", label: "Visitas web", short: "Visitas", icon: BarChart3 },
   { href: "/admin/facturas", label: "Facturas", short: "Facturas", icon: FileText },
   { href: "/admin/inventario", label: "Inventario", short: "Inventario", icon: Boxes },
   { href: "/admin/clientes", label: "Clientes", short: "Clientes", icon: Users },
@@ -62,6 +65,12 @@ function Shell({ children }: { children: React.ReactNode }) {
   const newOrders = state.orders.filter((o) => o.status === "nuevo").length;
 
   useEffect(() => setMore(false), [path]);
+  // quien entra al panel es del equipo: sus visitas a la web no cuentan
+  useEffect(() => {
+    try {
+      localStorage.setItem(TEAM_KEY, "1");
+    } catch {}
+  }, []);
 
   const badge = (href: string) =>
     href === "/admin/encargos" && newOrders > 0 ? <span className="a-badge">{newOrders}</span> : null;

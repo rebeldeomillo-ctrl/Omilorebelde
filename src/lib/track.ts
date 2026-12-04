@@ -19,13 +19,27 @@ export function adsIds(): { fbc?: string } {
   return adClick ? { fbc: adClick } : {};
 }
 
+/** El equipo (quien ha entrado al panel en este navegador) no cuenta como visita ni se manda a Meta. */
+export const TEAM_KEY = "omr-equipo";
+const isTeam = () => {
+  try {
+    return localStorage.getItem(TEAM_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+let firstRef: string | undefined = typeof document !== "undefined" ? document.referrer : undefined;
+
 export function track(event: "PageView" | "AddToCart" | "InitiateCheckout" | "ViewContent", params?: Record<string, unknown>) {
+  if (isTeam()) return;
+  const ref = event === "PageView" ? firstRef : undefined;
+  if (event === "PageView") firstRef = ""; // la procedencia solo cuenta en la primera página
   try {
     fetch("/api/track", {
       method: "POST",
       keepalive: true,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: event, id: `${event}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`, url: location.href, data: params ?? {}, ...adsIds() }),
+      body: JSON.stringify({ name: event, id: `${event}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`, url: location.href, ref, data: params ?? {}, ...adsIds() }),
     }).catch(() => {});
   } catch {}
 }
