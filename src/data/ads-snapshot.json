@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:44:00+01:00",
+  "updatedAt": "2026-12-04T20:44:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 70,
       "daily": false,
-      "remaining": 66.39,
+      "remaining": 65.72,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 28.26,
+      "remaining": 28.16,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -29,7 +29,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 46
+      "reach": 72
     },
     {
       "id": "120248721232060680",
@@ -37,7 +37,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 214
+      "reach": 221
     },
     {
       "id": "120248721232570680",
@@ -45,7 +45,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 1039
+      "reach": 1193
     },
     {
       "id": "120248721232770680",
@@ -61,7 +61,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 50
+      "reach": 53
     },
     {
       "id": "120248721265540680",
@@ -69,7 +69,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 441
+      "reach": 473
     },
     {
       "id": "120248721266310680",
@@ -188,16 +188,16 @@
     {
       "date": "2026-12-04",
       "adId": "120248721232060680",
-      "spend": 0.16,
-      "impressions": 50,
-      "clicks": 0,
+      "spend": 0.18,
+      "impressions": 59,
+      "clicks": 1,
       "profileVisits": 0
     },
     {
       "date": "2026-12-04",
       "adId": "120248721265540680",
-      "spend": 0.97,
-      "impressions": 292,
+      "spend": 1.07,
+      "impressions": 324,
       "clicks": 22,
       "profileVisits": 18
     },
@@ -220,25 +220,25 @@
     {
       "date": "2026-12-04",
       "adId": "120248721232570680",
-      "spend": 1.94,
-      "impressions": 737,
-      "clicks": 28,
+      "spend": 2.47,
+      "impressions": 956,
+      "clicks": 37,
       "profileVisits": 0
     },
     {
       "date": "2026-12-04",
       "adId": "120248721234000680",
-      "spend": 0,
-      "impressions": 4,
+      "spend": 0.01,
+      "impressions": 8,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-04",
       "adId": "120248721231140680",
-      "spend": 0.03,
-      "impressions": 10,
-      "clicks": 1,
+      "spend": 0.14,
+      "impressions": 43,
+      "clicks": 2,
       "profileVisits": 0
     }
   ]
