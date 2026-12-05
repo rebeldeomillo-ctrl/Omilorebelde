@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:44:00+01:00",
+  "updatedAt": "2026-12-05T14:44:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 70,
       "daily": false,
-      "remaining": 63.2,
+      "remaining": 62.76,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 26.83,
+      "remaining": 26.56,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -29,7 +29,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 257
+      "reach": 286
     },
     {
       "id": "120248721232060680",
@@ -37,7 +37,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 230
+      "reach": 232
     },
     {
       "id": "120248721232570680",
@@ -45,7 +45,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 1850
+      "reach": 1995
     },
     {
       "id": "120248721232770680",
@@ -53,7 +53,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 20
+      "reach": 21
     },
     {
       "id": "120248721234000680",
@@ -69,7 +69,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 746
+      "reach": 823
     },
     {
       "id": "120248721266310680",
@@ -93,7 +93,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 11
+      "reach": 12
     },
     {
       "id": "120248721267040680",
@@ -101,7 +101,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 51
+      "reach": 54
     }
   ],
   "days": [
@@ -252,8 +252,8 @@
     {
       "date": "2026-12-05",
       "adId": "120248721266700680",
-      "spend": 0,
-      "impressions": 1,
+      "spend": 0.01,
+      "impressions": 2,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -269,17 +269,17 @@
       "date": "2026-12-05",
       "adId": "120248721232060680",
       "spend": 0,
-      "impressions": 4,
+      "impressions": 6,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-05",
       "adId": "120248721265540680",
-      "spend": 0.6,
-      "impressions": 170,
-      "clicks": 9,
-      "profileVisits": 9
+      "spend": 0.84,
+      "impressions": 270,
+      "clicks": 15,
+      "profileVisits": 15
     },
     {
       "date": "2026-12-05",
@@ -292,8 +292,8 @@
     {
       "date": "2026-12-05",
       "adId": "120248721267040680",
-      "spend": 0.02,
-      "impressions": 3,
+      "spend": 0.03,
+      "impressions": 6,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -301,24 +301,24 @@
       "date": "2026-12-05",
       "adId": "120248721232770680",
       "spend": 0.01,
-      "impressions": 1,
+      "impressions": 2,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-05",
       "adId": "120248721232570680",
-      "spend": 1.24,
-      "impressions": 539,
-      "clicks": 19,
+      "spend": 1.63,
+      "impressions": 725,
+      "clicks": 22,
       "profileVisits": 0
     },
     {
       "date": "2026-12-05",
       "adId": "120248721231140680",
-      "spend": 0.21,
-      "impressions": 102,
-      "clicks": 5,
+      "spend": 0.25,
+      "impressions": 139,
+      "clicks": 6,
       "profileVisits": 0
     }
   ]
