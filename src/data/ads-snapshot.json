@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T14:44:00+01:00",
+  "updatedAt": "2026-12-05T20:44:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 70,
       "daily": false,
-      "remaining": 62.76,
+      "remaining": 61.66,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 26.56,
+      "remaining": 25.96,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -29,7 +29,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 286
+      "reach": 344
     },
     {
       "id": "120248721232060680",
@@ -37,7 +37,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 232
+      "reach": 236
     },
     {
       "id": "120248721232570680",
@@ -45,7 +45,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 1995
+      "reach": 2206
     },
     {
       "id": "120248721232770680",
@@ -53,7 +53,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 21
+      "reach": 23
     },
     {
       "id": "120248721234000680",
@@ -61,7 +61,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 54
+      "reach": 55
     },
     {
       "id": "120248721265540680",
@@ -69,7 +69,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 823
+      "reach": 975
     },
     {
       "id": "120248721266310680",
@@ -77,7 +77,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 4
+      "reach": 6
     },
     {
       "id": "120248721266560680",
@@ -101,7 +101,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 54
+      "reach": 55
     }
   ],
   "days": [
@@ -268,32 +268,32 @@
     {
       "date": "2026-12-05",
       "adId": "120248721232060680",
-      "spend": 0,
-      "impressions": 6,
+      "spend": 0.01,
+      "impressions": 11,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-05",
       "adId": "120248721265540680",
-      "spend": 0.84,
-      "impressions": 270,
-      "clicks": 15,
-      "profileVisits": 15
+      "spend": 1.43,
+      "impressions": 446,
+      "clicks": 24,
+      "profileVisits": 25
     },
     {
       "date": "2026-12-05",
       "adId": "120248721266310680",
       "spend": 0,
-      "impressions": 3,
+      "impressions": 5,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-05",
       "adId": "120248721267040680",
-      "spend": 0.03,
-      "impressions": 6,
+      "spend": 0.04,
+      "impressions": 7,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -301,24 +301,32 @@
       "date": "2026-12-05",
       "adId": "120248721232770680",
       "spend": 0.01,
-      "impressions": 2,
+      "impressions": 4,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-05",
       "adId": "120248721232570680",
-      "spend": 1.63,
-      "impressions": 725,
-      "clicks": 22,
+      "spend": 2.58,
+      "impressions": 1138,
+      "clicks": 37,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-05",
+      "adId": "120248721234000680",
+      "spend": 0,
+      "impressions": 1,
+      "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-05",
       "adId": "120248721231140680",
-      "spend": 0.25,
-      "impressions": 139,
-      "clicks": 6,
+      "spend": 0.39,
+      "impressions": 209,
+      "clicks": 8,
       "profileVisits": 0
     }
   ]
