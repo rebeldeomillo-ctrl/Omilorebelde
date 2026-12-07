@@ -7,6 +7,7 @@ import { DELIVERY_FEE } from "@/lib/shop";
 import { productPath } from "@/lib/slug";
 import { Footer } from "@/components/site/Footer";
 import { ViewPing } from "./ViewPing";
+import { AskLink } from "./AskLink";
 
 const SITE = "https://omillorebelde.com";
 const eur = (n: number) => formatEUR(n).replace(",00", "");
@@ -83,6 +84,7 @@ export function ProductView({ p, others, kicker }: { p: Product; others: Product
             </Link>
           </div>
           <p className="pp-fine">Precio final, IVA incluido. Pago seguro con tarjeta.</p>
+          {canBuy ? <AskLink id={p.id} /> : null}
 
           <ul className="pp-facts">
             <li>
