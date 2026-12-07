@@ -44,9 +44,12 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
   // entrada desde una ficha (?p=) o desde "Tu pedido" (?desde=pedido)
   useEffect(() => {
     const p = params.get("p");
-    if (p && orderable.some((t) => t.id === p)) {
+    const entry = orderable.find((t) => t.id === p);
+    if (p && entry) {
       setProductId(p);
       setStep(1);
+      // pulsó "Encargar" en la ficha
+      track("AddToCart", { content_ids: [p], content_type: "product", value: entry.sizes[0]?.price ?? 0, currency: "EUR" });
     } else if (params.get("desde") === "pedido") {
       setStep(2);
     }
@@ -85,6 +88,8 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
     }
     setTouched(false);
     if (step === 0 && !product) return setStep(2); // solo lo de "Tu pedido": salta el tamaño
+    // llegó a "Tus datos": ya eligió tarta, entrega y fecha
+    if (step === 2) track("InitiateCheckout", { value: total, currency: "EUR", num_items: lines.reduce((a, l) => a + l.qty, 0) });
     setStep((s) => Math.min(3, s + 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -101,7 +106,7 @@ export function OrderWizard({ tartas, leadHours }: { tartas: Product[]; leadHour
     }
     setPayError(null);
     setSending(true);
-    track("InitiateCheckout", { value: total, currency: "EUR", num_items: lines.reduce((a, l) => a + l.qty, 0) });
+    track("AddPaymentInfo", { value: total, currency: "EUR" });
     const res = await startCheckout({
       name,
       phone,

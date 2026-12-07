@@ -4,7 +4,7 @@ import { recordVisit } from "@/lib/server/visits";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["PageView", "ViewContent", "AddToCart", "InitiateCheckout"] as const;
+const ALLOWED = ["PageView", "ViewContent", "AddToCart", "InitiateCheckout", "AddPaymentInfo"] as const;
 
 /** El navegador avisa aquí y el servidor se lo pasa a Meta. Sin píxel ni cookies. */
 export async function POST(req: Request) {

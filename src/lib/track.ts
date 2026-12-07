@@ -30,7 +30,7 @@ const isTeam = () => {
 };
 let firstRef: string | undefined = typeof document !== "undefined" ? document.referrer : undefined;
 
-export function track(event: "PageView" | "AddToCart" | "InitiateCheckout" | "ViewContent", params?: Record<string, unknown>) {
+export function track(event: "PageView" | "AddToCart" | "InitiateCheckout" | "AddPaymentInfo" | "ViewContent", params?: Record<string, unknown>) {
   if (isTeam()) return;
   const ref = event === "PageView" ? firstRef : undefined;
   if (event === "PageView") firstRef = ""; // la procedencia solo cuenta en la primera página

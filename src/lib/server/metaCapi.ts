@@ -15,7 +15,7 @@ const phone = (v?: string | null) => {
 };
 
 export interface MetaEvent {
-  name: "PageView" | "ViewContent" | "AddToCart" | "InitiateCheckout" | "Purchase";
+  name: "PageView" | "ViewContent" | "AddToCart" | "InitiateCheckout" | "AddPaymentInfo" | "Purchase";
   id?: string; // para que Meta no cuente dos veces el mismo evento
   url?: string;
   ip?: string | null;
