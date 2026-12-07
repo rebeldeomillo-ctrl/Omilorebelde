@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T13:35:00+01:00",
+  "updatedAt": "2026-12-07T14:44:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
       "name": "La Malcriada · Navidad Vigo · Dic 2026",
       "status": "ACTIVE",
-      "budget": 70,
+      "budget": 55,
       "daily": false,
-      "remaining": 55.89,
+      "remaining": 40.77,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,100 +17,126 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 23.78,
+      "remaining": 23.77,
       "start": "2026-12-03T19:00:00+01:00",
+      "stop": "2026-12-23T23:59:00+01:00"
+    },
+    {
+      "id": "120248771739400680",
+      "name": "La Malcriada · Mensajes Instagram · Recuperar · Dic 2026",
+      "status": "ACTIVE",
+      "budget": 15,
+      "daily": false,
+      "remaining": 15,
+      "start": "2026-12-07T13:52:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
   ],
   "ads": [
     {
-      "id": "120248721231140680",
-      "name": "V07 · O Calvario (vídeo)",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
-      "status": "ACTIVE",
-      "reach": 811
-    },
-    {
-      "id": "120248721232060680",
-      "name": "V08 · ASMR (vídeo)",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
-      "status": "ACTIVE",
-      "reach": 239
-    },
-    {
       "id": "120248721232570680",
-      "name": "V09 · Hay tarta nueva (vídeo)",
+      "name": "V09 · Hay tarta nueva (FB+IG)",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 3355
+      "reach": 3376
     },
     {
-      "id": "120248721232770680",
-      "name": "V10 · Paso a paso (vídeo)",
+      "id": "120248721231140680",
+      "name": "V07 · O Calvario (FB+IG)",
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 37
-    },
-    {
-      "id": "120248721234000680",
-      "name": "V11 · No elijas (vídeo)",
-      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
-      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
-      "status": "ACTIVE",
-      "reach": 58
+      "reach": 826
     },
     {
       "id": "120248721265540680",
-      "name": "S06 · La Malcriada (vídeo)",
+      "name": "S06 · Malcriada cinematográfico",
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 1501
+      "reach": 1503
+    },
+    {
+      "id": "120248771743070680",
+      "name": "R1 · Te quedaste con ganas → web (V09)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "2 · RECUPERAR · Vieron la tarta en la web → Encargar",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248771744370680",
+      "name": "M1 · Dudas antes de encargar → mensaje IG (S06)",
+      "campaign": "La Malcriada · Mensajes Instagram · Recuperar · Dic 2026",
+      "adset": "RECUPERAR · Vieron la tarta en la web → Mensaje a Instagram",
+      "status": "ACTIVE",
+      "reach": 0
+    },
+    {
+      "id": "120248721232060680",
+      "name": "V08 · ASMR (FB+IG)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "PAUSED",
+      "reach": 239
+    },
+    {
+      "id": "120248721234000680",
+      "name": "V11 · No elijas (FB+IG)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "PAUSED",
+      "reach": 58
+    },
+    {
+      "id": "120248721232770680",
+      "name": "V10 · Paso a paso (FB+IG)",
+      "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
+      "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
+      "status": "PAUSED",
+      "reach": 37
+    },
+    {
+      "id": "120248721267040680",
+      "name": "S05 · Ferrero",
+      "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
+      "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
+      "status": "PAUSED",
+      "reach": 56
     },
     {
       "id": "120248721266310680",
-      "name": "S02 · Fresa y nata (vídeo)",
+      "name": "S02 · Fresa y nata",
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
-      "status": "ACTIVE",
+      "status": "PAUSED",
       "reach": 22
     },
     {
       "id": "120248721266560680",
-      "name": "S03 · Cookie Rebelde (vídeo)",
+      "name": "S03 · Cookie Rebelde",
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
-      "status": "ACTIVE",
-      "reach": 19
-    },
-    {
-      "id": "120248721266700680",
-      "name": "S04 · Red Velvet (vídeo)",
-      "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
-      "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
-      "status": "ACTIVE",
+      "status": "PAUSED",
       "reach": 21
     },
     {
-      "id": "120248721267040680",
-      "name": "S05 · Ferrero (vídeo)",
+      "id": "120248721266700680",
+      "name": "S04 · Red Velvet",
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
-      "status": "ACTIVE",
-      "reach": 56
+      "status": "PAUSED",
+      "reach": 21
     }
   ],
   "days": [
     {
       "date": "2026-12-03",
-      "adId": "120248721266560680",
-      "spend": 0,
-      "impressions": 3,
-      "clicks": 0,
+      "adId": "120248721231140680",
+      "spend": 0.06,
+      "impressions": 39,
+      "clicks": 1,
       "profileVisits": 0
     },
     {
@@ -123,34 +149,18 @@
     },
     {
       "date": "2026-12-03",
-      "adId": "120248721265540680",
-      "spend": 0.64,
-      "impressions": 198,
-      "clicks": 12,
-      "profileVisits": 10
-    },
-    {
-      "date": "2026-12-03",
-      "adId": "120248721267040680",
-      "spend": 0.1,
-      "impressions": 45,
-      "clicks": 1,
-      "profileVisits": 1
-    },
-    {
-      "date": "2026-12-03",
-      "adId": "120248721232770680",
-      "spend": 0,
-      "impressions": 9,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-03",
       "adId": "120248721232570680",
       "spend": 1.04,
       "impressions": 411,
       "clicks": 24,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-03",
+      "adId": "120248721232770680",
+      "spend": 0.0,
+      "impressions": 9,
+      "clicks": 0,
       "profileVisits": 0
     },
     {
@@ -163,17 +173,81 @@
     },
     {
       "date": "2026-12-03",
+      "adId": "120248721265540680",
+      "spend": 0.64,
+      "impressions": 198,
+      "clicks": 12,
+      "profileVisits": 10
+    },
+    {
+      "date": "2026-12-03",
+      "adId": "120248721266560680",
+      "spend": 0.0,
+      "impressions": 3,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-03",
+      "adId": "120248721267040680",
+      "spend": 0.1,
+      "impressions": 45,
+      "clicks": 1,
+      "profileVisits": 1
+    },
+    {
+      "date": "2026-12-04",
       "adId": "120248721231140680",
-      "spend": 0.06,
-      "impressions": 39,
+      "spend": 0.37,
+      "impressions": 143,
+      "clicks": 7,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-04",
+      "adId": "120248721232060680",
+      "spend": 0.2,
+      "impressions": 68,
       "clicks": 1,
       "profileVisits": 0
     },
     {
       "date": "2026-12-04",
-      "adId": "120248721266700680",
-      "spend": 0.01,
+      "adId": "120248721232570680",
+      "spend": 3.29,
+      "impressions": 1253,
+      "clicks": 53,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-04",
+      "adId": "120248721232770680",
+      "spend": 0.02,
       "impressions": 10,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-04",
+      "adId": "120248721234000680",
+      "spend": 0.01,
+      "impressions": 8,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-04",
+      "adId": "120248721265540680",
+      "spend": 1.78,
+      "impressions": 498,
+      "clicks": 37,
+      "profileVisits": 34
+    },
+    {
+      "date": "2026-12-04",
+      "adId": "120248721266310680",
+      "spend": 0.0,
+      "impressions": 1,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -187,25 +261,9 @@
     },
     {
       "date": "2026-12-04",
-      "adId": "120248721232060680",
-      "spend": 0.2,
-      "impressions": 68,
-      "clicks": 1,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-04",
-      "adId": "120248721265540680",
-      "spend": 1.77,
-      "impressions": 497,
-      "clicks": 37,
-      "profileVisits": 33
-    },
-    {
-      "date": "2026-12-04",
-      "adId": "120248721266310680",
-      "spend": 0,
-      "impressions": 1,
+      "adId": "120248721266700680",
+      "spend": 0.01,
+      "impressions": 10,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -218,51 +276,11 @@
       "profileVisits": 0
     },
     {
-      "date": "2026-12-04",
-      "adId": "120248721232770680",
-      "spend": 0.02,
-      "impressions": 10,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-04",
-      "adId": "120248721232570680",
-      "spend": 3.28,
-      "impressions": 1252,
-      "clicks": 53,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-04",
-      "adId": "120248721234000680",
-      "spend": 0.01,
-      "impressions": 8,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "adId": "120248721231140680",
-      "spend": 0.37,
-      "impressions": 142,
-      "clicks": 7,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-05",
-      "adId": "120248721266700680",
-      "spend": 0.01,
-      "impressions": 3,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-05",
-      "adId": "120248721266560680",
-      "spend": 0,
-      "impressions": 4,
-      "clicks": 0,
+      "spend": 0.51,
+      "impressions": 260,
+      "clicks": 9,
       "profileVisits": 0
     },
     {
@@ -270,6 +288,30 @@
       "adId": "120248721232060680",
       "spend": 0.01,
       "impressions": 14,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-05",
+      "adId": "120248721232570680",
+      "spend": 3.74,
+      "impressions": 1597,
+      "clicks": 59,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-05",
+      "adId": "120248721232770680",
+      "spend": 0.01,
+      "impressions": 6,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-05",
+      "adId": "120248721234000680",
+      "spend": 0.0,
+      "impressions": 1,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -284,10 +326,26 @@
     {
       "date": "2026-12-05",
       "adId": "120248721266310680",
-      "spend": 0,
+      "spend": 0.0,
       "impressions": 7,
       "clicks": 1,
       "profileVisits": 1
+    },
+    {
+      "date": "2026-12-05",
+      "adId": "120248721266560680",
+      "spend": 0.0,
+      "impressions": 4,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-05",
+      "adId": "120248721266700680",
+      "spend": 0.01,
+      "impressions": 3,
+      "clicks": 0,
+      "profileVisits": 0
     },
     {
       "date": "2026-12-05",
@@ -298,50 +356,42 @@
       "profileVisits": 0
     },
     {
-      "date": "2026-12-05",
-      "adId": "120248721232770680",
-      "spend": 0.01,
-      "impressions": 6,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-05",
-      "adId": "120248721232570680",
-      "spend": 3.72,
-      "impressions": 1589,
-      "clicks": 59,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-05",
-      "adId": "120248721234000680",
-      "spend": 0,
-      "impressions": 1,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "adId": "120248721231140680",
-      "spend": 0.51,
-      "impressions": 259,
-      "clicks": 9,
+      "spend": 0.83,
+      "impressions": 470,
+      "clicks": 15,
       "profileVisits": 0
     },
     {
       "date": "2026-12-06",
-      "adId": "120248721266700680",
-      "spend": 0,
-      "impressions": 6,
+      "adId": "120248721232060680",
+      "spend": 0.0,
+      "impressions": 5,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-06",
-      "adId": "120248721266560680",
-      "spend": 0.01,
-      "impressions": 5,
+      "adId": "120248721232570680",
+      "spend": 2.79,
+      "impressions": 1299,
+      "clicks": 47,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-06",
+      "adId": "120248721232770680",
+      "spend": 0.03,
+      "impressions": 13,
+      "clicks": 1,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-06",
+      "adId": "120248721234000680",
+      "spend": 0.0,
+      "impressions": 2,
       "clicks": 0,
       "profileVisits": 0
     },
@@ -356,49 +406,81 @@
     {
       "date": "2026-12-06",
       "adId": "120248721266310680",
-      "spend": 0,
+      "spend": 0.0,
       "impressions": 8,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-06",
-      "adId": "120248721232770680",
-      "spend": 0.03,
-      "impressions": 13,
-      "clicks": 1,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-06",
-      "adId": "120248721232570680",
-      "spend": 2.79,
-      "impressions": 1299,
-      "clicks": 47,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-06",
-      "adId": "120248721232060680",
-      "spend": 0,
+      "adId": "120248721266560680",
+      "spend": 0.01,
       "impressions": 5,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-06",
+      "adId": "120248721266700680",
+      "spend": 0.0,
+      "impressions": 6,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-07",
+      "adId": "120248721231140680",
+      "spend": 0.25,
+      "impressions": 168,
+      "clicks": 1,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-07",
+      "adId": "120248721232570680",
+      "spend": 0.7,
+      "impressions": 312,
+      "clicks": 11,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-07",
+      "adId": "120248721232770680",
+      "spend": 0.0,
+      "impressions": 3,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-07",
       "adId": "120248721234000680",
-      "spend": 0,
+      "spend": 0.01,
       "impressions": 2,
       "clicks": 0,
       "profileVisits": 0
     },
     {
-      "date": "2026-12-06",
-      "adId": "120248721231140680",
-      "spend": 0.83,
-      "impressions": 470,
-      "clicks": 15,
+      "date": "2026-12-07",
+      "adId": "120248721265540680",
+      "spend": 0.31,
+      "impressions": 93,
+      "clicks": 7,
+      "profileVisits": 7
+    },
+    {
+      "date": "2026-12-07",
+      "adId": "120248721266310680",
+      "spend": 0.01,
+      "impressions": 8,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-07",
+      "adId": "120248721266560680",
+      "spend": 0.0,
+      "impressions": 6,
+      "clicks": 0,
       "profileVisits": 0
     },
     {
@@ -411,65 +493,9 @@
     },
     {
       "date": "2026-12-07",
-      "adId": "120248721266560680",
-      "spend": 0,
-      "impressions": 5,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-07",
-      "adId": "120248721265540680",
-      "spend": 0.3,
-      "impressions": 90,
-      "clicks": 6,
-      "profileVisits": 6
-    },
-    {
-      "date": "2026-12-07",
-      "adId": "120248721266310680",
-      "spend": 0.01,
-      "impressions": 8,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-07",
       "adId": "120248721267040680",
-      "spend": 0,
+      "spend": 0.0,
       "impressions": 1,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-07",
-      "adId": "120248721232770680",
-      "spend": 0,
-      "impressions": 3,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-07",
-      "adId": "120248721232570680",
-      "spend": 0.6,
-      "impressions": 276,
-      "clicks": 10,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-07",
-      "adId": "120248721234000680",
-      "spend": 0.01,
-      "impressions": 2,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-07",
-      "adId": "120248721231140680",
-      "spend": 0.23,
-      "impressions": 144,
       "clicks": 0,
       "profileVisits": 0
     }
