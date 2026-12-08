@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:44:00+01:00",
+  "updatedAt": "2026-12-08T11:43:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 55,
       "daily": false,
-      "remaining": 38.02,
+      "remaining": 37.67,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 22.55,
+      "remaining": 22.32,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -27,7 +27,7 @@
       "status": "ACTIVE",
       "budget": 15,
       "daily": false,
-      "remaining": 14.52,
+      "remaining": 14.43,
       "start": "2026-12-07T13:52:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -39,7 +39,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 3864
+      "reach": 3943
     },
     {
       "id": "120248721231140680",
@@ -47,7 +47,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 1041
+      "reach": 1056
     },
     {
       "id": "120248721265540680",
@@ -55,7 +55,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 1811
+      "reach": 1865
     },
     {
       "id": "120248771743070680",
@@ -63,7 +63,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "2 · RECUPERAR · Vieron la tarta en la web → Encargar",
       "status": "ACTIVE",
-      "reach": 74
+      "reach": 99
     },
     {
       "id": "120248771744370680",
@@ -71,7 +71,7 @@
       "campaign": "La Malcriada · Mensajes Instagram · Recuperar · Dic 2026",
       "adset": "RECUPERAR · Vieron la tarta en la web → Mensaje a Instagram",
       "status": "ACTIVE",
-      "reach": 77
+      "reach": 92
     },
     {
       "id": "120248721232060680",
@@ -518,40 +518,40 @@
     {
       "date": "2026-12-08",
       "adId": "120248721231140680",
-      "spend": 0.11,
-      "impressions": 42,
-      "clicks": 0,
-      "profileVisits": 0
-    },
-    {
-      "date": "2026-12-08",
-      "adId": "120248721232570680",
-      "spend": 0.33,
-      "impressions": 112,
+      "spend": 0.15,
+      "impressions": 66,
       "clicks": 1,
       "profileVisits": 0
     },
     {
       "date": "2026-12-08",
+      "adId": "120248721232570680",
+      "spend": 0.58,
+      "impressions": 224,
+      "clicks": 10,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-08",
       "adId": "120248721265540680",
-      "spend": 0.2,
-      "impressions": 65,
-      "clicks": 4,
-      "profileVisits": 4
+      "spend": 0.43,
+      "impressions": 149,
+      "clicks": 13,
+      "profileVisits": 14
     },
     {
       "date": "2026-12-08",
       "adId": "120248771743070680",
-      "spend": 0.11,
-      "impressions": 49,
+      "spend": 0.17,
+      "impressions": 73,
       "clicks": 0,
       "profileVisits": 0
     },
     {
       "date": "2026-12-08",
       "adId": "120248771744370680",
-      "spend": 0.05,
-      "impressions": 12,
+      "spend": 0.13,
+      "impressions": 25,
       "clicks": 0,
       "profileVisits": 0
     }
