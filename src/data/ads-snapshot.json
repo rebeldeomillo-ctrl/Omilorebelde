@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:43:00+01:00",
+  "updatedAt": "2026-12-08T08:44:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 55,
       "daily": false,
-      "remaining": 38.79,
+      "remaining": 38.02,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 22.83,
+      "remaining": 22.55,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -27,7 +27,7 @@
       "status": "ACTIVE",
       "budget": 15,
       "daily": false,
-      "remaining": 14.68,
+      "remaining": 14.52,
       "start": "2026-12-07T13:52:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -39,7 +39,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 3721
+      "reach": 3864
     },
     {
       "id": "120248721231140680",
@@ -47,7 +47,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "1B · VENTAS · Facebook + Instagram · Vigo 5 km O Calvario",
       "status": "ACTIVE",
-      "reach": 993
+      "reach": 1041
     },
     {
       "id": "120248721265540680",
@@ -55,7 +55,7 @@
       "campaign": "La Malcriada · Seguidores Instagram · Dic 2026",
       "adset": "2 · SEGUIDORES · Instagram · Vigo 10 km",
       "status": "ACTIVE",
-      "reach": 1707
+      "reach": 1811
     },
     {
       "id": "120248771743070680",
@@ -63,7 +63,7 @@
       "campaign": "La Malcriada · Navidad Vigo · Dic 2026",
       "adset": "2 · RECUPERAR · Vieron la tarta en la web → Encargar",
       "status": "ACTIVE",
-      "reach": 26
+      "reach": 74
     },
     {
       "id": "120248771744370680",
@@ -71,7 +71,7 @@
       "campaign": "La Malcriada · Mensajes Instagram · Recuperar · Dic 2026",
       "adset": "RECUPERAR · Vieron la tarta en la web → Mensaje a Instagram",
       "status": "ACTIVE",
-      "reach": 49
+      "reach": 77
     },
     {
       "id": "120248721232060680",
@@ -430,17 +430,17 @@
     {
       "date": "2026-12-07",
       "adId": "120248721231140680",
-      "spend": 0.74,
-      "impressions": 417,
-      "clicks": 10,
+      "spend": 0.79,
+      "impressions": 435,
+      "clicks": 12,
       "profileVisits": 0
     },
     {
       "date": "2026-12-07",
       "adId": "120248721232570680",
-      "spend": 2.09,
-      "impressions": 962,
-      "clicks": 39,
+      "spend": 2.26,
+      "impressions": 1036,
+      "clicks": 41,
       "profileVisits": 0
     },
     {
@@ -462,10 +462,10 @@
     {
       "date": "2026-12-07",
       "adId": "120248721265540680",
-      "spend": 1.25,
-      "impressions": 414,
-      "clicks": 18,
-      "profileVisits": 17
+      "spend": 1.33,
+      "impressions": 452,
+      "clicks": 19,
+      "profileVisits": 18
     },
     {
       "date": "2026-12-07",
@@ -510,9 +510,49 @@
     {
       "date": "2026-12-07",
       "adId": "120248771744370680",
-      "spend": 0.32,
-      "impressions": 51,
+      "spend": 0.43,
+      "impressions": 66,
       "clicks": 1,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-08",
+      "adId": "120248721231140680",
+      "spend": 0.11,
+      "impressions": 42,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-08",
+      "adId": "120248721232570680",
+      "spend": 0.33,
+      "impressions": 112,
+      "clicks": 1,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-08",
+      "adId": "120248721265540680",
+      "spend": 0.2,
+      "impressions": 65,
+      "clicks": 4,
+      "profileVisits": 4
+    },
+    {
+      "date": "2026-12-08",
+      "adId": "120248771743070680",
+      "spend": 0.11,
+      "impressions": 49,
+      "clicks": 0,
+      "profileVisits": 0
+    },
+    {
+      "date": "2026-12-08",
+      "adId": "120248771744370680",
+      "spend": 0.05,
+      "impressions": 12,
+      "clicks": 0,
       "profileVisits": 0
     }
   ]
