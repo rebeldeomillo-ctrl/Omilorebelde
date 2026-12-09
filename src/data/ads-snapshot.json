@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:43:00+01:00",
+  "updatedAt": "2026-12-09T17:43:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 55,
       "daily": false,
-      "remaining": 34.9,
+      "remaining": 34.53,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 20.6,
+      "remaining": 20.36,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -27,7 +27,7 @@
       "status": "ACTIVE",
       "budget": 15,
       "daily": false,
-      "remaining": 13.79,
+      "remaining": 13.72,
       "start": "2026-12-07T13:52:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -558,40 +558,40 @@
     {
       "date": "2026-12-09",
       "adId": "120248721231140680",
-      "spend": 0.16,
-      "impressions": 101,
-      "clicks": 2,
+      "spend": 0.25,
+      "impressions": 153,
+      "clicks": 3,
       "profileVisits": 0
     },
     {
       "date": "2026-12-09",
       "adId": "120248721232570680",
-      "spend": 0.42,
-      "impressions": 218,
-      "clicks": 14,
+      "spend": 0.66,
+      "impressions": 357,
+      "clicks": 17,
       "profileVisits": 0
     },
     {
       "date": "2026-12-09",
       "adId": "120248721265540680",
-      "spend": 0.47,
-      "impressions": 173,
-      "clicks": 7,
-      "profileVisits": 7
+      "spend": 0.71,
+      "impressions": 274,
+      "clicks": 13,
+      "profileVisits": 13
     },
     {
       "date": "2026-12-09",
       "adId": "120248771743070680",
-      "spend": 0.18,
-      "impressions": 101,
+      "spend": 0.22,
+      "impressions": 112,
       "clicks": 1,
       "profileVisits": 0
     },
     {
       "date": "2026-12-09",
       "adId": "120248771744370680",
-      "spend": 0.21,
-      "impressions": 34,
+      "spend": 0.28,
+      "impressions": 45,
       "clicks": 0,
       "profileVisits": 0
     }
