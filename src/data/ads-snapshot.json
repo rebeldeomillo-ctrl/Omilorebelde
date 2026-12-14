@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T17:45:00+01:00",
+  "updatedAt": "2026-12-14T20:45:00+01:00",
   "campaigns": [
     {
       "id": "120248719049830680",
@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "budget": 55,
       "daily": false,
-      "remaining": 22.88,
+      "remaining": 22.0,
       "start": "2026-12-03T17:45:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -17,7 +17,7 @@
       "status": "ACTIVE",
       "budget": 30,
       "daily": false,
-      "remaining": 13.16,
+      "remaining": 12.64,
       "start": "2026-12-03T19:00:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     },
@@ -27,7 +27,7 @@
       "status": "ACTIVE",
       "budget": 15,
       "daily": false,
-      "remaining": 10.06,
+      "remaining": 10.04,
       "start": "2026-12-07T13:52:00+01:00",
       "stop": "2026-12-23T23:59:00+01:00"
     }
@@ -758,40 +758,40 @@
     {
       "date": "2026-12-14",
       "adId": "120248721231140680",
-      "spend": 0.05,
-      "impressions": 43,
-      "clicks": 0,
+      "spend": 0.47,
+      "impressions": 314,
+      "clicks": 6,
       "profileVisits": 0
     },
     {
       "date": "2026-12-14",
       "adId": "120248721232570680",
-      "spend": 0.11,
-      "impressions": 46,
-      "clicks": 3,
+      "spend": 0.51,
+      "impressions": 274,
+      "clicks": 10,
       "profileVisits": 0
     },
     {
       "date": "2026-12-14",
       "adId": "120248721265540680",
-      "spend": 0.21,
-      "impressions": 81,
-      "clicks": 5,
-      "profileVisits": 5
+      "spend": 0.73,
+      "impressions": 273,
+      "clicks": 11,
+      "profileVisits": 11
     },
     {
       "date": "2026-12-14",
       "adId": "120248771743070680",
-      "spend": 0.05,
-      "impressions": 35,
+      "spend": 0.11,
+      "impressions": 57,
       "clicks": 1,
       "profileVisits": 0
     },
     {
       "date": "2026-12-14",
       "adId": "120248771744370680",
-      "spend": 0.01,
-      "impressions": 2,
+      "spend": 0.03,
+      "impressions": 9,
       "clicks": 0,
       "profileVisits": 0
     }
