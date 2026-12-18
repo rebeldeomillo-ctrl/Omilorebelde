@@ -1850,3 +1850,12 @@ h2.a-section-t svg { color: #b4375f; }
 .a-hbar-top small { font-weight: 480; color: var(--ink-3); margin-left: 4px; font-size: 12px; }
 .a-hbar-track { height: 8px; border-radius: 999px; background: rgba(64,34,45,.06); overflow: hidden; }
 .a-hbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d9648c, #9c2f52); transition: width .6s var(--ease); }
+
+/* publicidad: la tabla nunca se mete debajo de la columna de la derecha */
+.a-two.a-pub { grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); align-items: start; }
+.a-pub > * { min-width: 0; }
+.a-pub .a-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.a-pub .a-table { table-layout: auto; }
+.a-pub .a-pub-name { white-space: normal; overflow-wrap: anywhere; min-width: 160px; }
+.a-pub .a-table td.num { white-space: nowrap; }
+@media (max-width: 1180px) { .a-two.a-pub { grid-template-columns: minmax(0, 1fr); } }

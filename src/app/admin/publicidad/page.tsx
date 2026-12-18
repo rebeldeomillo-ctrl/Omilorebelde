@@ -112,7 +112,12 @@ export default function PublicidadPage() {
       (g[r.adset] ??= []).push(r);
       return g;
     }, {}),
-  ).sort((a, b) => b[1].reduce((s, r) => s + r.spend, 0) - a[1].reduce((s, r) => s + r.spend, 0));
+  ).sort(
+    (a, b) =>
+      // lo que está en marcha primero; dentro de cada bloque, el que más gasta
+      Number(a[1].every((r) => OFF.has(r.status ?? ""))) - Number(b[1].every((r) => OFF.has(r.status ?? ""))) ||
+      b[1].reduce((s, r) => s + r.spend, 0) - a[1].reduce((s, r) => s + r.spend, 0),
+  );
   /** Estado del anuncio y ventas reales de la web que trajo (si no hay, las que cuenta Meta). */
   const sale = (r: AdRow) => {
     const key = Object.keys(AD_LABEL).find((k) => r.name.toLowerCase().includes(AD_LABEL[k].slice(4).toLowerCase()));
@@ -193,7 +198,7 @@ export default function PublicidadPage() {
         />
       </div>
 
-      <div className="a-two" style={{ marginTop: 18 }}>
+      <div className="a-two a-pub" style={{ marginTop: 18 }}>
         <section className="a-card">
           <div className="a-card-h">
             <h2 className="a-section-t">Anuncio por anuncio</h2>
@@ -230,7 +235,7 @@ export default function PublicidadPage() {
                           const v = sale(r);
                           return (
                             <tr key={r.id}>
-                              <td style={{ whiteSpace: "nowrap" }}>
+                              <td className="a-pub-name">
                                 <b>{r.name}</b>
                                 {v.st && (
                                   <div style={{ marginTop: 5 }}>
@@ -335,15 +340,18 @@ export default function PublicidadPage() {
             {!data?.campaigns?.length ? (
               <p className="a-muted">Nada publicado todavía.</p>
             ) : (
-              data.campaigns.map((c) => {
+              [...data.campaigns].sort((a, b) => Number(OFF.has(a.status)) - Number(OFF.has(b.status))).map((c) => {
                 const [label, tone] = STATUS[c.status] ?? [c.status, "muted"];
                 const used = c.budget > 0 && !c.daily ? Math.min(100, ((c.budget - c.remaining) / c.budget) * 100) : 0;
-                const rate = c.daily ? 0 : perDay(c);
+                const paused = OFF.has(c.status);
+                const rate = c.daily || paused ? 0 : perDay(c);
                 return (
                   <div key={c.id} style={{ padding: "12px 0", borderTop: "1px solid rgba(64,34,45,.07)" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center" }}>
-                      <b style={{ fontSize: 14 }}>{c.name}</b>
-                      <Tone tone={tone}>{label}</Tone>
+                    <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "flex-start" }}>
+                      <b style={{ fontSize: 14, minWidth: 0, overflowWrap: "anywhere" }}>{c.name}</b>
+                      <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
+                        <Tone tone={tone}>{label}</Tone>
+                      </span>
                     </div>
                     {c.budget > 0 && (
                       <>
@@ -354,6 +362,11 @@ export default function PublicidadPage() {
                         {rate > 0 && (
                           <div className="a-small" style={{ marginTop: 4 }}>
                             Gasta unos <b>{formatEUR(rate)} al día</b> · tope total {formatEUR(c.budget)}
+                          </div>
+                        )}
+                        {paused && !c.daily && c.remaining > 0 && (
+                          <div className="a-small a-muted" style={{ marginTop: 4 }}>
+                            Parada · {formatEUR(c.remaining)} sin gastar (no se cobran)
                           </div>
                         )}
                         {!c.daily && (
